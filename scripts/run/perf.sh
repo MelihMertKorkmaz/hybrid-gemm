@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
-KERNELS=${KERNELS:-"ijk ikj ikj_blocked"}
+KERNELS=${KERNELS:-"ijk ikj ikj_blocked ikj_packed"}
 SIZES=${SIZES:-"256 512 1024 2048"}
 BLOCK=${BLOCK:-256}
 CPU=${CPU:-8}
@@ -20,6 +20,15 @@ profile=$(powermode status --short)
 
 out=results/$(date +%Y%m%d_%H%M%S)_perf
 mkdir -p "$out"
+{
+    echo "date: $(date)"
+    echo "commit: $(git rev-parse --short HEAD 2>/dev/null || echo none)"
+    echo "compiler: $(gcc --version | head -1)"
+    echo "flags: $(cat build-gcc/flags.txt)"
+    echo "cpu: $CPU  block: $BLOCK  perf_event_paranoid: $(cat /proc/sys/kernel/perf_event_paranoid)"
+    echo "--- powermode at start"
+    powermode status
+} > "$out/meta.txt"
 echo "kernel,n,value,unit,event,run_time,pct_running,metric,metric_unit" > "$out/perf.csv"
 for k in $KERNELS; do
     for n in $SIZES; do

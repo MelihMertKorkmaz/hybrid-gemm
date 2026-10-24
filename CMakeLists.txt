@@ -13,15 +13,21 @@ pkg_check_modules(OPENBLAS REQUIRED IMPORTED_TARGET openblas)
 set(GEMM_VARIANT "O3" CACHE STRING "Optimization variant: O3 | O3_novec | O0")
 set_property(CACHE GEMM_VARIANT PROPERTY STRINGS O3 O3_novec O0)
 
+# -falign-loops=64: every loop starts on a 64-byte boundary. Otherwise a kernel's tiny hot loop may
+# happen to cross a 64-byte instruction-fetch block, which alone changes its speed by ~5-9 %
+# (results/20261025_011500_loop_alignment/).
 if(GEMM_VARIANT STREQUAL "O3")
-  set(GEMM_OPT_FLAGS -O3 -march=native)
+  set(GEMM_OPT_FLAGS -O3 -march=native -falign-loops=64)
 elseif(GEMM_VARIANT STREQUAL "O3_novec")
-  set(GEMM_OPT_FLAGS -O3 -march=native -fno-tree-vectorize)
+  set(GEMM_OPT_FLAGS -O3 -march=native -fno-tree-vectorize -falign-loops=64)
 elseif(GEMM_VARIANT STREQUAL "O0")
   set(GEMM_OPT_FLAGS -O0)
 else()
   message(FATAL_ERROR "Unknown GEMM_VARIANT '${GEMM_VARIANT}'")
 endif()
+# so the run scripts can record the exact flags in meta.txt
+string(JOIN " " GEMM_FLAGS_TEXT ${GEMM_OPT_FLAGS})
+file(WRITE ${CMAKE_BINARY_DIR}/flags.txt "${GEMM_FLAGS_TEXT}\n")
 
 # Vectorization reports, written to ${CMAKE_BINARY_DIR}/vecreport/
 option(GEMM_VEC_REPORT "Save compiler vectorization reports" OFF)

@@ -4,12 +4,12 @@
 # (temperature, background load) is spread evenly over all kernels.
 # Output: results/<date_time>/times.csv and meta.txt
 #
-#   KERNELS="ijk ikj ikj_blocked" SIZES="256 512 1024 2048" BLOCKS=256 ROUNDS=5 scripts/run/bench.sh
+#   KERNELS="ijk ikj ikj_blocked ikj_packed" SIZES="256 512 1024 2048" BLOCKS=256 ROUNDS=5 scripts/run/bench.sh
 #   KERNELS=ikj_blocked SIZES=2048 BLOCKS="16 32 64 128 256 512" scripts/run/bench.sh   # block sweep
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
-KERNELS=${KERNELS:-"ijk ikj ikj_blocked"}
+KERNELS=${KERNELS:-"ijk ikj ikj_blocked ikj_packed"}
 SIZES=${SIZES:-"256 512 1024 2048"}
 BLOCKS=${BLOCKS:-256}   # best in the block sweep, results/20261024_180803
 ROUNDS=${ROUNDS:-5}
@@ -33,6 +33,7 @@ mkdir -p "$out"
     echo "commit: $(git rev-parse --short HEAD 2>/dev/null || echo none)"
     echo "compiler: $(gcc --version | head -1)"
     grep GEMM_VARIANT: build-gcc/CMakeCache.txt
+    echo "flags: $(cat build-gcc/flags.txt)"
     echo "cpu: $CPU  rounds: $ROUNDS  max_temp: $MAX_TEMP"
     echo "--- powermode at start"
     powermode status
