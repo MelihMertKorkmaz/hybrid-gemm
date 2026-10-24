@@ -1,0 +1,33 @@
+L2-conflict experiment: why blocked ikj's L3-traffic cut varies at N = 2048
+date: 2026-10-25 00:30 +0300 (l2_split.csv), 00:31 (repeats.csv)
+commit: 22832cf (binary build-gcc/gemm, GCC 13.3 -O3 -march=native)
+cpu: 8 (taskset applied to perf itself), check=0, block 256
+perf_event_paranoid: 2; every event counted 100 % of the time (pct column)
+
+l2_split.csv  (one run per kernel/N/group; 3 perf runs per kernel/N so nothing is multiplexed)
+  group 1: fp_arith_inst_retired.256b_packed_single, l2_lines_in.all, l2_rqsts.demand_data_rd_miss
+  group 2: fp_arith_inst_retired.256b_packed_single, l2_rqsts.hwpf_miss, l2_rqsts.rfo_miss
+  group 3: fp_arith_inst_retired.256b_packed_single, l2_lines_out.useless_hwpf
+  configs: ikj_blocked N=2048,2000,2112; ikj N=2048,2000
+  command: taskset -c 8 perf stat -x, -e <group, each event as cpu_core/<event>/u> build-gcc/gemm <kernel> <N> 256 0
+
+repeats.csv  (6 rounds x N in {2048, 2000, 2112}, random order within a round, one process per run)
+  events: fp_arith_inst_retired.256b_packed_single, l2_lines_in.all; gflops = harness timed rate
+  command: taskset -c 8 perf stat -x, -e cpu_core/fp_arith_inst_retired.256b_packed_single/u,cpu_core/l2_lines_in.all/u build-gcc/gemm ikj_blocked <N> 256 0
+
+B/FLOP = 64 * lines / (8 * fp_arith_inst_retired.256b_packed_single)   (all FLOPs are 256-bit packed here)
+
+--- powermode at time of saving (same lock as the runs: fixed 3400 2800 3600, no reboot since 2026-10-24 15:49)
+profile:           fixed
+ppd profile:       performance
+platform profile:  performance
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2445 MHz avg (CPUs 0-15)
+E-core clock:      1681 MHz avg (CPUs 16-31)
+package temp:      58 °C

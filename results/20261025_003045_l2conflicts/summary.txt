@@ -1,0 +1,17 @@
+ikj_blocked bs=256: L2 lines in per FLOP (B/FLOP), every saved run; one process per run
+ikj at N=2048 for comparison: 2.006 B/FLOP. Ideal for this counter: 0.0166 B/FLOP (121x less than ikj).
+
+N=2000: 11 runs, B/FLOP 0.025-0.197 (median 0.043), cut vs ikj 10.2x-81x, GFLOP/s 27.1-27.7 (10 timed)
+N=2048: 18 runs, B/FLOP 0.068-2.644 (median 0.931), cut vs ikj 0.8x-30x, GFLOP/s 17.0-27.2 (16 timed)
+N=2112: 11 runs, B/FLOP 0.032-0.165 (median 0.043), cut vs ikj 12.2x-63x, GFLOP/s 27.1-27.5 (10 timed)
+
+same_run.csv (all four counters from the SAME process):
+  N=2000: unused prefetched lines max 0.009 B/FLOP; prefetch fills 97-106 % of lines in
+  N=2048: unused prefetched lines max 0.070 B/FLOP; prefetch fills 60-66 % of lines in
+  N=2112: unused prefetched lines max 0.011 B/FLOP; prefetch fills 88-105 % of lines in
+
+Note: l2_split.csv groups 1/2/3 are separate processes; don't combine their columns at N=2048 (traffic varies per process).
+Prefetch share is not a clean split: l2_rqsts.hwpf_miss counts prefetch requests, and can exceed lines in (N=2000).
+
+Timed GFLOP/s at N=2048 in this experiment: 16 runs, median 22.83, range 17.0-27.2.
+Compare: Table 1 of the report (results/20261024_181014): blocked N=2048 median 27.23, ikj N=2048 median 22.77.
