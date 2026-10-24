@@ -1,0 +1,4 @@
+steady state (last 90 s):
+  P-cores: avg 3399 MHz, lowest core 3399 MHz
+  E-cores: avg 2799 MHz, lowest core 2799 MHz
+  max package temp 90 C, new throttle events 0

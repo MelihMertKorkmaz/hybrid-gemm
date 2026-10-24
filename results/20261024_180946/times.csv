@@ -1,0 +1,6 @@
+round,kernel,n,block,reps,seconds,gflops,error
+1,ikj_blocked,2048,512,1,0.853601,20.126,1.92e-06
+2,ikj_blocked,2048,512,1,0.835252,20.568,1.92e-06
+3,ikj_blocked,2048,512,1,0.784839,21.890,1.92e-06
+4,ikj_blocked,2048,512,1,0.751362,22.865,1.92e-06
+5,ikj_blocked,2048,512,1,0.709161,24.226,1.92e-06

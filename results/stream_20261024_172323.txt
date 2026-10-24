@@ -1,0 +1,93 @@
+### 1 thread, CPU 8
+== 2026-10-24T17:23:23+03:00 1 thread
+profile:           bench
+ppd profile:       performance
+platform profile:  performance
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    100 / 100
+AC power:          yes
+P-core clock:      1709 MHz avg (CPUs 0-15)
+E-core clock:      1751 MHz avg (CPUs 16-31)
+package temp:      60 °C
+-------------------------------------------------------------
+STREAM version $Revision: 5.10 $
+-------------------------------------------------------------
+This system uses 8 bytes per array element.
+-------------------------------------------------------------
+Array size = 100000000 (elements), Offset = 0 (elements)
+Memory per array = 762.9 MiB (= 0.7 GiB).
+Total memory required = 2288.8 MiB (= 2.2 GiB).
+Each kernel will be executed 20 times.
+ The *best* time for each kernel (excluding the first iteration)
+ will be used to compute the reported bandwidth.
+-------------------------------------------------------------
+Number of Threads requested = 1
+Number of Threads counted = 1
+-------------------------------------------------------------
+Your clock granularity/precision appears to be 1 microseconds.
+Each test below will take on the order of 43038 microseconds.
+   (= 43038 clock ticks)
+Increase the size of the arrays if this shows that
+you are not getting at least 20 clock ticks per test.
+-------------------------------------------------------------
+WARNING -- The above is only a rough guideline.
+For best results, please be sure you know the
+precision of your system timer.
+-------------------------------------------------------------
+Function    Best Rate MB/s  Avg time     Min time     Max time
+Copy:           49756.0     0.033125     0.032157     0.035748
+Scale:          24764.0     0.066049     0.064610     0.067791
+Add:            30612.7     0.079833     0.078399     0.081939
+Triad:          30559.7     0.080047     0.078535     0.081889
+-------------------------------------------------------------
+Solution Validates: avg error less than 1.000000e-13 on all three arrays
+-------------------------------------------------------------
+
+### 32 threads, OMP_PLACES=threads OMP_PROC_BIND=spread
+== 2026-10-24T17:23:29+03:00 32 threads
+profile:           bench
+ppd profile:       performance
+platform profile:  performance
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    100 / 100
+AC power:          yes
+P-core clock:      1651 MHz avg (CPUs 0-15)
+E-core clock:      1895 MHz avg (CPUs 16-31)
+package temp:      61 °C
+-------------------------------------------------------------
+STREAM version $Revision: 5.10 $
+-------------------------------------------------------------
+This system uses 8 bytes per array element.
+-------------------------------------------------------------
+Array size = 100000000 (elements), Offset = 0 (elements)
+Memory per array = 762.9 MiB (= 0.7 GiB).
+Total memory required = 2288.8 MiB (= 2.2 GiB).
+Each kernel will be executed 20 times.
+ The *best* time for each kernel (excluding the first iteration)
+ will be used to compute the reported bandwidth.
+-------------------------------------------------------------
+Number of Threads requested = 32
+Number of Threads counted = 32
+-------------------------------------------------------------
+Your clock granularity/precision appears to be 1 microseconds.
+Each test below will take on the order of 23884 microseconds.
+   (= 23884 clock ticks)
+Increase the size of the arrays if this shows that
+you are not getting at least 20 clock ticks per test.
+-------------------------------------------------------------
+WARNING -- The above is only a rough guideline.
+For best results, please be sure you know the
+precision of your system timer.
+-------------------------------------------------------------
+Function    Best Rate MB/s  Avg time     Min time     Max time
+Copy:           70852.7     0.023735     0.022582     0.024912
+Scale:          55189.6     0.030384     0.028991     0.032849
+Add:            58623.7     0.041800     0.040939     0.042911
+Triad:          59015.8     0.041701     0.040667     0.043625
+-------------------------------------------------------------
+Solution Validates: avg error less than 1.000000e-13 on all three arrays
+-------------------------------------------------------------

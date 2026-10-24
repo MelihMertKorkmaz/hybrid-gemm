@@ -1,0 +1,13 @@
+profile:           fixed
+ppd profile:       performance
+platform profile:  performance
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2493 MHz avg (CPUs 0-15)
+E-core clock:      1816 MHz avg (CPUs 16-31)
+package temp:      59 °C

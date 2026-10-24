@@ -1,0 +1,78 @@
+cmake_minimum_required(VERSION 3.20)
+project(gemm_capstone C)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+find_package(OpenMP REQUIRED COMPONENTS C)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(OPENBLAS REQUIRED IMPORTED_TARGET openblas)
+
+# Build variant: O3 (default), O3_novec, O0
+set(GEMM_VARIANT "O3" CACHE STRING "Optimization variant: O3 | O3_novec | O0")
+set_property(CACHE GEMM_VARIANT PROPERTY STRINGS O3 O3_novec O0)
+
+if(GEMM_VARIANT STREQUAL "O3")
+  set(GEMM_OPT_FLAGS -O3 -march=native)
+elseif(GEMM_VARIANT STREQUAL "O3_novec")
+  set(GEMM_OPT_FLAGS -O3 -march=native -fno-tree-vectorize)
+elseif(GEMM_VARIANT STREQUAL "O0")
+  set(GEMM_OPT_FLAGS -O0)
+else()
+  message(FATAL_ERROR "Unknown GEMM_VARIANT '${GEMM_VARIANT}'")
+endif()
+
+# Vectorization reports, written to ${CMAKE_BINARY_DIR}/vecreport/
+option(GEMM_VEC_REPORT "Save compiler vectorization reports" OFF)
+set(GEMM_REPORT_DIR ${CMAKE_BINARY_DIR}/vecreport)
+if(GEMM_VEC_REPORT)
+  file(MAKE_DIRECTORY ${GEMM_REPORT_DIR})
+endif()
+
+# Apply variant flags + OpenMP (+ optional vec report) to a target
+function(gemm_configure target)
+  target_compile_options(${target} PRIVATE ${GEMM_OPT_FLAGS} -Wall -Wextra)
+  target_link_libraries(${target} PRIVATE OpenMP::OpenMP_C m)
+  if(GEMM_VEC_REPORT)
+    if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+      target_compile_options(${target} PRIVATE
+        -fopt-info-loop-vec-all=${GEMM_REPORT_DIR}/${target}.txt)
+    elseif(CMAKE_C_COMPILER_ID MATCHES "Clang")
+      target_compile_options(${target} PRIVATE
+        -Rpass=loop-vectorize -Rpass-missed=loop-vectorize
+        -Rpass-analysis=loop-vectorize)
+    endif()
+  endif()
+  # Record the toolchain so the harness can write it to every CSV row
+  target_compile_definitions(${target} PRIVATE
+    GEMM_COMPILER="${CMAKE_C_COMPILER_ID} ${CMAKE_C_COMPILER_VERSION}"
+    GEMM_VARIANT_NAME="${GEMM_VARIANT}")
+endfunction()
+
+# ---- Smoke tests (toolchain verification) ----
+add_executable(omp_hello tests/smoke/omp_hello.c)
+gemm_configure(omp_hello)
+
+add_executable(blas_sgemm tests/smoke/blas_sgemm.c)
+gemm_configure(blas_sgemm)
+target_link_libraries(blas_sgemm PRIVATE PkgConfig::OPENBLAS)
+
+enable_testing()
+add_test(NAME omp_hello COMMAND omp_hello)
+add_test(NAME blas_sgemm COMMAND blas_sgemm)
+
+# ---- Benchmark: harness + kernels ----
+add_executable(gemm
+  src/harness/bench.c
+  src/kernels/v0_ijk.c
+  src/kernels/v1_ikj.c
+  src/kernels/v2_ikj_blocked.c)
+gemm_configure(gemm)
+
+# Correctness, including sizes where the last block is a partial tile
+foreach(k ijk ikj ikj_blocked)
+  foreach(n 7 33 100)
+    add_test(NAME check_${k}_${n} COMMAND gemm ${k} ${n} 16)
+  endforeach()
+endforeach()

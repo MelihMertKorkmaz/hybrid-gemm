@@ -1,0 +1,5 @@
+build*/
+.venv/
+tools/stream/stream
+__pycache__/
+*.o

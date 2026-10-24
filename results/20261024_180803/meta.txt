@@ -1,0 +1,33 @@
+date: Sat Oct 24 06:08:03 PM +03 2026
+commit: none
+compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+GEMM_VARIANT:STRING=O3
+cpu: 8  rounds: 5  max_temp: 70
+--- powermode at start
+profile:           fixed
+ppd profile:       performance
+platform profile:  performance
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2842 MHz avg (CPUs 0-15)
+E-core clock:      2093 MHz avg (CPUs 16-31)
+package temp:      59 °C
+--- powermode at end
+profile:           fixed
+ppd profile:       performance
+platform profile:  performance
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2402 MHz avg (CPUs 0-15)
+E-core clock:      1399 MHz avg (CPUs 16-31)
+package temp:      60 °C
