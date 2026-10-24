@@ -1,0 +1,23 @@
+L2-conflict test at N = 1024: is blocked ikj affected like N = 2048?
+date: 2026-10-25 00:39 +0300
+commit: a063cf2 (binary build-gcc/gemm, GCC 13.3 -O3 -march=native), block 256, check=0, CPU 8
+perf_event_paranoid: 2; all four events in the same process, every event counted 100 % (min_pct column)
+design: 10 rounds; each round runs ikj_blocked N=1024, 1000, 1056 in random order (plus ikj N=1024 in rounds 1-3
+        as the unblocked reference); each run is a new process and starts only when the package is <= 70 C
+command: taskset -c 8 perf stat -x, -e cpu_core/fp_arith_inst_retired.256b_packed_single/u,cpu_core/l2_lines_in.all/u,
+         cpu_core/l2_rqsts.hwpf_miss/u,cpu_core/l2_lines_out.useless_hwpf/u build-gcc/gemm <kernel> <N> 256 0
+B/FLOP = 64 * lines / (8 * fp_arith_inst_retired.256b_packed_single)
+--- powermode at time of saving
+profile:           fixed
+ppd profile:       performance
+platform profile:  performance
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2875 MHz avg (CPUs 0-15)
+E-core clock:      1468 MHz avg (CPUs 16-31)
+package temp:      57 °C
