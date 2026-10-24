@@ -1,0 +1,35 @@
+date: Sun Oct 25 01:53:55 AM +03 2026
+commit: cd57ab8
+compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+flags: -O3 -march=native -falign-loops=64
+cpu: 8  rounds: 10  max_temp: 70  block: 256  check: off
+THP: always [madvise] never; 2m runs: GLIBC_TUNABLES=glibc.malloc.hugetlb=1
+events: cpu_core/<event>/u for cycles fp_arith_inst_retired.scalar_single fp_arith_inst_retired.128b_packed_single fp_arith_inst_retired.256b_packed_single l2_lines_in.all l1d.replacement dtlb_load_misses.stlb_hit dtlb_load_misses.walk_completed
+--- powermode at start
+profile:           fixed
+ppd profile:       performance
+platform profile:  performance
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2955 MHz avg (CPUs 0-15)
+E-core clock:      1572 MHz avg (CPUs 16-31)
+package temp:      60 °C
+--- powermode at end
+profile:           fixed
+ppd profile:       performance
+platform profile:  performance
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2449 MHz avg (CPUs 0-15)
+E-core clock:      1705 MHz avg (CPUs 16-31)
+package temp:      59 °C

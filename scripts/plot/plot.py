@@ -24,17 +24,19 @@ def timing(runs):
     print(s.to_string(index=False))
 
     if s.n.nunique() == 1:   # block-size sweep: GFLOP/s vs block size
-        flops = 2 * s.n.astype(float) ** 3 / 1e9
         fig, ax = plt.subplots(figsize=(6, 4))
-        ax.errorbar(s.block, s.gflops_median, marker="o", linewidth=2, capsize=3,
-                    yerr=[s.gflops_median - flops / s["max"], flops / s["min"] - s.gflops_median],
-                    color=COLORS["ikj_blocked"])
+        for kernel, d in s.groupby("kernel"):
+            flops = 2 * d.n.astype(float) ** 3 / 1e9
+            ax.errorbar(d.block, d.gflops_median, marker="o", linewidth=2, capsize=3, label=kernel,
+                        yerr=[d.gflops_median - flops / d["max"], flops / d["min"] - d.gflops_median],
+                        color=COLORS.get(kernel))
         ax.set_xscale("log", base=2)
-        ax.set_xticks(s.block, [str(b) for b in s.block])
+        ax.set_xticks(sorted(s.block.unique()), [str(b) for b in sorted(s.block.unique())])
         ax.set_xlabel("block size bs")
         ax.set_ylabel("GFLOP/s (median, bars = min..max)")
-        ax.set_title(f"ikj_blocked, N = {s.n.iloc[0]}: block-size sweep")
+        ax.set_title(f"N = {s.n.iloc[0]}: block-size sweep")
         ax.grid(True, alpha=0.3)
+        ax.legend(frameon=False)
         fig.tight_layout()
         fig.savefig(f"{run}/gflops.png", dpi=150)
         return
