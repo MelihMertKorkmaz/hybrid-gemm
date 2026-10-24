@@ -1,0 +1,21 @@
+Causal test of code placement: same sources as results/20261025_011259_overlap_check/, every loop aligned to 64 bytes
+date: 2026-10-25 01:15 +0300
+binary: gcc -O3 -march=native -std=gnu11 -fopenmp -falign-loops=64; sources = src/ (commit 17443fe + v3_ikj_packed.c)
+        + src/exp_kernels.c + src/bench_exp.c (copies in src/ here). All four hot loops start at a 64-byte boundary
+        and end within it (checked with objdump). All four give the same error at N = 513.
+design: 6 rounds x 12 configs in random order: 4 kernels x {N=256 4 KB pages, N=2000 2 MB pages, N=2000 4 KB pages};
+        CPU 8, block 256, check=0, start at package <= 70 C. run.sh = exact script (binary path is its 2nd argument).
+--- powermode at time of saving
+profile:           fixed
+ppd profile:       performance
+platform profile:  performance
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2463 MHz avg (CPUs 0-15)
+E-core clock:      1844 MHz avg (CPUs 16-31)
+package temp:      58 °C

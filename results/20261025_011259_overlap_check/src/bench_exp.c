@@ -1,0 +1,114 @@
+/* Time one kernel at one size and print one CSV line:
+ *     kernel,n,block,reps,seconds,gflops,error
+ * usage: gemm <ijk|ikj|ikj_blocked|ikj_packed> <n> [block=256] [check=1]
+ * One process = one trial; scripts/run/bench.sh repeats it. */
+#include <float.h>
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+#include "kernels.h"
+void gemm_ikj_blocked_ivdep(int, int, const float *, const float *, float *);
+void gemm_ikj_tile_ivdep(int, int, const float *, const float *, float *);
+
+static double now(void)
+{
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return t.tv_sec + t.tv_nsec * 1e-9;
+}
+
+static void run(const char *kernel, int n, int bs, const float *A, const float *B, float *C)
+{
+    if (strcmp(kernel, "ijk") == 0)
+        gemm_ijk(n, A, B, C);
+    else if (strcmp(kernel, "ikj") == 0)
+        gemm_ikj(n, A, B, C);
+    else if (strcmp(kernel, "blocked_ivdep") == 0)
+        gemm_ikj_blocked_ivdep(n, bs, A, B, C);
+    else if (strcmp(kernel, "tile_ivdep") == 0)
+        gemm_ikj_tile_ivdep(n, bs, A, B, C);
+    else if (strcmp(kernel, "ikj_blocked") == 0)
+        gemm_ikj_blocked(n, bs, A, B, C);
+    else
+        gemm_ikj_packed(n, bs, A, B, C);
+}
+
+/* max |C - exact| / max |exact|, where "exact" is A*B computed in double,
+ * one row at a time */
+static double rel_error(int n, const float *A, const float *B, const float *C)
+{
+    double *row = malloc(n * sizeof(double));
+    double err = 0, biggest = 0;
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++)
+            row[j] = 0;
+        for (int k = 0; k < n; k++)
+            for (int j = 0; j < n; j++)
+                row[j] += (double)A[i * n + k] * B[k * n + j];
+        for (int j = 0; j < n; j++) {
+            err = fmax(err, fabs(C[i * n + j] - row[j]));
+            biggest = fmax(biggest, fabs(row[j]));
+        }
+    }
+    free(row);
+    return err / biggest;
+}
+
+int main(int argc, char **argv)
+{
+    if (argc < 3) {
+        fprintf(stderr, "usage: %s <ijk|ikj|ikj_blocked|ikj_packed> <n> [block=256] [check=1]\n", argv[0]);
+        return 1;
+    }
+    const char *kernel = argv[1];
+    int n = atoi(argv[2]);
+    int bs = argc > 3 ? atoi(argv[3]) : 256;
+    int check = argc > 4 ? atoi(argv[4]) : 1;
+    int blocked = 1;
+    if (0) {
+        fprintf(stderr, "unknown kernel '%s'\n", kernel);
+        return 1;
+    }
+
+    /* 64-byte aligned so rows start on a cache line (size must be a multiple of 64) */
+    size_t bytes = ((size_t)n * n * sizeof(float) + 63) / 64 * 64;
+    float *A = aligned_alloc(64, bytes);
+    float *B = aligned_alloc(64, bytes);
+    float *C = aligned_alloc(64, bytes);
+
+    /* Fixed seed: identical inputs in every run. Writing every element also
+     * makes the OS map all pages now, not during the timed run. */
+    srand(1);
+    for (int i = 0; i < n * n; i++) {
+        A[i] = 2.0f * rand() / RAND_MAX - 1.0f;
+        B[i] = 2.0f * rand() / RAND_MAX - 1.0f;
+    }
+
+    /* Warm-up: untimed, loads caches/TLB; its result is the one we check */
+    memset(C, 0, bytes);
+    double t0 = now();
+    run(kernel, n, bs, A, B, C);
+    double t_warm = now() - t0;
+    double err = check ? rel_error(n, A, B, C) : NAN;
+
+    /* Very short runs are repeated so the timed part lasts >= 50 ms */
+    int reps = t_warm < 0.05 ? (int)(0.05 / t_warm) + 1 : 1;
+
+    memset(C, 0, bytes);
+    t0 = now();
+    for (int r = 0; r < reps; r++)
+        run(kernel, n, bs, A, B, C);
+    double t = (now() - t0) / reps;
+
+    printf("%s,%d,%d,%d,%.6g,%.3f,%.3g\n", kernel, n, blocked ? bs : 0, reps, t,
+           2.0 * n * n * n / t * 1e-9, err);
+
+    free(A);
+    free(B);
+    free(C);
+    /* float rounding error grows with n; more than n * epsilon means a bug */
+    return check && !(err <= n * FLT_EPSILON) ? 3 : 0;
+}

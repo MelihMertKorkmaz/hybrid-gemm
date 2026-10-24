@@ -1,0 +1,29 @@
+Causal test of the TLB explanation: blocked vs packed ikj on 4 KB pages vs 2 MB (transparent huge) pages
+date: 2026-10-25 01:03 +0300
+binary: build-gcc/gemm = commit 17443fe + v3_ikj_packed.c (GCC 13.3 -O3 -march=native), block 256, check=0, CPU 8
+huge pages: GLIBC_TUNABLES=glibc.malloc.hugetlb=1 (glibc 2.39: malloc calls madvise(MADV_HUGEPAGE) on large
+            allocations). THP: enabled=madvise, defrag=madvise. No code or system change.
+            Coverage checked in /proc/<pid>/smaps_rollup: N=2048 45 of 48 MB on 2 MB pages, N=2000 40 of 47 MB,
+            N=1000 / 1024 only ~6-8 of 12 MB (each 4 MB matrix only partly covers aligned 2 MB regions).
+            The packed kernel's 256 KB Bp buffer is too small for a huge page; it stays on 4 KB pages.
+design: 6 rounds; each round runs all 16 configs {4k, 2m} x {ikj_blocked, ikj_packed} x N {1000, 1024, 2000, 2048}
+        in random order; new process per run, started at package <= 70 C. run.sh is the exact script.
+events: cycles, fp_arith_inst_retired.256b_packed_single, dtlb_load_misses.stlb_hit, dtlb_load_misses.walk_completed,
+        l2_lines_in.all (all cpu_core/.../u, all counted 100 %)
+prediction written before running: if the TLB explains packed's gain, blocked on 2 MB pages reaches ~30 GFLOP/s at
+        N = 1000/2000. At N = 2048, 2 MB pages make the L2 set fixed by the virtual address, and 8 KB rows can then reach
+        only 256 L2 sets, so blocked should collide in every run.
+--- powermode at time of saving
+profile:           fixed
+ppd profile:       performance
+platform profile:  performance
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2549 MHz avg (CPUs 0-15)
+E-core clock:      1592 MHz avg (CPUs 16-31)
+package temp:      57 °C

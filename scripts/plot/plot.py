@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import FormatStrFormatter, NullFormatter
 import pandas as pd
 
-COLORS = {"ijk": "#2a78d6", "ikj": "#eb6834", "ikj_blocked": "#1baf7a"}
+COLORS = {"ijk": "#2a78d6", "ikj": "#eb6834", "ikj_blocked": "#1baf7a", "ikj_packed": "#eda100"}
 
 
 def timing(runs):

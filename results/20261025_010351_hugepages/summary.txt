@@ -1,0 +1,25 @@
+Median GFLOP/s of 6 runs; first-level DTLB misses (dtlb_load_misses.stlb_hit) per 256-float tile row; L2 B/FLOP min-max
+
+N     blocked 4k            blocked 2m            packed 4k   packed 2m   gap to packed closed by 2 MB pages
+1000  27.73  (5.1/row)      28.23  (2.1/row)      29.99       30.00       22 %  (partial huge-page coverage)
+1024  27.16  (5.1/row)      27.57  (2.6/row)      30.20       30.04       14 %  (partial huge-page coverage)
+2000  27.44  (6.8/row)      29.00  (0.21/row)     30.13       30.17       58 %
+2048  26.98  (6.4/row)      28.49  (0.80/row)     30.08       30.03       49 %
+
+L2 B/FLOP, blocked N=2048: 4k 0.043-2.308 (median 0.054), 2m 0.088-0.188 (median 0.098); packed 0.039-0.050 either way.
+GFLOP/s range, blocked N=2048: 4k 19.21-27.26, 2m 27.86-29.08.
+
+Conclusions:
+1. The TLB is causal, but explains only about half of packed's lead. Where huge pages cover the matrices (N = 2000,
+   2048), they cut blocked's TLB misses 8-32x and raise it 5.6-5.7 %, closing 49-58 % of the gap to packed.
+   Blocked on huge pages is still 1.1-1.5 GFLOP/s (4-5 %) slower than packed.
+2. The rest is not explained yet. Part of it is probably the code: at N = 256, where the two kernels' tiles have the
+   same layout and no TLB misses, blocked is still 30.15 vs 30.63 (results/20261025_005417_packed_counters/tlb.csv).
+   v2's inner loop has a runtime overlap check and min() bounds that v3 doesn't. Other untested candidates: 4K
+   aliasing (50x higher in blocked), and prefetch streams restarting at every tile row.
+3. Huge pages also removed blocked's bad N=2048 runs (19.2 -> 27.9 GFLOP/s worst case), as expected if physical page
+   placement causes them: on 2 MB pages the L2 set no longer depends on which pages the OS hands out.
+4. The N=2048 collision prediction was only half right: L2 traffic on 2 MB pages was higher than a good 4 KB run (median
+   0.098 vs 0.054 B/FLOP) in every run, but far from ikj's 2.0, and speed was better, not worse.
+5. One blocked N=1024 run on 2 MB pages was slow (19.99 GFLOP/s) with low L2 traffic (0.068 B/FLOP); cause unknown,
+   like the N=1056 dip in results/20261025_003930_l2conflicts_1024/.

@@ -1,6 +1,6 @@
 /* Time one kernel at one size and print one CSV line:
  *     kernel,n,block,reps,seconds,gflops,error
- * usage: gemm <ijk|ikj|ikj_blocked> <n> [block=256] [check=1]
+ * usage: gemm <ijk|ikj|ikj_blocked|ikj_packed> <n> [block=256] [check=1]
  * One process = one trial; scripts/run/bench.sh repeats it. */
 #include <float.h>
 #include <math.h>
@@ -24,8 +24,10 @@ static void run(const char *kernel, int n, int bs, const float *A, const float *
         gemm_ijk(n, A, B, C);
     else if (strcmp(kernel, "ikj") == 0)
         gemm_ikj(n, A, B, C);
-    else
+    else if (strcmp(kernel, "ikj_blocked") == 0)
         gemm_ikj_blocked(n, bs, A, B, C);
+    else
+        gemm_ikj_packed(n, bs, A, B, C);
 }
 
 /* max |C - exact| / max |exact|, where "exact" is A*B computed in double,
@@ -52,14 +54,14 @@ static double rel_error(int n, const float *A, const float *B, const float *C)
 int main(int argc, char **argv)
 {
     if (argc < 3) {
-        fprintf(stderr, "usage: %s <ijk|ikj|ikj_blocked> <n> [block=256] [check=1]\n", argv[0]);
+        fprintf(stderr, "usage: %s <ijk|ikj|ikj_blocked|ikj_packed> <n> [block=256] [check=1]\n", argv[0]);
         return 1;
     }
     const char *kernel = argv[1];
     int n = atoi(argv[2]);
     int bs = argc > 3 ? atoi(argv[3]) : 256;
     int check = argc > 4 ? atoi(argv[4]) : 1;
-    int blocked = strcmp(kernel, "ikj_blocked") == 0;
+    int blocked = strcmp(kernel, "ikj_blocked") == 0 || strcmp(kernel, "ikj_packed") == 0;
     if (!blocked && strcmp(kernel, "ijk") != 0 && strcmp(kernel, "ikj") != 0) {
         fprintf(stderr, "unknown kernel '%s'\n", kernel);
         return 1;

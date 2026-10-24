@@ -40,7 +40,7 @@ mkdir -p "$out"
 
 # One line per configuration: kernel:n:block
 configs=$(for k in $KERNELS; do for n in $SIZES; do
-    if [[ $k == ikj_blocked ]]; then for b in $BLOCKS; do echo "$k:$n:$b"; done
+    if [[ $k == ikj_blocked || $k == ikj_packed ]]; then for b in $BLOCKS; do echo "$k:$n:$b"; done
     else echo "$k:$n:0"; fi
 done; done)
 

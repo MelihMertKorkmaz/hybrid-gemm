@@ -1,0 +1,37 @@
+date: Sun Oct 25 12:50:52 AM +03 2026
+commit: 17443fe
+compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+GEMM_VARIANT:STRING=O3
+cpu: 8  rounds: 10  max_temp: 70
+--- powermode at start
+profile:           fixed
+ppd profile:       performance
+platform profile:  performance
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2434 MHz avg (CPUs 0-15)
+E-core clock:      1838 MHz avg (CPUs 16-31)
+package temp:      59 °C
+--- powermode at end
+profile:           fixed
+ppd profile:       performance
+platform profile:  performance
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2299 MHz avg (CPUs 0-15)
+E-core clock:      1805 MHz avg (CPUs 16-31)
+package temp:      59 °C
+--- note added afterwards
+binary: commit 17443fe plus the then-uncommitted v3_ikj_packed.c (kernel added in this run's session);
+ikj_blocked code is unchanged from 17443fe.
+During this sweep a <1 s correctness check (N <= 1000) ran once on CPU 12; it shares L3 with CPU 8.

@@ -1,0 +1,24 @@
+Does v2's runtime overlap check explain the rest of packed's lead over blocked?
+date: 2026-10-25 01:13 +0300
+binary: scratchpad build of src/ (commit 17443fe + v3_ikj_packed.c) plus src/exp_kernels.c, harness src/bench_exp.c
+        (bench.c with two extra kernel names). gcc -O3 -march=native -std=gnu11 -fopenmp (same flags as build-gcc).
+variants: blocked_ivdep = v2 + "#pragma GCC ivdep" on the j loop (no runtime overlap check, nothing else changed);
+          tile_ivdep = v3's loop shape (kb/jb, tile-relative indices) reading B in place (= v3 minus packing).
+          GCC opt-info: all vectorized, no aliasing versioning, no unroll-and-jam. The innermost loop is the same
+          6 instructions in all four kernels. All four give the same error at N = 7, 100, 256, 513, 1000.
+design: 8 rounds x 8 configs in random order: 4 kernels x {N=256 on 4 KB pages, N=2000 on 2 MB pages
+        (GLIBC_TUNABLES=glibc.malloc.hugetlb=1)}; CPU 8, block 256, check=0, start at package <= 70 C. run.sh = exact script.
+--- powermode at time of saving
+profile:           fixed
+ppd profile:       performance
+platform profile:  performance
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2624 MHz avg (CPUs 0-15)
+E-core clock:      1853 MHz avg (CPUs 16-31)
+package temp:      58 °C

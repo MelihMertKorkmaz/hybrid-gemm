@@ -6,5 +6,6 @@
 void gemm_ijk(int n, const float *A, const float *B, float *C);
 void gemm_ikj(int n, const float *A, const float *B, float *C);
 void gemm_ikj_blocked(int n, int bs, const float *A, const float *B, float *C);
+void gemm_ikj_packed(int n, int bs, const float *A, const float *B, float *C);
 
 #endif

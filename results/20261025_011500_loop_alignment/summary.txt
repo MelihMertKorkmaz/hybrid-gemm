@@ -1,0 +1,27 @@
+Median GFLOP/s of 6 runs; in brackets first-level DTLB misses per tile row (N=2000)
+
+kernel          N=256 4 KB    N=2000 2 MB      N=2000 4 KB
+ikj_blocked     31.58         31.19 (0.18)     28.59 (6.5)
+blocked_ivdep   30.65         30.01 (0.35)     25.59 (11.0)
+tile_ivdep      30.61         30.07 (0.31)     25.67 (10.9)
+ikj_packed      30.54         30.17 (0.02)     29.95 (0.11)
+
+Unaligned build of the same sources (results/20261025_011259_overlap_check/): tile_ivdep 28.97 at N=256, now 30.61.
+
+Conclusions:
+1. Code placement is causal: with every loop aligned, tile_ivdep (packed's code minus the copy) catches up with packed
+   at N=256 (30.61 vs 30.54) and on 2 MB pages at N=2000 (30.07 vs 30.17). Its 5 % deficit came from its hot loop
+   crossing a 64-byte boundary.
+2. In build-gcc/gemm, v2's hot loop also crosses a 64-byte boundary (bytes 56-84). That is the unexplained half of
+   packed's lead in results/20261025_010351_hugepages/: aligned v2 on 2 MB pages runs 31.19, vs 29.00 in build-gcc/gemm.
+3. The runtime overlap check is not the cause. Removing it (blocked_ivdep) makes v2 slower, not faster: 30.65 vs 31.58
+   at N=256. Why v2 is ~3 % faster than the other three once aligned is not explained.
+4. With aligned code, packing's speed gain at N=2000 on 4 KB pages is 29.95 vs 28.59 = +4.8 %, and on 2 MB pages
+   blocked is faster (31.19 vs 30.17). So packing's speed gain is the TLB; the memory layout adds nothing else. Packing's
+   other effect, removing blocked's run-to-run L2 collisions (results/20261025_005417_packed_counters/), is separate
+   and unaffected: code placement is fixed per binary, so it can't make runs vary.
+5. Without the overlap check, the unpacked variants suffer more from 4 KB pages (11 vs 6.5 DTLB misses per row, 25.6
+   vs 28.6 GFLOP/s). Not explained.
+6. Consequence for the project: all builds so far have default loop alignment, so differences of up to ~5-9 % between
+   kernels can come from code placement alone. Table 1's ijk / ikj / blocked gaps (up to 41x) are far larger than this,
+   but the blocked vs packed comparison (Table 3, ~10 %) is not.
