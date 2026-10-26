@@ -1,0 +1,20 @@
+date: Mon Oct 26 10:56:38 PM +03 2026
+commit: 3ad460d
+compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+kernel: 7.0.0-38-generic
+flags: -O3 -march=native -falign-loops=64
+cpu: 8  block: 256  perf_event_paranoid: 2
+--- powermode at start
+profile:           fixed
+ppd profile:       performance
+platform profile:  max-power
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2594 MHz avg (CPUs 0-15)
+E-core clock:      1569 MHz avg (CPUs 16-31)
+package temp:      56 °C

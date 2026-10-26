@@ -1,0 +1,30 @@
+Re-check after kernel 6.17 -> 7.0 (2026-10-26), same binary (built 2026-10-25 01:35), same microcode 0x133,
+same mitigations, powermode fixed 3400 2800 3600, platform profile max-power. Compared with results/20261025_013958.
+Clock on CPU 8 during packed N=2048: 3400 MHz (scaling_cur_freq, /proc/cpuinfo).
+
+kernel           N |  old med    old min-max |  new med    new min-max |   diff
+ijk            256 |     3.09   2.90-3.21    |     3.21   3.20-3.21    |  +3.9%
+ijk            512 |     2.90   1.53-3.10    |     3.09   2.45-3.09    |  +6.7%
+ijk           1024 |     0.70   0.63-0.79    |     0.69   0.68-0.74    |  -1.8%
+ijk           2048 |     0.65   0.64-0.65    |     0.67   0.66-0.68    |  +3.9%
+ikj            256 |    32.26  32.19-32.37   |    43.79  43.59-43.89   | +35.7%
+ikj            512 |    32.23  30.28-32.72   |    43.53  35.61-43.89   | +35.1%
+ikj           1024 |    22.20  19.64-26.84   |    24.58  23.43-25.15   | +10.7%
+ikj           2048 |    21.50  20.25-24.16   |    23.84  18.95-24.78   | +10.9%
+ikj_blocked    256 |    31.79  31.68-31.81   |    42.80  42.74-42.85   | +34.6%
+ikj_blocked    512 |    31.02  30.64-31.21   |    41.38  41.28-41.79   | +33.4%
+ikj_blocked   1024 |    28.28  25.06-29.17   |    38.67  32.38-39.19   | +36.7%
+ikj_blocked   2048 |    27.52  25.95-28.22   |    37.76  26.36-38.22   | +37.2%
+ikj_packed     256 |    30.71  30.38-30.76   |    41.48  41.47-41.59   | +35.1%
+ikj_packed     512 |    30.48  30.34-30.62   |    41.19  41.08-41.46   | +35.1%
+ikj_packed    1024 |    30.36  29.98-30.73   |    40.85  40.49-41.19   | +34.6%
+ikj_packed    2048 |    30.38  30.31-30.60   |    40.86  40.57-41.00   | +34.5%
+
+Sibling test (single runs, GFLOP/s): CPU 9 idle: packed N=1024 40.8-41.0, ikj N=256 43.7-43.8;
+CPU 9 running a shell busy loop: packed 23.5-24.6, ikj 16.9-18.3. A fully busy sibling cuts more than the old/new gap.
+Cause of the +35 % not found yet: kernel 7.0 vs 6.17, or the firmware mode behind the old 'performance' name.
+
+Firmware A/B (firmware_ab.csv, 3 single runs per config, same clock lock): platform "performance" vs
+"max-power" gave the same speed for ikj N=256 (43.9 vs 43.7) and packed (41.5/40.8 vs 41.3/40.8).
+blocked N=1024 was low in the max-power block (20.5-26.0); 6 runs straight after gave 33.1-39.2, so that
+dip was transient. The firmware mode does not explain the +35 %. Left: kernel 7.0 vs 6.17.

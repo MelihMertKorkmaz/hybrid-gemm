@@ -32,6 +32,7 @@ mkdir -p "$out"
     echo "date: $(date)"
     echo "commit: $(git rev-parse --short HEAD 2>/dev/null || echo none)"
     echo "compiler: $(gcc --version | head -1)"
+    echo "kernel: $(uname -r)"
     grep GEMM_VARIANT: build-gcc/CMakeCache.txt
     echo "flags: $(cat build-gcc/flags.txt)"
     echo "cpu: $CPU  rounds: $ROUNDS  max_temp: $MAX_TEMP"

@@ -1,0 +1,26 @@
+Linux 7.0 rerun (same binary as results/20261025_015355_conflicts/). 10 rounds, every configuration once per round in random order,
+counters in the same process as the timing. FLOP = scalar + 4 x 128b + 8 x 256b. L2 = 64 x l2_lines_in.all / FLOP (B/FLOP from L3).
+TLB/row = dtlb_load_misses.stlb_hit / (256b FMAs / 32) (first-level DTLB misses per 256-float tile row; inf for ijk = no 256b FMAs).
+
+ijk           1000 4k  n=10    3.16 (3.11-3.19)  L2 1.995 (1.962-2.016)  >0.1: 10/10  TLB/row inf  corr -0.50
+ijk           1024 4k  n=10    0.69 (0.68-0.69)  L2 41.828 (35.930-44.322)  >0.1: 10/10  TLB/row inf  corr +0.32
+ikj           1024 4k  n= 3   27.10 (22.52-27.92)  L2 1.993 (1.980-1.994)  >0.1: 3/3  TLB/row 0.69  corr -0.44
+ikj           2048 4k  n= 3   24.24 (22.66-24.50)  L2 2.006 (2.006-2.006)  >0.1: 3/3  TLB/row 1.17  corr -0.20
+ikj_blocked   1000 2m  n=10   40.81 (40.42-41.35)  L2 0.029 (0.027-0.043)  >0.1: 0/10  TLB/row 2.30  corr -0.01
+ikj_blocked   1000 4k  n=10   39.39 (38.94-39.80)  L2 0.029 (0.027-0.043)  >0.1: 0/10  TLB/row 5.70  corr +0.14
+ikj_blocked   1024 2m  n=10   40.34 (39.64-41.76)  L2 0.042 (0.037-0.052)  >0.1: 0/10  TLB/row 2.92  corr +0.41
+ikj_blocked   1024 4k  n=10   38.69 (38.04-39.02)  L2 0.037 (0.035-0.056)  >0.1: 0/10  TLB/row 5.86  corr +0.23
+ikj_blocked   2000 2m  n=10   41.46 (41.30-42.00)  L2 0.025 (0.024-0.039)  >0.1: 0/10  TLB/row 0.20  corr -0.23
+ikj_blocked   2000 4k  n=10   38.70 (38.12-38.88)  L2 0.028 (0.025-0.041)  >0.1: 0/10  TLB/row 7.32  corr +0.21
+ikj_blocked   2048 2m  n=10   39.68 (39.22-40.77)  L2 0.089 (0.073-0.098)  >0.1: 0/10  TLB/row 0.88  corr -0.01
+ikj_blocked   2048 4k  n=10   37.55 (37.01-38.22)  L2 0.044 (0.037-0.057)  >0.1: 0/10  TLB/row 7.39  corr +0.65
+ikj_packed    1000 2m  n=10   40.47 (40.16-41.07)  L2 0.033 (0.029-0.039)  >0.1: 0/10  TLB/row 0.05  corr -0.05
+ikj_packed    1000 4k  n=10   40.58 (40.06-41.05)  L2 0.030 (0.028-0.039)  >0.1: 0/10  TLB/row 0.14  corr +0.04
+ikj_packed    1024 2m  n=10   40.41 (40.08-41.08)  L2 0.037 (0.036-0.047)  >0.1: 0/10  TLB/row 0.05  corr -0.18
+ikj_packed    1024 4k  n=10   40.48 (40.21-40.96)  L2 0.037 (0.035-0.045)  >0.1: 0/10  TLB/row 0.11  corr +0.05
+ikj_packed    2000 2m  n=10   40.51 (40.15-40.96)  L2 0.029 (0.024-0.035)  >0.1: 0/10  TLB/row 0.02  corr +0.43
+ikj_packed    2000 4k  n=10   40.49 (39.97-40.90)  L2 0.034 (0.024-0.037)  >0.1: 0/10  TLB/row 0.08  corr +0.52
+ikj_packed    2048 2m  n=10   40.53 (40.08-40.98)  L2 0.050 (0.041-0.052)  >0.1: 0/10  TLB/row 0.01  corr +0.85
+ikj_packed    2048 4k  n=10   40.46 (39.91-40.84)  L2 0.038 (0.034-0.045)  >0.1: 0/10  TLB/row 0.11  corr +0.42
+
+Compared with 6.17: blocked collided in 4/10 (N=1024) and 8/10 (N=2048) runs there, 0/10 here.
