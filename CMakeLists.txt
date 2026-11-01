@@ -74,11 +74,14 @@ add_executable(gemm
   src/kernels/v0_ijk.c
   src/kernels/v1_ikj.c
   src/kernels/v2_ikj_blocked.c
-  src/kernels/v3_ikj_packed.c)
+  src/kernels/v3_ikj_packed.c
+  src/kernels/v4_ikj_packed_restrict.c
+  src/ref/openblas.c)
 gemm_configure(gemm)
+target_link_libraries(gemm PRIVATE PkgConfig::OPENBLAS)
 
 # Correctness, including sizes where the last block is a partial tile
-foreach(k ijk ikj ikj_blocked ikj_packed)
+foreach(k ijk ikj ikj_blocked ikj_packed ikj_packed_restrict openblas)
   foreach(n 7 33 100)
     add_test(NAME check_${k}_${n} COMMAND gemm ${k} ${n} 16)
   endforeach()

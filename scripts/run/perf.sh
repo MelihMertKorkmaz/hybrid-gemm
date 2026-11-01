@@ -26,6 +26,7 @@ mkdir -p "$out"
     echo "compiler: $(gcc --version | head -1)"
     echo "kernel: $(uname -r)"
     echo "flags: $(cat build-gcc/flags.txt)"
+    echo "openblas: $(OPENBLAS_NUM_THREADS=1 build-gcc/blas_sgemm | grep config)"
     echo "cpu: $CPU  block: $BLOCK  perf_event_paranoid: $(cat /proc/sys/kernel/perf_event_paranoid)"
     echo "--- powermode at start"
     powermode status
@@ -36,7 +37,7 @@ for k in $KERNELS; do
         for events in "$FLOPS" "$MEMORY"; do
             # cpu_core/.../u = P-core counters, user space only
             # perf itself runs on CPU 8, so the program never starts on an E-core
-            taskset -c "$CPU" perf stat -x, -o "$out/tmp" -e "$(sed 's|[^,]*|cpu_core/&/u|g' <<< "$events")" \
+            OPENBLAS_NUM_THREADS=1 taskset -c "$CPU" perf stat -x, -o "$out/tmp" -e "$(sed 's|[^,]*|cpu_core/&/u|g' <<< "$events")" \
                 build-gcc/gemm "$k" "$n" "$BLOCK" 0 > /dev/null
             grep -v '^#' "$out/tmp" | grep . | sed "s|^|$k,$n,|" >> "$out/perf.csv"
         done

@@ -35,6 +35,7 @@ mkdir -p "$out"
     echo "kernel: $(uname -r)"
     grep GEMM_VARIANT: build-gcc/CMakeCache.txt
     echo "flags: $(cat build-gcc/flags.txt)"
+    echo "openblas: $(OPENBLAS_NUM_THREADS=1 build-gcc/blas_sgemm | grep config)"
     echo "cpu: $CPU  rounds: $ROUNDS  max_temp: $MAX_TEMP"
     echo "--- powermode at start"
     powermode status
@@ -42,7 +43,7 @@ mkdir -p "$out"
 
 # One line per configuration: kernel:n:block
 configs=$(for k in $KERNELS; do for n in $SIZES; do
-    if [[ $k == ikj_blocked || $k == ikj_packed ]]; then for b in $BLOCKS; do echo "$k:$n:$b"; done
+    if [[ $k == ikj_blocked || $k == ikj_packed* ]]; then for b in $BLOCKS; do echo "$k:$n:$b"; done
     else echo "$k:$n:0"; fi
 done; done)
 
@@ -51,7 +52,7 @@ for round in $(seq "$ROUNDS"); do
     for c in $(shuf <<< "$configs"); do
         IFS=: read -r k n b <<< "$c"
         while (( $(pkg_temp) > MAX_TEMP )); do sleep 2; done
-        line=$(OMP_NUM_THREADS=1 taskset -c "$CPU" build-gcc/gemm "$k" "$n" "$b")
+        line=$(OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 taskset -c "$CPU" build-gcc/gemm "$k" "$n" "$b")
         echo "$round,$line" | tee -a "$out/times.csv"
     done
 done
