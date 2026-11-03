@@ -9,6 +9,9 @@ void gemm_ikj_blocked(int n, int bs, const float *A, const float *B, float *C);
 void gemm_ikj_packed(int n, int bs, const float *A, const float *B, float *C);
 void gemm_ikj_packed_restrict(int n, int bs, const float *restrict A, const float *restrict B,
                               float *restrict C);
+/* v5/v6: register-blocked (6 x 16 micro-kernel); kc = depth of a k slice (KC) */
+void gemm_micro(int n, int kc, const float *A, const float *B, float *C);
+void gemm_micro_avx2(int n, int kc, const float *A, const float *B, float *C);
 
 /* reference, src/ref/openblas.c */
 void gemm_openblas(int n, const float *A, const float *B, float *C);

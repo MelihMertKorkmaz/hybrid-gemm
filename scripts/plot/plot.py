@@ -11,7 +11,8 @@ from matplotlib.ticker import FormatStrFormatter, NullFormatter
 import pandas as pd
 
 COLORS = {"ijk": "#2a78d6", "ikj": "#eb6834", "ikj_blocked": "#1baf7a", "ikj_packed": "#eda100",
-          "ikj_packed_restrict": "#8a5cd1", "openblas": "#555555"}
+          "ikj_packed_restrict": "#8a5cd1", "micro": "#c93c3c", "micro_avx2": "#2fa3b8",
+          "openblas": "#555555"}
 
 
 def timing(runs):
