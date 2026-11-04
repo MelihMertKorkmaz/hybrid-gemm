@@ -1,0 +1,23 @@
+Trying loop 1 as candidate
+loop 1 is not innermost
+  FAILED: cannot analyze data dependencies
+Trying loop 5 as candidate
+loop 5 is not innermost
+  FAILED: data dependencies exist across iterations
+Trying loop 4 as candidate
+loop 4 is innermost
+loop is innermost
+  SUCCESS: may be parallelized
+Trying loop 2 as candidate
+loop 2 is not innermost
+  FAILED: data dependencies exist across iterations
+Trying loop 3 as candidate
+loop 3 is innermost
+loop is innermost
+  SUCCESS: may be parallelized
+--- parallelized (source line:column):
+src/kernels/v1_ikj_restrict.c:10:31: optimized: parallelizing inner loop 4
+src/kernels/v1_ikj_restrict.c:10:31: optimized: parallelizing inner loop 3
+--- run-time checks (parallel only if iterations - 1 > value):
+      1 if (_129 > 798)
+      1 if (_52 > 798)

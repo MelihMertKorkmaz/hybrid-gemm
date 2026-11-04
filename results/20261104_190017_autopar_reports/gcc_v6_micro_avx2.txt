@@ -1,0 +1,59 @@
+Trying loop 2 as candidate
+loop 2 is not innermost
+Trying loop 3 as candidate
+loop 3 is innermost
+Trying loop 1 as candidate
+loop 1 is innermost
+Trying loop 1 as candidate
+loop 1 is not innermost
+  FAILED: cannot analyze data dependencies
+Trying loop 2 as candidate
+loop 2 is not innermost
+  FAILED: number of iterations not known
+Trying loop 3 as candidate
+loop 3 is not innermost
+  FAILED: cannot analyze data dependencies
+Trying loop 4 as candidate
+loop 4 is not innermost
+  FAILED: cannot analyze data dependencies
+Trying loop 5 as candidate
+loop 5 is innermost
+Trying loop 9 as candidate
+loop 9 is not innermost
+  FAILED: scalar dependency between iterations
+Trying loop 14 as candidate
+loop 14 is innermost
+loop is innermost
+  SUCCESS: may be parallelized
+Trying loop 13 as candidate
+loop 13 is innermost
+loop is innermost
+  SUCCESS: may be parallelized
+Trying loop 10 as candidate
+loop 10 is innermost
+loop is innermost
+  SUCCESS: may be parallelized
+Trying loop 6 as candidate
+loop 6 is not innermost
+  FAILED: scalar dependency between iterations
+Trying loop 12 as candidate
+loop 12 is innermost
+loop is innermost
+  SUCCESS: may be parallelized
+Trying loop 7 as candidate
+loop 7 is innermost
+loop is innermost
+  SUCCESS: may be parallelized
+--- parallelized (source line:column):
+src/kernels/v6_micro_avx2.c:23:27: optimized: parallelizing inner loop 14
+src/kernels/v6_micro_avx2.c:23:27: optimized: parallelizing inner loop 13
+src/kernels/v6_micro_avx2.c:23:27: optimized: parallelizing inner loop 10
+src/kernels/v6_micro_avx2.c:31:27: optimized: parallelizing inner loop 12
+src/kernels/v6_micro_avx2.c:31:27: optimized: parallelizing inner loop 7
+--- run-time checks (parallel only if iterations - 1 > value):
+      1 if (_553 > 798)
+      1 if (_618 > 798)
+      1 if (_702 > 798)
+      1 if (_796 > 798)
+      2 if (_87 > 0)
+      1 if (_973 > 798)

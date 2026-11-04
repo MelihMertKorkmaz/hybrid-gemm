@@ -1,0 +1,29 @@
+Trying loop 1 as candidate
+loop 1 is not innermost
+  FAILED: number of iterations not known
+Trying loop 2 as candidate
+loop 2 is not innermost
+  FAILED: number of iterations not known
+Trying loop 3 as candidate
+loop 3 is not innermost
+  FAILED: number of iterations not known
+Trying loop 5 as candidate
+loop 5 is not innermost
+  FAILED: data dependencies exist across iterations
+Trying loop 6 as candidate
+loop 6 is not innermost
+  FAILED: data dependencies exist across iterations
+Trying loop 7 as candidate
+loop 7 is innermost
+loop is innermost
+  SUCCESS: may be parallelized
+Trying loop 4 as candidate
+loop 4 is innermost
+loop is innermost
+  FAILED: cannot analyze data dependencies
+--- parallelized (source line:column):
+src/kernels/v3_ikj_packed.c:30:43: optimized: parallelizing inner loop 7
+--- run-time checks (parallel only if iterations - 1 > value):
+      1 if (_107 > 798)
+      2 if (_67 > 0)
+      2 if (_68 > 0)

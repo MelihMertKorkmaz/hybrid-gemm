@@ -1,0 +1,12 @@
+Trying loop 1 as candidate
+loop 1 is not innermost
+  FAILED: data dependencies exist across iterations
+Trying loop 2 as candidate
+loop 2 is not innermost
+  FAILED: data dependencies exist across iterations
+Trying loop 3 as candidate
+loop 3 is innermost
+  FAILED: it is not a part of reduction.
+--- parallelized (source line:column):
+none
+--- run-time checks (parallel only if iterations - 1 > value):

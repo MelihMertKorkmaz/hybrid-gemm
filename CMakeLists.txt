@@ -9,9 +9,11 @@ find_package(OpenMP REQUIRED COMPONENTS C)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(OPENBLAS REQUIRED IMPORTED_TARGET openblas)
 
-# Build variant: O3 (default), O3_novec, O0
-set(GEMM_VARIANT "O3" CACHE STRING "Optimization variant: O3 | O3_novec | O0")
-set_property(CACHE GEMM_VARIANT PROPERTY STRINGS O3 O3_novec O0)
+# Build variant: O3 (default), O3_novec, O0, O3_autopar (GCC), O3_polly (Clang)
+set(GEMM_VARIANT "O3" CACHE STRING "Optimization variant: O3 | O3_novec | O0 | O3_autopar | O3_polly")
+set_property(CACHE GEMM_VARIANT PROPERTY STRINGS O3 O3_novec O0 O3_autopar O3_polly)
+# GCC auto-parallelization fixes the thread count at compile time
+set(GEMM_AUTOPAR_THREADS 8 CACHE STRING "Threads for O3_autopar")
 
 # -falign-loops=64: every loop starts on a 64-byte boundary. Otherwise a kernel's tiny hot loop may
 # happen to cross a 64-byte instruction-fetch block, which alone changes its speed by ~5-9 %
@@ -22,11 +24,17 @@ elseif(GEMM_VARIANT STREQUAL "O3_novec")
   set(GEMM_OPT_FLAGS -O3 -march=native -fno-tree-vectorize -falign-loops=64)
 elseif(GEMM_VARIANT STREQUAL "O0")
   set(GEMM_OPT_FLAGS -O0)
+elseif(GEMM_VARIANT STREQUAL "O3_autopar")
+  set(GEMM_OPT_FLAGS -O3 -march=native -falign-loops=64 -ftree-parallelize-loops=${GEMM_AUTOPAR_THREADS})
+elseif(GEMM_VARIANT STREQUAL "O3_polly")
+  # SHELL: keeps each -mllvm next to its option (CMake would merge repeated flags)
+  set(GEMM_OPT_FLAGS -O3 -march=native -falign-loops=64 "SHELL:-mllvm -polly" "SHELL:-mllvm -polly-parallel")
 else()
   message(FATAL_ERROR "Unknown GEMM_VARIANT '${GEMM_VARIANT}'")
 endif()
 # so the run scripts can record the exact flags in meta.txt
 string(JOIN " " GEMM_FLAGS_TEXT ${GEMM_OPT_FLAGS})
+string(REPLACE "SHELL:" "" GEMM_FLAGS_TEXT "${GEMM_FLAGS_TEXT}")
 file(WRITE ${CMAKE_BINARY_DIR}/flags.txt "${GEMM_FLAGS_TEXT}\n")
 
 # Vectorization reports, written to ${CMAKE_BINARY_DIR}/vecreport/
@@ -73,6 +81,8 @@ add_executable(gemm
   src/harness/bench.c
   src/kernels/v0_ijk.c
   src/kernels/v1_ikj.c
+  src/kernels/v0_ijk_restrict.c
+  src/kernels/v1_ikj_restrict.c
   src/kernels/v2_ikj_blocked.c
   src/kernels/v3_ikj_packed.c
   src/kernels/v4_ikj_packed_restrict.c
@@ -83,7 +93,7 @@ gemm_configure(gemm)
 target_link_libraries(gemm PRIVATE PkgConfig::OPENBLAS)
 
 # Correctness, including sizes where the last block is a partial tile
-foreach(k ijk ikj ikj_blocked ikj_packed ikj_packed_restrict micro micro_avx2 openblas)
+foreach(k ijk ikj ijk_restrict ikj_restrict ikj_blocked ikj_packed ikj_packed_restrict micro micro_avx2 openblas)
   foreach(n 7 33 100)
     add_test(NAME check_${k}_${n} COMMAND gemm ${k} ${n} 16)
   endforeach()

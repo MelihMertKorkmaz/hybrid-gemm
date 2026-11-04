@@ -1,0 +1,22 @@
+Trying loop 1 as candidate
+loop 1 is not innermost
+  FAILED: number of iterations not known
+Trying loop 2 as candidate
+loop 2 is not innermost
+  FAILED: number of iterations not known
+Trying loop 3 as candidate
+loop 3 is not innermost
+  FAILED: number of iterations not known
+Trying loop 4 as candidate
+loop 4 is not innermost
+  FAILED: data dependencies exist across iterations
+Trying loop 5 as candidate
+loop 5 is not innermost
+  FAILED: data dependencies exist across iterations
+Trying loop 6 as candidate
+loop 6 is innermost
+loop is innermost
+  FAILED: data dependencies exist across iterations
+--- parallelized (source line:column):
+none
+--- run-time checks (parallel only if iterations - 1 > value):

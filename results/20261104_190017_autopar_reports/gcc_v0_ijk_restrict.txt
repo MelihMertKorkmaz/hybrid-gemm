@@ -1,0 +1,7 @@
+Trying loop 1 as candidate
+loop 1 is not innermost
+  SUCCESS: may be parallelized
+--- parallelized (source line:column):
+src/kernels/v0_ijk_restrict.c:8:23: optimized: parallelizing outer loop 1
+--- run-time checks (parallel only if iterations - 1 > value):
+      1 if (_92 > 14)

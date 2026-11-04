@@ -1,0 +1,50 @@
+date: Wed Nov  4 07:02:46 PM +03 2026
+commit: e1faab2
+kernel: 7.0.0-38-generic
+build build-autopar-16: /usr/bin/gcc -O3 -march=native -falign-loops=64 -ftree-parallelize-loops=16
+build build-autopar-24: /usr/bin/gcc -O3 -march=native -falign-loops=64 -ftree-parallelize-loops=24
+build build-autopar-32: /usr/bin/gcc -O3 -march=native -falign-loops=64 -ftree-parallelize-loops=32
+build build-autopar-8: /usr/bin/gcc -O3 -march=native -falign-loops=64 -ftree-parallelize-loops=8
+build build-clang: clang -O3 -march=native -falign-loops=64
+build build-gcc: gcc -O3 -march=native -falign-loops=64
+build build-polly: /usr/bin/clang -O3 -march=native -falign-loops=64 -mllvm -polly -mllvm -polly-parallel
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+clang: Ubuntu clang version 18.1.3 (1ubuntu1)
+openblas: OpenBLAS config: OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64
+OMP_PLACES=threads OMP_PROC_BIND=close OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=<threads>, run under taskset
+OMP_SCHEDULE: unset (static)
+placement serial: CPUs 8
+placement p8: CPUs 0,2,4,6,8,10,12,14
+placement p16: CPUs 0-15
+placement e16: CPUs 16-31
+placement pe24: CPUs 0,2,4,6,8,10,12,14,16-31
+placement all32: CPUs 0-31
+rounds: 5  max_temp: 70
+--- powermode at start
+profile:           fixed
+ppd profile:       performance
+platform profile:  max-power
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2795 MHz avg (CPUs 0-15)
+E-core clock:      1608 MHz avg (CPUs 16-31)
+package temp:      55 °C
+--- powermode at end
+profile:           fixed
+ppd profile:       performance
+platform profile:  max-power
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2656 MHz avg (CPUs 0-15)
+E-core clock:      1674 MHz avg (CPUs 16-31)
+package temp:      60 °C

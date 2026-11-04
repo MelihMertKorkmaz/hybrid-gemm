@@ -1,0 +1,7 @@
+v1_ikj_restrict.c:10:13: remark: The following errors keep this region from being a Scop. [-Rpass-missed=polly-detect]
+v1_ikj_restrict.c:11:37: remark: Invalid Scop candidate ends here. [-Rpass-missed=polly-detect]
+v1_ikj_restrict.c:11:37: remark: No profitable polyhedral optimization found [-Rpass-missed=polly-detect]
+v1_ikj_restrict.c:11:37: remark: The array subscript of "UNKNOWN" is not affine [-Rpass-missed=polly-detect]
+v1_ikj_restrict.c:7:5: remark: The following errors keep this region from being a Scop. [-Rpass-missed=polly-detect]
+v1_ikj_restrict.c:8:9: remark: The following errors keep this region from being a Scop. [-Rpass-missed=polly-detect]
+v1_ikj_restrict.c:9:23: remark: The array subscript of "UNKNOWN" is not affine [-Rpass-missed=polly-detect]

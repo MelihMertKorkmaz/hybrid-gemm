@@ -1,0 +1,18 @@
+v0_ijk                       gcc: nothing                polly: parallel code
+v0_ijk_restrict              gcc: parallel code          polly: parallel code
+v1_ikj                       gcc: nothing                polly: nothing
+v1_ikj_restrict              gcc: parallel code          polly: nothing
+v2_ikj_blocked               gcc: nothing                polly: nothing
+v3_ikj_packed                gcc: parallel code          polly: nothing
+v4_ikj_packed_restrict       gcc: parallel code          polly: nothing
+v5_micro                     gcc: parallel code          polly: nothing
+v6_micro_avx2                gcc: parallel code          polly: nothing
+v0_ijk                       gcc: nothing                polly: parallel code
+v0_ijk_restrict              gcc: parallel code          polly: parallel code
+v1_ikj                       gcc: nothing                polly: nothing
+v1_ikj_restrict              gcc: parallel code          polly: nothing
+v2_ikj_blocked               gcc: nothing                polly: nothing
+v3_ikj_packed                gcc: parallel code          polly: nothing
+v4_ikj_packed_restrict       gcc: parallel code          polly: nothing
+v5_micro                     gcc: parallel code          polly: nothing
+v6_micro_avx2                gcc: parallel code          polly: nothing

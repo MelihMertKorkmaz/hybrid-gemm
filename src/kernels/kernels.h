@@ -5,6 +5,9 @@
 
 void gemm_ijk(int n, const float *A, const float *B, float *C);
 void gemm_ikj(int n, const float *A, const float *B, float *C);
+/* v0/v1 with restrict: auto-parallelization experiment only */
+void gemm_ijk_restrict(int n, const float *restrict A, const float *restrict B, float *restrict C);
+void gemm_ikj_restrict(int n, const float *restrict A, const float *restrict B, float *restrict C);
 void gemm_ikj_blocked(int n, int bs, const float *A, const float *B, float *C);
 void gemm_ikj_packed(int n, int bs, const float *A, const float *B, float *C);
 void gemm_ikj_packed_restrict(int n, int bs, const float *restrict A, const float *restrict B,
