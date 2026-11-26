@@ -1,7 +1,7 @@
 /* v1: i-k-j. Row i of C += A[i][k] * row k of B. */
 #include "kernels.h"
 
-void gemm_ikj(int n, const float *A, const float *B, float *C)
+void gemm_ikj(int n, const float *restrict A, const float *restrict B, float *restrict C)
 {
     for (int i = 0; i < n; i++)
         for (int k = 0; k < n; k++) {

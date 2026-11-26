@@ -1,7 +1,9 @@
-/* v0: naive i-j-k. One dot product per element of C. */
+/* v0: naive i-j-k. One dot product per element of C.
+ * restrict: A, B and C never overlap, so a store to C cannot change A or B.
+ * Without it GCC auto-parallelizes nothing. */
 #include "kernels.h"
 
-void gemm_ijk(int n, const float *A, const float *B, float *C)
+void gemm_ijk(int n, const float *restrict A, const float *restrict B, float *restrict C)
 {
     for (int i = 0; i < n; i++)
         for (int j = 0; j < n; j++) {

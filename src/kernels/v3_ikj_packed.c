@@ -6,7 +6,7 @@
 
 static int min(int a, int b) { return a < b ? a : b; }
 
-void gemm_ikj_packed(int n, int bs, const float *A, const float *B, float *C)
+void gemm_ikj_packed(int n, int bs, const float *restrict A, const float *restrict B, float *restrict C)
 {
     /* room for one full tile, rounded up to whole 64-byte cache lines */
     size_t bytes = ((size_t)bs * bs * sizeof(float) + 63) / 64 * 64;
