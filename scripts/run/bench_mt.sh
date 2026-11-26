@@ -2,7 +2,7 @@
 # Multicore benchmark. Like bench.sh, but every configuration names its own build,
 # CPU placement and thread count. Configurations come from a file, one per line:
 #     <placement> <build-dir> <threads> <kernel> <n> <block>
-# Placements (CPU IDs from docs/topology.md):
+# Placements (CPU map: PERFORMANCE.md):
 #     serial  CPU 8                    p8    P-cores, one thread per core
 #     p16     P-cores with SMT         e16   E-cores only
 #     pe24    all cores, no SMT        all32 every CPU
@@ -29,7 +29,7 @@ mhz() { for c in $1; do echo $(( $(</sys/devices/system/cpu/cpu$c/cpufreq/cpuinf
         | awk '{s += $1} END {printf "%d", s / NR}'; }
 
 profile=$(powermode status --short)
-[[ $profile == fixed ]] || { echo "run 'powermode fixed P E U' first (see docs/methodology.md)" >&2; exit 1; }
+[[ $profile == fixed ]] || { echo "run 'powermode fixed P E U' first (see README.md)" >&2; exit 1; }
 
 out=${OUT:-results/$(date +%Y%m%d_%H%M%S)_mt}
 mkdir -p "$out"

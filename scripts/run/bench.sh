@@ -13,7 +13,7 @@ KERNELS=${KERNELS:-"ijk ikj ikj_blocked ikj_packed"}
 SIZES=${SIZES:-"256 512 1024 2048"}
 BLOCKS=${BLOCKS:-256}   # best in the block sweep, results/20261024_180803
 ROUNDS=${ROUNDS:-5}
-CPU=${CPU:-8}             # P-core from docs/topology.md
+CPU=${CPU:-8}             # a P-core (CPU map: PERFORMANCE.md)
 MAX_TEMP=${MAX_TEMP:-70}  # wait until the CPU package is this cool (°C) before each run
 
 pkg_temp() {
@@ -24,7 +24,7 @@ pkg_temp() {
 
 profile=$(powermode status --short)
 [[ $profile == fixed || ${ALLOW_TURBO:-0} == 1 && $profile == bench ]] \
-    || { echo "run 'powermode fixed P E U' first (see docs/methodology.md)" >&2; exit 1; }
+    || { echo "run 'powermode fixed P E U' first (see README.md)" >&2; exit 1; }
 
 out=${OUT:-results/$(date +%Y%m%d_%H%M%S)}
 mkdir -p "$out"

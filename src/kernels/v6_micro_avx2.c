@@ -1,7 +1,6 @@
 /* v6: v5 with the micro-kernel written in AVX2 intrinsics. Packing and the five
  * loops around it are copied unchanged from v5, so v5 vs v6 compares only how
- * the 6 x 16 block is computed. Needs AVX2 + FMA (-march=native here).
- * Lesson: docs/explained/microkernel.md, section 8. */
+ * the 6 x 16 block is computed. Needs AVX2 + FMA (-march=native here). */
 #include <immintrin.h>
 #include <stdlib.h>
 #include "kernels.h"

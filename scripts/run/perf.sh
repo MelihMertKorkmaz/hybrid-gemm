@@ -16,7 +16,7 @@ MEMORY="l1d.replacement,l2_lines_in.all,longest_lat_cache.miss,dtlb_load_misses.
 
 profile=$(powermode status --short)
 [[ $profile == fixed || ${ALLOW_TURBO:-0} == 1 && $profile == bench ]] \
-    || { echo "run 'powermode fixed P E U' first (see docs/methodology.md)" >&2; exit 1; }
+    || { echo "run 'powermode fixed P E U' first (see README.md)" >&2; exit 1; }
 
 out=results/$(date +%Y%m%d_%H%M%S)_perf
 mkdir -p "$out"

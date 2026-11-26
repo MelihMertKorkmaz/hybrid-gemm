@@ -1,7 +1,7 @@
 /* v5: register-blocked GEMM in plain C (Goto / BLIS loop structure).
  * C is computed in 6 x 16 blocks that stay in registers for a whole KC slice;
  * A and B are packed so the micro-kernel reads both as one forward stream.
- * Lesson: docs/explained/microkernel.md, sections 4-7. */
+ * Why 6 x 16: PERFORMANCE.md. */
 #include <stdlib.h>
 #include "kernels.h"
 
