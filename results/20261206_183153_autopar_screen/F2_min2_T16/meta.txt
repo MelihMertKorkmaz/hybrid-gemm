@@ -1,0 +1,4 @@
+date: Sun Dec  6 06:32:02 PM +03 2026
+commit: d1657fa
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+flags: -O3 -march=native -falign-loops=64 -fopenmp -ftree-parallelize-loops=16 --param=parloops-min-per-thread=2

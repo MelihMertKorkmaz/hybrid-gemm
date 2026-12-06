@@ -1,0 +1,10 @@
+serial build-gcc 1 ikj 2048 0
+serial build-gcc 1 ikj 1024 0
+serial build-gcc 1 ikj_packed 512 256
+serial build-gcc 1 micro 256 256
+p8 build-autopar-8 8 ikj 2048 0 OMP_WAIT_POLICY=active
+p16 build-autopar-16 16 ikj 2048 0 OMP_WAIT_POLICY=active
+e16 build-autopar-16 16 ikj 2048 0 OMP_WAIT_POLICY=active
+all32 build-autopar-min2-32 32 ikj 1024 0 OMP_WAIT_POLICY=active
+p8 build-autopar-min2-8 8 ikj_packed 512 256 OMP_WAIT_POLICY=active
+p8 build-autopar-min2-8 8 micro 256 256 OMP_WAIT_POLICY=active

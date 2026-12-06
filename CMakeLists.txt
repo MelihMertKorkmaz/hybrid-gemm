@@ -96,6 +96,12 @@ add_executable(gemm
   src/ref/openblas.c)
 gemm_configure(gemm)
 target_link_libraries(gemm PRIVATE PkgConfig::OPENBLAS)
+# The harness stays serial in autopar builds: GCC parallelized the inner loop of its double
+# reference check, which then forked N^2 times (47 min for one N=2048 check on 32 threads).
+# The timed code is unaffected: it only calls the kernels. Polly leaves the harness serial anyway.
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+  set_source_files_properties(src/harness/bench.c PROPERTIES COMPILE_OPTIONS -ftree-parallelize-loops=1)
+endif()
 
 # Correctness, including sizes where the last block is a partial tile
 foreach(k ijk ikj ikj_blocked ikj_packed micro micro_avx2 openblas)

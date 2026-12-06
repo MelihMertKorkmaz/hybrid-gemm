@@ -1,0 +1,1 @@
+-O3 -march=native -falign-loops=64 -ftree-parallelize-loops=8 -fprofile-use -fopt-info-loop-optimized -fdump-tree-parloops2-details

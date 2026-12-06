@@ -1,0 +1,62 @@
+Trying loop 1 as candidate
+loop 1 is innermost
+Trying loop 2 as candidate
+loop 2 is not innermost
+  SUCCESS: may be parallelized
+Trying loop 1 as candidate
+loop 1 is not innermost
+  FAILED: cannot analyze data dependencies
+Trying loop 2 as candidate
+loop 2 is not innermost
+  FAILED: number of iterations not known
+Trying loop 6 as candidate
+loop 6 is not innermost
+  FAILED: scalar dependency between iterations
+Trying loop 7 as candidate
+loop 7 is innermost
+loop is innermost
+  SUCCESS: may be parallelized
+Trying loop 12 as candidate
+loop 12 is innermost
+loop is innermost
+  SUCCESS: may be parallelized
+Trying loop 3 as candidate
+loop 3 is not innermost
+  FAILED: cannot analyze data dependencies
+Trying loop 9 as candidate
+loop 9 is not innermost
+  FAILED: scalar dependency between iterations
+Trying loop 10 as candidate
+loop 10 is innermost
+loop is innermost
+  SUCCESS: may be parallelized
+Trying loop 13 as candidate
+loop 13 is innermost
+loop is innermost
+  SUCCESS: may be parallelized
+Trying loop 14 as candidate
+loop 14 is innermost
+loop is innermost
+  SUCCESS: may be parallelized
+Trying loop 4 as candidate
+loop 4 is not innermost
+  FAILED: cannot analyze data dependencies
+Trying loop 5 as candidate
+loop 5 is innermost
+loop is innermost
+  FAILED: cannot analyze data dependencies
+--- parallelized (source line:column):
+src/kernels/v6_micro_avx2.c:95:27: optimized: parallelizing outer loop 2
+src/kernels/v6_micro_avx2.c:30:27: optimized: parallelizing inner loop 7
+src/kernels/v6_micro_avx2.c:30:27: optimized: parallelizing inner loop 12
+src/kernels/v6_micro_avx2.c:22:27: optimized: parallelizing inner loop 10
+src/kernels/v6_micro_avx2.c:22:27: optimized: parallelizing inner loop 13
+src/kernels/v6_micro_avx2.c:22:27: optimized: parallelizing inner loop 14
+--- run-time checks (parallel only if iterations - 1 > value):
+      1 if (_1006 > 3198)
+      1 if (_1093 > 3198)
+      1 if (_223 > 62)
+      1 if (_553 > 3198)
+      1 if (_721 > 3198)
+      2 if (_87 > 0)
+      1 if (_904 > 3198)

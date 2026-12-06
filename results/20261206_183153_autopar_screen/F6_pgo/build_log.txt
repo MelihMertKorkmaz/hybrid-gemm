@@ -1,0 +1,87 @@
+[1/13] Building C object CMakeFiles/gemm.dir/src/ref/openblas.c.o
+[2/13] Building C object CMakeFiles/omp_hello.dir/tests/smoke/omp_hello.c.o
+/home/mekayevski/Desktop/projects/hpc/tests/smoke/omp_hello.c: In function ‘main._omp_fn.0’:
+/home/mekayevski/Desktop/projects/hpc/tests/smoke/omp_hello.c:17:1: warning: ‘/home/mekayevski/Desktop/projects/hpc/build-pgo/CMakeFiles/omp_hello.dir/tests/smoke/omp_hello.c.gcda’ profile count data file not found [-Wmissing-profile]
+   17 | }
+      | ^
+[3/13] Building C object CMakeFiles/gemm.dir/src/kernels/v2_ikj_blocked.c.o
+[4/13] Linking C executable omp_hello
+[5/13] Building C object CMakeFiles/gemm.dir/src/kernels/v0_ijk.c.o
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v0_ijk.c:8:23: optimized: parallelizing outer loop 1
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v0_ijk.c:11:31: optimized: loop vectorized using 16 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v0_ijk.c:11:31: optimized: loop with 2 iterations completely unrolled (header execution count 633804)
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v0_ijk.c:6:6: optimized: basic block part vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v0_ijk.c:11:31: optimized: loop vectorized using 16 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v0_ijk.c:11:31: optimized: loop with 2 iterations completely unrolled (header execution count 2535216)
+[6/13] Building C object CMakeFiles/blas_sgemm.dir/tests/smoke/blas_sgemm.c.o
+/home/mekayevski/Desktop/projects/hpc/tests/smoke/blas_sgemm.c: In function ‘main’:
+/home/mekayevski/Desktop/projects/hpc/tests/smoke/blas_sgemm.c:24:1: warning: ‘/home/mekayevski/Desktop/projects/hpc/build-pgo/CMakeFiles/blas_sgemm.dir/tests/smoke/blas_sgemm.c.gcda’ profile count data file not found [-Wmissing-profile]
+   24 | }
+      | ^
+/home/mekayevski/Desktop/projects/hpc/tests/smoke/blas_sgemm.c:18:23: optimized: loop vectorized using 16 byte vectors
+/home/mekayevski/Desktop/projects/hpc/tests/smoke/blas_sgemm.c:6:5: optimized: loop turned into non-loop; it never loops
+/home/mekayevski/Desktop/projects/hpc/tests/smoke/blas_sgemm.c:10:11: optimized: basic block part vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/tests/smoke/blas_sgemm.c:10:11: optimized: basic block part vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/tests/smoke/blas_sgemm.c:10:11: optimized: basic block part vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/tests/smoke/blas_sgemm.c:10:11: optimized: basic block part vectorized using 32 byte vectors
+[7/13] Building C object CMakeFiles/gemm.dir/src/harness/bench.c.o
+/home/mekayevski/Desktop/projects/hpc/src/harness/bench.c:54:27: optimized: Loop 7 distributed: split to 0 loops and 1 library calls.
+[8/13] Building C object CMakeFiles/gemm.dir/src/kernels/v3_ikj_packed.c.o
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v3_ikj_packed.c:28:39: optimized: Guard hoisted
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v3_ikj_packed.c:28:39: optimized: applying unroll and jam with factor 2
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v3_ikj_packed.c:23:39: optimized: Loop 8 distributed: split to 0 loops and 1 library calls.
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v3_ikj_packed.c:30:43: optimized: loop vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v3_ikj_packed.c:30:43: optimized: loop vectorized using 16 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v3_ikj_packed.c:30:43: optimized: loop vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v3_ikj_packed.c:30:43: optimized: loop vectorized using 16 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v3_ikj_packed.c:30:43: optimized: loop with 2 iterations completely unrolled (header execution count 45621624)
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v3_ikj_packed.c:9:6: optimized: loop turned into non-loop; it never loops
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v3_ikj_packed.c:30:43: optimized: loop with 2 iterations completely unrolled (header execution count 159764)
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v3_ikj_packed.c:9:6: optimized: loop turned into non-loop; it never loops
+[9/13] Linking C executable blas_sgemm
+[10/13] Building C object CMakeFiles/gemm.dir/src/kernels/v1_ikj.c.o
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:7:27: optimized: applying unroll and jam with factor 2
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:9:31: optimized: parallelizing inner loop 4
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:9:31: optimized: parallelizing inner loop 3
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:9:31: optimized: loop vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:9:31: optimized: loop vectorized using 16 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:9:31: optimized: loop vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:9:31: optimized: loop vectorized using 16 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:9:31: optimized: loop with 2 iterations completely unrolled (header execution count 1152831)
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:4:6: optimized: loop turned into non-loop; it never loops
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:9:31: optimized: loop with 2 iterations completely unrolled (header execution count 507)
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:4:6: optimized: loop turned into non-loop; it never loops
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:4:6: optimized: basic block part vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:4:6: optimized: basic block part vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:4:6: optimized: basic block part vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:4:6: optimized: basic block part vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:4:6: optimized: basic block part vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:10:18: optimized: loop vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:10:18: optimized:  loop versioned for vectorization because of possible aliasing
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:10:18: optimized: loop vectorized using 16 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:9:31: optimized: loop with 2 iterations completely unrolled (header execution count 902)
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:9:31: optimized: loop turned into non-loop; it never loops
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:10:18: optimized: loop vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:10:18: optimized:  loop versioned for vectorization because of possible aliasing
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:10:18: optimized: loop vectorized using 16 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:9:31: optimized: loop with 2 iterations completely unrolled (header execution count 2051481)
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v1_ikj.c:9:31: optimized: loop turned into non-loop; it never loops
+[11/13] Building C object CMakeFiles/gemm.dir/src/kernels/v5_micro.c.o
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:26:31: optimized: loop with 6 iterations completely unrolled (header execution count 1400832)
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:37:31: optimized: loop with 16 iterations completely unrolled (header execution count 524288)
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:35:23: optimized: Guard hoisted
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:36:27: optimized: unswitching loop 7 on ‘if’ with condition: _69 > _227
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:25:27: optimized: unswitching loop 10 on ‘if’ with condition: _105 > _136
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:25:27: optimized: unswitching loop 13 on ‘if’ with condition: _105 > _151
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:27:23: optimized: basic block part vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:27:23: optimized: basic block part vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:59:27: optimized: loop vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:59:27: optimized: loop vectorized using 16 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:56:21: optimized: loop vectorized using 32 byte vectors
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:59:27: optimized: loop with 2 iterations completely unrolled (header execution count 2555478)
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:44:13: optimized: loop turned into non-loop; it never loops
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:44:13: optimized: loop with 1 iterations completely unrolled (header execution count 1887437)
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:44:13: optimized: loop with 1 iterations completely unrolled (header execution count 1075838976)
+/home/mekayevski/Desktop/projects/hpc/src/kernels/v5_micro.c:53:27: optimized: loop with 5 iterations completely unrolled (header execution count 179306493)
+[12/13] Building C object CMakeFiles/gemm.dir/src/kernels/v6_micro_avx2.c.o
+[13/13] Linking C executable gemm

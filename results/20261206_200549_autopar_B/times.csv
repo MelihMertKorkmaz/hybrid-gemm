@@ -1,0 +1,5 @@
+round,t,placement,build,threads,kernel,n,block,reps,seconds,gflops,error,cpus,env
+0,879,all32,build-autopar-min2-32,32,ikj_packed,512,256,1,351.067,0.001,7.55e-07,0.90,"-"
+0,3677,all32,build-autopar-min2-32,32,micro,2048,256,1,4.97349,3.454,3.44e-07,0.96,"-"
+0,3678,serial,build-gcc,1,ikj,1024,0,1,0.104905,20.471,1.36e-06,1.00,"-"
+0,3679,serial,build-gcc,1,micro,2048,256,1,0.174069,98.696,3.44e-07,1.00,"-"

@@ -36,6 +36,7 @@ mkdir -p "$out"
     grep GEMM_VARIANT: build-gcc/CMakeCache.txt
     echo "flags: $(cat build-gcc/flags.txt)"
     echo "openblas: $(OPENBLAS_NUM_THREADS=1 build-gcc/blas_sgemm | grep config)"
+    echo "libraries: $(dpkg-query -W -f '${Package} ${Version}  ' libgomp1 libopenblas0-pthread 2>/dev/null)"
     echo "cpu: $CPU  rounds: $ROUNDS  max_temp: $MAX_TEMP"
     echo "--- powermode at start"
     powermode status

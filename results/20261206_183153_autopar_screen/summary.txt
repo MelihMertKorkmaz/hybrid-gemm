@@ -1,0 +1,176 @@
+== F1_default T=8: (no extra flags)
+v0_ijk           1 outer            run-time check > 14
+v1_ikj           2 inner            run-time check > 798
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 798
+v5_micro         5 inner            run-time check > 798
+v6_micro_avx2    5 inner            run-time check > 798
+== F1_default T=16: (no extra flags)
+v0_ijk           1 outer            run-time check > 30
+v1_ikj           2 inner            run-time check > 1598
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 1598
+v5_micro         5 inner            run-time check > 1598
+v6_micro_avx2    5 inner            run-time check > 1598
+== F1_default T=24: (no extra flags)
+v0_ijk           1 outer            run-time check > 46
+v1_ikj           2 inner            run-time check > 2398
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 2398
+v5_micro         5 inner            run-time check > 2398
+v6_micro_avx2    5 inner            run-time check > 2398
+== F1_default T=32: (no extra flags)
+v0_ijk           1 outer            run-time check > 62
+v1_ikj           2 inner            run-time check > 3198
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 3198
+v5_micro         5 inner            run-time check > 3198
+v6_micro_avx2    5 inner            run-time check > 3198
+== F2_min2 T=8: --param=parloops-min-per-thread=2
+v0_ijk           1 outer            run-time check > 14
+v1_ikj           2 inner            run-time check > 14
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 14
+v5_micro         7 inner            run-time check > 14
+v6_micro_avx2    6 inner            run-time check > 14
+== F2_min2 T=16: --param=parloops-min-per-thread=2
+v0_ijk           1 outer            run-time check > 30
+v1_ikj           2 inner            run-time check > 30
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 30
+v5_micro         5 inner            run-time check > 30
+v6_micro_avx2    5 inner            run-time check > 30
+== F2_min2 T=24: --param=parloops-min-per-thread=2
+v0_ijk           1 outer            run-time check > 46
+v1_ikj           2 inner            run-time check > 46
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 46
+v5_micro         5 inner            run-time check > 46
+v6_micro_avx2    5 inner            run-time check > 46
+== F2_min2 T=32: --param=parloops-min-per-thread=2
+v0_ijk           1 outer            run-time check > 62
+v1_ikj           2 inner            run-time check > 62
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 62
+v5_micro         5 inner            run-time check > 62
+v6_micro_avx2    5 inner            run-time check > 62
+== F3_runtime T=8: --param=parloops-schedule=runtime
+v0_ijk           1 outer            run-time check > 14
+v1_ikj           2 inner            run-time check > 798
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 798
+v5_micro         5 inner            run-time check > 798
+v6_micro_avx2    5 inner            run-time check > 798
+== F3_runtime T=16: --param=parloops-schedule=runtime
+v0_ijk           1 outer            run-time check > 30
+v1_ikj           2 inner            run-time check > 1598
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 1598
+v5_micro         5 inner            run-time check > 1598
+v6_micro_avx2    5 inner            run-time check > 1598
+== F3_runtime T=24: --param=parloops-schedule=runtime
+v0_ijk           1 outer            run-time check > 46
+v1_ikj           2 inner            run-time check > 2398
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 2398
+v5_micro         5 inner            run-time check > 2398
+v6_micro_avx2    5 inner            run-time check > 2398
+== F3_runtime T=32: --param=parloops-schedule=runtime
+v0_ijk           1 outer            run-time check > 62
+v1_ikj           2 inner            run-time check > 3198
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 3198
+v5_micro         5 inner            run-time check > 3198
+v6_micro_avx2    5 inner            run-time check > 3198
+== F4b_nest T=8: -floop-nest-optimize
+v0_ijk           1 outer            run-time check > 14
+v1_ikj           2 inner            run-time check > 798
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 798
+v5_micro         5 inner            run-time check > 798
+v6_micro_avx2    5 inner            run-time check > 798
+== F4b_nest T=16: -floop-nest-optimize
+v0_ijk           1 outer            run-time check > 30
+v1_ikj           2 inner            run-time check > 1598
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 1598
+v5_micro         5 inner            run-time check > 1598
+v6_micro_avx2    5 inner            run-time check > 1598
+== F4b_nest T=24: -floop-nest-optimize
+v0_ijk           1 outer            run-time check > 46
+v1_ikj           2 inner            run-time check > 2398
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 2398
+v5_micro         5 inner            run-time check > 2398
+v6_micro_avx2    5 inner            run-time check > 2398
+== F4b_nest T=32: -floop-nest-optimize
+v0_ijk           1 outer            run-time check > 62
+v1_ikj           2 inner            run-time check > 3198
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 3198
+v5_micro         5 inner            run-time check > 3198
+v6_micro_avx2    5 inner            run-time check > 3198
+== F4_graphite T=8: -floop-parallelize-all
+v0_ijk           1 outer            run-time check > 14
+v1_ikj           2 inner            run-time check > 798
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 798
+v5_micro         5 inner, 2 outer   run-time check > 14 798
+v6_micro_avx2    5 inner, 1 outer   run-time check > 14 798
+== F4_graphite T=16: -floop-parallelize-all
+v0_ijk           1 outer            run-time check > 30
+v1_ikj           2 inner            run-time check > 1598
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 1598
+v5_micro         5 inner, 2 outer   run-time check > 30 1598
+v6_micro_avx2    5 inner, 1 outer   run-time check > 30 1598
+== F4_graphite T=24: -floop-parallelize-all
+v0_ijk           1 outer            run-time check > 46
+v1_ikj           2 inner            run-time check > 2398
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 2398
+v5_micro         5 inner, 2 outer   run-time check > 46 2398
+v6_micro_avx2    5 inner, 1 outer   run-time check > 46 2398
+== F4_graphite T=32: -floop-parallelize-all
+v0_ijk           1 outer            run-time check > 62
+v1_ikj           2 inner            run-time check > 3198
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 3198
+v5_micro         5 inner, 2 outer   run-time check > 62 3198
+v6_micro_avx2    5 inner, 1 outer   run-time check > 62 3198
+== F5_fastmath T=8: -ffast-math
+v0_ijk           1 outer            run-time check > 14
+v1_ikj           2 inner            run-time check > 798
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 798
+v5_micro         5 inner            run-time check > 798
+v6_micro_avx2    5 inner            run-time check > 798
+== F5_fastmath T=16: -ffast-math
+v0_ijk           1 outer            run-time check > 30
+v1_ikj           2 inner            run-time check > 1598
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 1598
+v5_micro         5 inner            run-time check > 1598
+v6_micro_avx2    5 inner            run-time check > 1598
+== F5_fastmath T=24: -ffast-math
+v0_ijk           1 outer            run-time check > 46
+v1_ikj           2 inner            run-time check > 2398
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 2398
+v5_micro         5 inner            run-time check > 2398
+v6_micro_avx2    5 inner            run-time check > 2398
+== F5_fastmath T=32: -ffast-math
+v0_ijk           1 outer            run-time check > 62
+v1_ikj           2 inner            run-time check > 3198
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 3198
+v5_micro         5 inner            run-time check > 3198
+v6_micro_avx2    5 inner            run-time check > 3198
+== F6_pgo T=8: -fprofile-use (profile from serial training at the benchmark sizes)
+v0_ijk           1 outer            
+v1_ikj           2 inner            run-time check > 798
+v2_ikj_blocked   nothing            
+v3_ikj_packed    nothing            run-time check > 2
+v5_micro         nothing            
+v6_micro_avx2    nothing            
+profile warnings: 2

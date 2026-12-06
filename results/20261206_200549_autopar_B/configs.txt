@@ -1,0 +1,9 @@
+serial build-gcc 1 ikj 1024 0
+serial build-gcc 1 ikj_packed 512 256
+serial build-gcc 1 micro 256 256
+serial build-gcc 1 micro 2048 256
+all32 build-autopar-min2-32 32 ikj 1024 0
+p8 build-autopar-min2-8 8 ikj_packed 512 256
+all32 build-autopar-min2-32 32 ikj_packed 512 256
+p8 build-autopar-min2-8 8 micro 256 256
+all32 build-autopar-min2-32 32 micro 2048 256

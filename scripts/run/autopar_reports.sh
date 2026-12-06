@@ -34,10 +34,12 @@ for src in src/kernels/v*.c; do
       echo "--- run-time checks (parallel only if iterations - 1 > value):"
       grep -ohE "if \(_[0-9]+ > [0-9]+\)" "$tmp/$k-"*parloops2 | sort | uniq -c || true
     } > "$out/gcc_$k.txt"
-    printf "%-16s %s\n" "$k" "$(grep -oE "parallelizing (inner|outer) loop" "$tmp/info.txt" \
-        | awk '{print $2}' | sort | uniq -c | awk '{printf "%s %s, ", $1, $2}' | sed 's/, $//')" \
+    loops=$(grep -oE "parallelizing (inner|outer) loop" "$tmp/info.txt" | awk '{print $2}' \
+            | sort | uniq -c | awk '{printf "%s %s, ", $1, $2}' | sed 's/, $//' || true)
+    checks=$(grep -ohE "if \(_[0-9]+ > [1-9][0-9]*\)" "$tmp/$k-"*parloops2 | grep -oE "[0-9]+\)" \
+             | tr -d ')' | sort -nu | tr '\n' ' ' || true)
+    printf "%-16s %-18s %s\n" "$k" "${loops:-nothing}" "${checks:+run-time check > ${checks% }}" \
         >> "$out/summary.txt"
 done
-sed -i 's/ $/ nothing parallelized/' "$out/summary.txt"
 cat "$out/summary.txt"
 echo "wrote $out"

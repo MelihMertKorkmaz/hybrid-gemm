@@ -1,0 +1,13 @@
+# Graphite (-floop-parallelize-all) vs the same autopar build without it, and plain O3
+serial build-gcc 1 micro 2048 256
+serial build-autopar-8 8 micro 2048 256
+serial build-autopar-graphite-8 8 micro 2048 256
+serial build-gcc 1 micro 1024 256
+serial build-autopar-8 8 micro 1024 256
+serial build-autopar-graphite-8 8 micro 1024 256
+e16 build-gcc 1 micro 1024 256
+e16 build-autopar-graphite-8 8 micro 1024 256
+p8 build-autopar-8 8 micro 2048 256
+p8 build-autopar-graphite-8 8 micro 2048 256
+p8 build-autopar-8 8 ijk 1024 0
+p8 build-autopar-graphite-8 8 ijk 1024 0

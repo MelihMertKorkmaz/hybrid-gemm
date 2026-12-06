@@ -40,6 +40,8 @@ scripts/
                       perf.sh (counters), conflicts.sh (power-of-two sizes, page sizes),
                       autopar.sh (first auto-parallelization pass, GCC and Polly),
                       autopar_reports.sh (what GCC parallelizes under a given flag set),
+                      autopar_screen.sh, autopar_study.sh, autopar_polly.sh (compiler flag
+                      study: compile screen, timed GCC runs A–E, Clang + Polly),
                       clock_test.sh (all-core clock stability)
   plot/plot.py        summary tables and plots for one results folder
 results/<date_time>/  raw data, one folder per run: times.csv + meta.txt (commit, flags, clocks)

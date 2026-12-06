@@ -1,0 +1,6 @@
+v0_ijk           1 outer            run-time check > 30
+v1_ikj           2 inner            run-time check > 1598
+v2_ikj_blocked   nothing            
+v3_ikj_packed    2 inner            run-time check > 2 1598
+v5_micro         5 inner            run-time check > 1598
+v6_micro_avx2    5 inner            run-time check > 1598
