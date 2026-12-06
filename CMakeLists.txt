@@ -32,6 +32,12 @@ elseif(GEMM_VARIANT STREQUAL "O3_polly")
 else()
   message(FATAL_ERROR "Unknown GEMM_VARIANT '${GEMM_VARIANT}'")
 endif()
+# Extra flags appended to the variant's, for the compiler flag study. Use the one-token form
+# (--param=name=value): CMake drops repeated tokens such as a second "--param".
+#   -DGEMM_EXTRA_FLAGS="--param=parloops-min-per-thread=2 -floop-parallelize-all"
+set(GEMM_EXTRA_FLAGS "" CACHE STRING "Extra compiler flags, appended to the variant's")
+separate_arguments(GEMM_EXTRA_LIST UNIX_COMMAND "${GEMM_EXTRA_FLAGS}")
+list(APPEND GEMM_OPT_FLAGS ${GEMM_EXTRA_LIST})
 # so the run scripts can record the exact flags in meta.txt
 string(JOIN " " GEMM_FLAGS_TEXT ${GEMM_OPT_FLAGS})
 string(REPLACE "SHELL:" "" GEMM_FLAGS_TEXT "${GEMM_FLAGS_TEXT}")
@@ -47,6 +53,8 @@ endif()
 # Apply variant flags + OpenMP (+ optional vec report) to a target
 function(gemm_configure target)
   target_compile_options(${target} PRIVATE ${GEMM_OPT_FLAGS} -Wall -Wextra)
+  # extra flags also at link time: some need it (e.g. -fprofile-generate)
+  target_link_options(${target} PRIVATE ${GEMM_EXTRA_LIST})
   target_link_libraries(${target} PRIVATE OpenMP::OpenMP_C m)
   if(GEMM_VEC_REPORT)
     if(CMAKE_C_COMPILER_ID STREQUAL "GNU")

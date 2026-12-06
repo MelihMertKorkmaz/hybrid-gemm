@@ -1,41 +1,43 @@
 #!/usr/bin/env bash
-# What do the compilers auto-parallelize? Compile-only, nothing is run.
-# For every kernel: GCC -ftree-parallelize-loops decisions (one line per loop it tried) and
-# Clang Polly remarks, plus which OpenMP runtime calls ended up in the object file.
-# Output: results/<date_time>_autopar_reports/{gcc,polly}_<kernel>.txt and summary.txt
-#   T=8 scripts/run/autopar_reports.sh
+# What does GCC auto-parallelize under one flag set? Compile-only, nothing is run.
+# For every kernel: the parloops verdict for each loop it tried, the loops it parallelized,
+# and the run-time checks (the parallel copy runs only if iterations - 1 > value).
+# FLAGS are added to the build's autopar flags; T is the thread count.
+# Output: results/<date_time>_autopar_reports/gcc_<kernel>.txt and summary.txt
+#   T=8 FLAGS="--param=parloops-min-per-thread=2" scripts/run/autopar_reports.sh
+# (The first pass, results/20261104_190017_autopar_reports, also covered Clang Polly.)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 T=${T:-8}
+FLAGS=${FLAGS:-}
 out=${OUT:-results/$(date +%Y%m%d_%H%M%S)_autopar_reports}
 mkdir -p "$out"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+# shellcheck disable=SC2206  # FLAGS split into words on purpose
+cflags=(-O3 -march=native -falign-loops=64 -fopenmp -ftree-parallelize-loops="$T" $FLAGS)
 {
     echo "date: $(date)"
     echo "commit: $(git rev-parse --short HEAD 2>/dev/null || echo none)"
-    echo "gcc: $(gcc --version | head -1)   flags: -O3 -march=native -fopenmp -ftree-parallelize-loops=$T"
-    echo "clang: $(clang --version | head -1)   flags: -O3 -march=native -fopenmp -mllvm -polly -mllvm -polly-parallel"
+    echo "gcc: $(gcc --version | head -1)"
+    echo "flags: ${cflags[*]}"
 } > "$out/meta.txt"
 
 for src in src/kernels/v*.c; do
     k=$(basename "$src" .c)
-    # GCC: the parloops dump lists every loop tried and the verdict
-    gcc -O3 -march=native -fopenmp -ftree-parallelize-loops="$T" -fdump-tree-parloops2-details \
-        -fopt-info-loop-optimized -dumpdir "$tmp/$k-" -c -o "$tmp/gcc_$k.o" "$src" 2> "$tmp/gcc_info.txt"
+    # the parloops dump lists every loop tried and the verdict
+    gcc "${cflags[@]}" -fdump-tree-parloops2-details -fopt-info-loop-optimized \
+        -dumpdir "$tmp/$k-" -c -o "$tmp/$k.o" "$src" 2> "$tmp/info.txt"
     { grep -hE "Trying loop|is (not )?innermost|FAILED|SUCCESS" "$tmp/$k-"*parloops2 || true
-      echo "--- parallelized (source line:column):"; grep parallelizing "$tmp/gcc_info.txt" || echo none
+      echo "--- parallelized (source line:column):"; grep parallelizing "$tmp/info.txt" || echo none
       echo "--- run-time checks (parallel only if iterations - 1 > value):"
       grep -ohE "if \(_[0-9]+ > [0-9]+\)" "$tmp/$k-"*parloops2 | sort | uniq -c || true
     } > "$out/gcc_$k.txt"
-    # Polly: remarks say which regions it modelled and why others were rejected
-    clang -O3 -march=native -fopenmp -mllvm -polly -mllvm -polly-parallel \
-        -Rpass=polly -Rpass-missed=polly -Rpass-analysis=polly -c -o "$tmp/polly_$k.o" "$src" \
-        2>&1 | grep remark | sed 's|^.*src/kernels/||' | sort -u > "$out/polly_$k.txt" || true
-    printf "%-28s gcc: %-22s polly: %s\n" "$k" \
-        "$(nm "$tmp/gcc_$k.o" | grep -qE 'GOMP_parallel' && echo "parallel code" || echo "nothing")" \
-        "$(nm "$tmp/polly_$k.o" | grep -qE 'GOMP|kmpc' && echo "parallel code" || echo "nothing")" >> "$out/summary.txt"
+    printf "%-16s %s\n" "$k" "$(grep -oE "parallelizing (inner|outer) loop" "$tmp/info.txt" \
+        | awk '{print $2}' | sort | uniq -c | awk '{printf "%s %s, ", $1, $2}' | sed 's/, $//')" \
+        >> "$out/summary.txt"
 done
+sed -i 's/ $/ nothing parallelized/' "$out/summary.txt"
 cat "$out/summary.txt"
 echo "wrote $out"

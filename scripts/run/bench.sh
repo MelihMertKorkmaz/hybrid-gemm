@@ -47,7 +47,7 @@ configs=$(for k in $KERNELS; do for n in $SIZES; do
     else echo "$k:$n:0"; fi
 done; done)
 
-echo "round,kernel,n,block,reps,seconds,gflops,error" > "$out/times.csv"
+echo "round,kernel,n,block,reps,seconds,gflops,error,cpus" > "$out/times.csv"
 for round in $(seq "$ROUNDS"); do
     for c in $(shuf <<< "$configs"); do
         IFS=: read -r k n b <<< "$c"

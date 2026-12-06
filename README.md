@@ -38,7 +38,8 @@ src/
 scripts/
   run/                benchmark sweeps: bench.sh (single core), bench_mt.sh (thread placements),
                       perf.sh (counters), conflicts.sh (power-of-two sizes, page sizes),
-                      autopar.sh / autopar_reports.sh (GCC and Polly auto-parallelization),
+                      autopar.sh (first auto-parallelization pass, GCC and Polly),
+                      autopar_reports.sh (what GCC parallelizes under a given flag set),
                       clock_test.sh (all-core clock stability)
   plot/plot.py        summary tables and plots for one results folder
 results/<date_time>/  raw data, one folder per run: times.csv + meta.txt (commit, flags, clocks)
@@ -58,7 +59,8 @@ cd build-gcc && ctest      # every kernel against the reference, including parti
 
 Build variants (`-DGEMM_VARIANT=...`): `O3` (default, `-O3 -march=native -falign-loops=64`),
 `O3_novec`, `O0`, `O3_autopar` (GCC `-ftree-parallelize-loops`, thread count via
-`-DGEMM_AUTOPAR_THREADS`), `O3_polly` (Clang + Polly). `-DGEMM_VEC_REPORT=ON` saves the compiler's
+`-DGEMM_AUTOPAR_THREADS`), `O3_polly` (Clang + Polly). `-DGEMM_EXTRA_FLAGS="..."` appends flags to
+any variant (e.g. `--param=parloops-schedule=runtime`). `-DGEMM_VEC_REPORT=ON` saves the compiler's
 vectorization report.
 
 ## Run
@@ -67,7 +69,8 @@ vectorization report.
 OPENBLAS_NUM_THREADS=1 taskset -c 8 build-gcc/gemm micro 2048
 # kernel: ijk | ikj | ikj_blocked | ikj_packed | micro | micro_avx2 | openblas
 # arguments: <kernel> <n> [block = 256 (KC for micro*)] [check = 1]
-# output: kernel,n,block,reps,seconds,gflops,max_rel_error
+# output: kernel,n,block,reps,seconds,gflops,max_rel_error,cpus
+#   cpus = CPUs busy on average while timed (CPU time / wall time): ~1 serial, up to the thread count
 ```
 
 Pin to a P-core (CPU 8 here); otherwise the scheduler may place the run on an E-core.

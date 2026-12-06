@@ -1,5 +1,5 @@
 /* Time one kernel at one size and print one CSV line:
- *     kernel,n,block,reps,seconds,gflops,error
+ *     kernel,n,block,reps,seconds,gflops,error,cpus
  * usage: gemm <ijk|ikj|ikj_blocked|ikj_packed|micro|micro_avx2|openblas> <n> [block=256] [check=1]
  * One process = one trial; scripts/run/bench.sh repeats it. */
 #include <float.h>
@@ -15,6 +15,14 @@ static double now(void)
 {
     struct timespec t;
     clock_gettime(CLOCK_MONOTONIC, &t);
+    return t.tv_sec + t.tv_nsec * 1e-9;
+}
+
+/* CPU time used so far by all threads of this process */
+static double cpu_now(void)
+{
+    struct timespec t;
+    clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &t);
     return t.tv_sec + t.tv_nsec * 1e-9;
 }
 
@@ -102,13 +110,17 @@ int main(int argc, char **argv)
     int reps = t_warm < 0.05 ? (int)(0.05 / t_warm) + 1 : 1;
 
     memset(C, 0, bytes);
+    double c0 = cpu_now();
     t0 = now();
     for (int r = 0; r < reps; r++)
         run(kernel, n, bs, A, B, C);
     double t = (now() - t0) / reps;
+    /* CPUs busy on average during the timed part: ~1 serial, up to the thread count in
+     * parallel. Threads that spin while waiting count as busy, sleeping ones don't. */
+    double cpus = (cpu_now() - c0) / (t * reps);
 
-    printf("%s,%d,%d,%d,%.6g,%.3f,%.3g\n", kernel, n, blocked ? bs : 0, reps, t,
-           2.0 * n * n * n / t * 1e-9, err);
+    printf("%s,%d,%d,%d,%.6g,%.3f,%.3g,%.2f\n", kernel, n, blocked ? bs : 0, reps, t,
+           2.0 * n * n * n / t * 1e-9, err, cpus);
 
     free(A);
     free(B);

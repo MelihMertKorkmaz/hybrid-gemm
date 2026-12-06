@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Multicore benchmark. Like bench.sh, but every configuration names its own build,
 # CPU placement and thread count. Configurations come from a file, one per line:
-#     <placement> <build-dir> <threads> <kernel> <n> <block>
+#     <placement> <build-dir> <threads> <kernel> <n> <block> [VAR=value ...]
+# Optional VAR=value words add environment for that run only (e.g. OMP_SCHEDULE=static
+# OMP_WAIT_POLICY=active); they are saved in the env column of times.csv.
 # Placements (CPU map: PERFORMANCE.md):
 #     serial  CPU 8                    p8    P-cores, one thread per core
 #     p16     P-cores with SMT         e16   E-cores only
@@ -45,7 +47,10 @@ cp "$1" "$out/configs.txt"
     echo "clang: $(clang --version | head -1)"
     echo "openblas: $(OPENBLAS_NUM_THREADS=1 build-gcc/blas_sgemm | grep config)"
     echo "OMP_PLACES=threads OMP_PROC_BIND=close OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=<threads>, run under taskset"
-    echo "OMP_SCHEDULE: ${OMP_SCHEDULE:-unset (static)}"
+    echo "per-run extra environment: env column of times.csv"
+    echo "OpenMP runtime settings without it (OMP_DISPLAY_ENV):"
+    OMP_DISPLAY_ENV=verbose OMP_PLACES=threads OMP_PROC_BIND=close build-gcc/omp_hello 2>&1 >/dev/null \
+        | grep -E "OMP_SCHEDULE|OMP_WAIT_POLICY|GOMP_SPINCOUNT"
     for p in serial p8 p16 e16 pe24 all32; do echo "placement $p: CPUs ${CPUS[$p]}"; done
     echo "rounds: $ROUNDS  max_temp: $MAX_TEMP"
     echo "--- powermode at start"
@@ -62,15 +67,16 @@ done) &
 sampler=$!
 trap 'kill $sampler 2>/dev/null' EXIT
 
-echo "round,t,placement,build,threads,kernel,n,block,reps,seconds,gflops,error" > "$out/times.csv"
+echo "round,t,placement,build,threads,kernel,n,block,reps,seconds,gflops,error,cpus,env" > "$out/times.csv"
 for round in $(seq 0 "$ROUNDS"); do
     check=$(( round == 0 ))
-    while read -r place build t k n b; do
+    while read -r place build t k n b env; do
         while (( $(pkg_temp) > MAX_TEMP )); do sleep 2; done
-        line=$(OMP_NUM_THREADS=$t OPENBLAS_NUM_THREADS=$t OMP_PLACES=threads OMP_PROC_BIND=close \
+        # $env unquoted on purpose: one word per VAR=value
+        line=$(env OMP_NUM_THREADS=$t OPENBLAS_NUM_THREADS=$t OMP_PLACES=threads OMP_PROC_BIND=close $env \
                taskset -c "${CPUS[$place]}" "$build/gemm" "$k" "$n" "$b" "$check" < /dev/null) \
-            || { echo "FAILED: $place $build $t $k $n $b" | tee -a "$out/failed.txt"; continue; }
-        echo "$round,$((SECONDS - start)),$place,$build,$t,$line" | tee -a "$out/times.csv"
+            || { echo "FAILED: $place $build $t $k $n $b $env" | tee -a "$out/failed.txt"; continue; }
+        echo "$round,$((SECONDS - start)),$place,$build,$t,$line,\"${env:--}\"" | tee -a "$out/times.csv"
     done < <(shuf <<< "$configs")
 done
 
