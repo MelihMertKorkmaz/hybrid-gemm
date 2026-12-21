@@ -1,0 +1,13 @@
+# same configurations and binary as 20261206_192600_repro_k42, now on 7.0.0-44
+serial build-gcc 1 ijk 2048 0
+serial build-gcc 1 ikj 2048 0
+serial build-gcc 1 ikj_blocked 2048 256
+serial build-gcc 1 ikj_packed 2048 256
+serial build-gcc 1 micro 2048 256
+serial build-gcc 1 micro_avx2 2048 256
+serial build-gcc 1 openblas 2048 0
+p8 build-gcc 8 openblas 2048 0
+p16 build-gcc 16 openblas 2048 0
+e16 build-gcc 16 openblas 2048 0
+pe24 build-gcc 24 openblas 2048 0
+all32 build-gcc 32 openblas 2048 0

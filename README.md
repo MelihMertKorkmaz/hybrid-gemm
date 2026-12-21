@@ -34,6 +34,7 @@ parallelization does (and doesn't do) to these loops.
 src/
   harness/bench.c     timing, correctness check against a double reference, CSV output
   kernels/            v0–v6 (v4 was v3 + restrict; restrict is now part of v0, v1 and v3)
+  const_n/            v1, v2, v5 for one fixed N, only for autopar_const.sh
   ref/openblas.c      OpenBLAS cblas_sgemm wrapper
 scripts/
   run/                benchmark sweeps: bench.sh (single core), bench_mt.sh (thread placements),
@@ -42,6 +43,7 @@ scripts/
                       autopar_reports.sh (what GCC parallelizes under a given flag set),
                       autopar_screen.sh, autopar_study.sh, autopar_polly.sh (compiler flag
                       study: compile screen, timed GCC runs A–E, Clang + Polly),
+                      autopar_const.sh (run F: what flags do when the compiler knows N),
                       clock_test.sh (all-core clock stability)
   plot/plot.py        summary tables and plots for one results folder
 results/<date_time>/  raw data, one folder per run: times.csv + meta.txt (commit, flags, clocks)

@@ -85,13 +85,21 @@ add_test(NAME omp_hello COMMAND omp_hello)
 add_test(NAME blas_sgemm COMMAND blas_sgemm)
 
 # ---- Benchmark: harness + kernels ----
+# GEMM_CONST_N=2048 builds v1, v2 and v5 for that one size (src/const_n/): what can the
+# compiler parallelize when it knows the sizes? Only for the auto-parallelization study.
+set(GEMM_CONST_N "" CACHE STRING "Fixed matrix size for v1, v2 and v5 (empty = any size)")
+if(GEMM_CONST_N)
+  set(GEMM_SIZED_DIR src/const_n)
+else()
+  set(GEMM_SIZED_DIR src/kernels)
+endif()
 add_executable(gemm
   src/harness/bench.c
   src/kernels/v0_ijk.c
-  src/kernels/v1_ikj.c
-  src/kernels/v2_ikj_blocked.c
+  ${GEMM_SIZED_DIR}/v1_ikj.c
+  ${GEMM_SIZED_DIR}/v2_ikj_blocked.c
   src/kernels/v3_ikj_packed.c
-  src/kernels/v5_micro.c
+  ${GEMM_SIZED_DIR}/v5_micro.c
   src/kernels/v6_micro_avx2.c
   src/ref/openblas.c)
 gemm_configure(gemm)
@@ -104,8 +112,15 @@ if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
 endif()
 
 # Correctness, including sizes where the last block is a partial tile
-foreach(k ijk ikj ikj_blocked ikj_packed micro micro_avx2 openblas)
-  foreach(n 7 33 100)
-    add_test(NAME check_${k}_${n} COMMAND gemm ${k} ${n} 16)
+if(GEMM_CONST_N)
+  target_compile_definitions(gemm PRIVATE GEMM_CONST_N=${GEMM_CONST_N})
+  foreach(k ikj ikj_blocked micro)
+    add_test(NAME check_${k}_const COMMAND gemm ${k} ${GEMM_CONST_N} 256)
   endforeach()
-endforeach()
+else()
+  foreach(k ijk ikj ikj_blocked ikj_packed micro micro_avx2 openblas)
+    foreach(n 7 33 100)
+      add_test(NAME check_${k}_${n} COMMAND gemm ${k} ${n} 16)
+    endforeach()
+  endforeach()
+endif()

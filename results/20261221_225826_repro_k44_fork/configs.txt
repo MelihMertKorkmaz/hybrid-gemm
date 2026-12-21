@@ -1,0 +1,3 @@
+# fork\/join cost on 7.0.0-44: autopar ikj forks N^2 = 4.2M times (compare 20261206_200549_autopar_A)
+serial build-gcc 1 ikj 2048 0
+p8 build-autopar-8 8 ikj 2048 0

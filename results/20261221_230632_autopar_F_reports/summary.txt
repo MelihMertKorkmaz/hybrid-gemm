@@ -1,0 +1,82 @@
+== src/kernels/v1_ikj.c
+gcc default:
+    v1_ikj.c:9:31: optimized: parallelizing inner loop 3
+    v1_ikj.c:9:31: optimized: parallelizing inner loop 4
+gcc --param=parloops-min-per-thread=2:
+    v1_ikj.c:9:31: optimized: parallelizing inner loop 3
+    v1_ikj.c:9:31: optimized: parallelizing inner loop 4
+gcc -floop-parallelize-all:
+    v1_ikj.c:9:31: optimized: parallelizing inner loop 3
+    v1_ikj.c:9:31: optimized: parallelizing inner loop 4
+polly: nothing
+== variant/ikj_only_const.c
+gcc default:
+    ikj_only_const.c:10:31: optimized: parallelizing inner loop 3
+gcc --param=parloops-min-per-thread=2:
+    ikj_only_const.c:10:31: optimized: parallelizing inner loop 3
+gcc -floop-parallelize-all:
+    ikj_only_const.c:11:18: optimized: parallelizing inner loop 7
+polly: parallel code
+== variant/ikj_only_2d.c
+gcc default:
+    ikj_only_2d.c:6:31: optimized: parallelizing inner loop 3
+    ikj_only_2d.c:6:31: optimized: parallelizing inner loop 4
+gcc --param=parloops-min-per-thread=2:
+    ikj_only_2d.c:6:31: optimized: parallelizing inner loop 3
+    ikj_only_2d.c:6:31: optimized: parallelizing inner loop 4
+gcc -floop-parallelize-all:
+    ikj_only_2d.c:6:31: optimized: parallelizing inner loop 3
+    ikj_only_2d.c:6:31: optimized: parallelizing inner loop 4
+polly: nothing
+== src/const_n/v1_ikj.c
+gcc default:
+    v1_ikj.c:12:23: optimized: parallelizing outer loop 1
+gcc --param=parloops-min-per-thread=2:
+    v1_ikj.c:12:23: optimized: parallelizing outer loop 1
+gcc -floop-parallelize-all:
+    v1_ikj.c:20:6: optimized: parallelizing outer loop 5
+polly: nothing
+== src/const_n/v2_ikj_blocked.c
+gcc default:
+    v2_ikj_blocked.c:17:36: optimized: parallelizing outer loop 4
+gcc --param=parloops-min-per-thread=2:
+    v2_ikj_blocked.c:17:36: optimized: parallelizing outer loop 4
+gcc -floop-parallelize-all:
+    v2_ikj_blocked.c:17:36: optimized: parallelizing outer loop 4
+polly: nothing
+== src/const_n/v5_micro.c
+gcc default:
+    v5_micro.c:25:27: optimized: parallelizing inner loop 10
+    v5_micro.c:25:27: optimized: parallelizing inner loop 13
+    v5_micro.c:25:27: optimized: parallelizing inner loop 14
+    v5_micro.c:36:27: optimized: parallelizing inner loop 12
+    v5_micro.c:36:27: optimized: parallelizing inner loop 7
+gcc --param=parloops-min-per-thread=2:
+    v5_micro.c:25:27: optimized: parallelizing inner loop 10
+    v5_micro.c:25:27: optimized: parallelizing inner loop 13
+    v5_micro.c:25:27: optimized: parallelizing inner loop 14
+    v5_micro.c:25:27: optimized: parallelizing inner loop 17
+    v5_micro.c:25:27: optimized: parallelizing inner loop 18
+    v5_micro.c:25:27: optimized: parallelizing inner loop 7
+    v5_micro.c:36:27: optimized: parallelizing inner loop 10
+    v5_micro.c:36:27: optimized: parallelizing inner loop 12
+    v5_micro.c:36:27: optimized: parallelizing inner loop 7
+    v5_micro.c:56:21: optimized: parallelizing inner loop 16
+    v5_micro.c:56:21: optimized: parallelizing inner loop 5
+    v5_micro.c:59:27: optimized: parallelizing inner loop 13
+    v5_micro.c:59:27: optimized: parallelizing inner loop 3
+gcc -floop-parallelize-all:
+    v5_micro.c:14:38: optimized: parallelizing outer loop 19
+    v5_micro.c:14:38: optimized: parallelizing outer loop 24
+    v5_micro.c:25:27: optimized: parallelizing inner loop 10
+    v5_micro.c:25:27: optimized: parallelizing inner loop 13
+    v5_micro.c:25:27: optimized: parallelizing inner loop 14
+    v5_micro.c:25:27: optimized: parallelizing inner loop 17
+    v5_micro.c:25:27: optimized: parallelizing inner loop 18
+    v5_micro.c:25:27: optimized: parallelizing inner loop 7
+    v5_micro.c:36:27: optimized: parallelizing inner loop 12
+    v5_micro.c:36:27: optimized: parallelizing inner loop 7
+    v5_micro.c:56:30: optimized: parallelizing outer loop 22
+    v5_micro.c:56:30: optimized: parallelizing outer loop 7
+    v5_micro.c:58:23: optimized: parallelizing outer loop 2
+polly: nothing
