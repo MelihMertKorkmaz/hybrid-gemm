@@ -34,7 +34,8 @@ parallelization does (and doesn't do) to these loops.
 src/
   harness/bench.c     timing, correctness check against a double reference, CSV output
   kernels/            v0–v6 (v4 was v3 + restrict; restrict is now part of v0, v1 and v3);
-                      p1–p3: v1 and v2 with one OpenMP loop; p4: v5 with one
+                      p1–p3: v1 and v2 with one OpenMP loop; p4: v5 with one;
+                      p5: p4 + parallel packing, threads started once
   const_n/            v1, v2, v5 for one fixed N, only for autopar_const.sh
   ref/openblas.c      OpenBLAS cblas_sgemm wrapper
 scripts/
@@ -45,7 +46,7 @@ scripts/
                       autopar_screen.sh, autopar_study.sh, autopar_polly.sh (compiler flag
                       study: compile screen, timed GCC runs A–E, Clang + Polly),
                       autopar_const.sh (run F: what flags do when the compiler knows N),
-                      omp_step1.sh, omp_step2.sh (p1–p3, p4 on every placement),
+                      omp_step1.sh, omp_step2.sh, omp_step3.sh (p1–p3, p4, p5 on every placement),
                       clock_test.sh (all-core clock stability)
   plot/plot.py        summary tables and plots for one results folder
 results/<date_time>/  raw data, one folder per run: times.csv + meta.txt (commit, flags, clocks)
@@ -74,7 +75,8 @@ vectorization report.
 ```bash
 OPENBLAS_NUM_THREADS=1 taskset -c 8 build-gcc/gemm micro 2048
 # kernel: ijk | ikj | ikj_blocked | ikj_packed | micro | micro_avx2 | openblas
-#         ikj_omp | blocked_ii_omp | blocked_i_omp | micro_jr_omp (set OMP_NUM_THREADS and OMP_SCHEDULE)
+#         ikj_omp | blocked_ii_omp | blocked_i_omp | micro_jr_omp | micro_pack_omp
+#         (the _omp kernels need OMP_NUM_THREADS and OMP_SCHEDULE)
 # arguments: <kernel> <n> [block = 256 (KC for micro*)] [check = 1]
 # output: kernel,n,block,reps,seconds,gflops,max_rel_error,cpus
 #   cpus = CPUs busy on average while timed (CPU time / wall time): ~1 serial, up to the thread count

@@ -1,7 +1,7 @@
 /* Time one kernel at one size and print one CSV line:
  *     kernel,n,block,reps,seconds,gflops,error,cpus
  * usage: gemm <ijk|ikj|ikj_blocked|ikj_packed|micro|micro_avx2|openblas
- *              |ikj_omp|blocked_ii_omp|blocked_i_omp|micro_jr_omp> <n> [block=256] [check=1]
+ *              |ikj_omp|blocked_ii_omp|blocked_i_omp|micro_jr_omp|micro_pack_omp> <n> [block=256] [check=1]
  * One process = one trial; scripts/run/bench.sh repeats it. */
 #include <float.h>
 #include <math.h>
@@ -49,6 +49,8 @@ static void run(const char *kernel, int n, int bs, const float *A, const float *
         gemm_blocked_i_omp(n, bs, A, B, C);
     else if (strcmp(kernel, "micro_jr_omp") == 0)
         gemm_micro_jr_omp(n, bs, A, B, C);
+    else if (strcmp(kernel, "micro_pack_omp") == 0)
+        gemm_micro_pack_omp(n, bs, A, B, C);
     else
         gemm_openblas(n, A, B, C);
 }
@@ -78,7 +80,7 @@ int main(int argc, char **argv)
 {
     if (argc < 3) {
         fprintf(stderr, "usage: %s <ijk|ikj|ikj_blocked|ikj_packed|micro|micro_avx2|openblas"
-                "|ikj_omp|blocked_ii_omp|blocked_i_omp|micro_jr_omp> <n> [block=256] [check=1]\n",
+                "|ikj_omp|blocked_ii_omp|blocked_i_omp|micro_jr_omp|micro_pack_omp> <n> [block=256] [check=1]\n",
                 argv[0]);
         return 1;
     }
@@ -89,6 +91,7 @@ int main(int argc, char **argv)
     int blocked = strcmp(kernel, "ikj_blocked") == 0 || strcmp(kernel, "ikj_packed") == 0
                   || strcmp(kernel, "blocked_ii_omp") == 0 || strcmp(kernel, "blocked_i_omp") == 0
                   || strcmp(kernel, "micro") == 0 || strcmp(kernel, "micro_jr_omp") == 0
+                  || strcmp(kernel, "micro_pack_omp") == 0
                   || strcmp(kernel, "micro_avx2") == 0; /* block = KC for micro* */
     if (!blocked && strcmp(kernel, "ijk") != 0 && strcmp(kernel, "ikj") != 0
         && strcmp(kernel, "ikj_omp") != 0

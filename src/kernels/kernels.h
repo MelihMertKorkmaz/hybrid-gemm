@@ -19,6 +19,8 @@ void gemm_blocked_ii_omp(int n, int bs, const float *A, const float *B, float *C
 void gemm_blocked_i_omp(int n, int bs, const float *A, const float *B, float *C);
 /* p4: v5 (micro-kernel) with the pragma on jr */
 void gemm_micro_jr_omp(int n, int kc, const float *A, const float *B, float *C);
+/* p5: p4 + parallel packing, threads started once */
+void gemm_micro_pack_omp(int n, int kc, const float *A, const float *B, float *C);
 
 /* reference, src/ref/openblas.c */
 void gemm_openblas(int n, const float *A, const float *B, float *C);

@@ -1,0 +1,22 @@
+serial build-gcc 1 micro 2048 256
+serial build-gcc 1 micro_pack_omp 2048 256 OMP_SCHEDULE=static
+p8 build-gcc 8 micro_pack_omp 2048 256 OMP_SCHEDULE=static
+p8 build-gcc 8 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+p8 build-gcc 8 micro_jr_omp 2048 256 OMP_SCHEDULE=dynamic
+p8 build-gcc 8 openblas 2048 0
+p16 build-gcc 16 micro_pack_omp 2048 256 OMP_SCHEDULE=static
+p16 build-gcc 16 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+p16 build-gcc 16 micro_jr_omp 2048 256 OMP_SCHEDULE=dynamic
+p16 build-gcc 16 openblas 2048 0
+e16 build-gcc 16 micro_pack_omp 2048 256 OMP_SCHEDULE=static
+e16 build-gcc 16 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+e16 build-gcc 16 micro_jr_omp 2048 256 OMP_SCHEDULE=dynamic
+e16 build-gcc 16 openblas 2048 0
+pe24 build-gcc 24 micro_pack_omp 2048 256 OMP_SCHEDULE=static
+pe24 build-gcc 24 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 micro_jr_omp 2048 256 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 openblas 2048 0
+all32 build-gcc 32 micro_pack_omp 2048 256 OMP_SCHEDULE=static
+all32 build-gcc 32 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+all32 build-gcc 32 micro_jr_omp 2048 256 OMP_SCHEDULE=dynamic
+all32 build-gcc 32 openblas 2048 0
