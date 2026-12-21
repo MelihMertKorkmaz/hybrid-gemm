@@ -1,0 +1,44 @@
+serial build-gcc 1 ikj 2048 0
+serial build-gcc 1 ikj_blocked 2048 256
+serial build-gcc 1 ikj_omp 2048 0 OMP_SCHEDULE=static
+p8 build-gcc 8 ikj_omp 2048 0 OMP_SCHEDULE=static
+p8 build-gcc 8 ikj_omp 2048 0 OMP_SCHEDULE=dynamic
+p16 build-gcc 16 ikj_omp 2048 0 OMP_SCHEDULE=static
+p16 build-gcc 16 ikj_omp 2048 0 OMP_SCHEDULE=dynamic
+e16 build-gcc 16 ikj_omp 2048 0 OMP_SCHEDULE=static
+e16 build-gcc 16 ikj_omp 2048 0 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 ikj_omp 2048 0 OMP_SCHEDULE=static
+pe24 build-gcc 24 ikj_omp 2048 0 OMP_SCHEDULE=dynamic
+all32 build-gcc 32 ikj_omp 2048 0 OMP_SCHEDULE=static
+all32 build-gcc 32 ikj_omp 2048 0 OMP_SCHEDULE=dynamic
+serial build-gcc 1 blocked_ii_omp 2048 256 OMP_SCHEDULE=static
+p8 build-gcc 8 blocked_ii_omp 2048 256 OMP_SCHEDULE=static
+p8 build-gcc 8 blocked_ii_omp 2048 256 OMP_SCHEDULE=dynamic
+p16 build-gcc 16 blocked_ii_omp 2048 256 OMP_SCHEDULE=static
+p16 build-gcc 16 blocked_ii_omp 2048 256 OMP_SCHEDULE=dynamic
+e16 build-gcc 16 blocked_ii_omp 2048 256 OMP_SCHEDULE=static
+e16 build-gcc 16 blocked_ii_omp 2048 256 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 blocked_ii_omp 2048 256 OMP_SCHEDULE=static
+pe24 build-gcc 24 blocked_ii_omp 2048 256 OMP_SCHEDULE=dynamic
+all32 build-gcc 32 blocked_ii_omp 2048 256 OMP_SCHEDULE=static
+all32 build-gcc 32 blocked_ii_omp 2048 256 OMP_SCHEDULE=dynamic
+serial build-gcc 1 blocked_i_omp 2048 256 OMP_SCHEDULE=static
+p8 build-gcc 8 blocked_i_omp 2048 256 OMP_SCHEDULE=static
+p8 build-gcc 8 blocked_i_omp 2048 256 OMP_SCHEDULE=dynamic
+p16 build-gcc 16 blocked_i_omp 2048 256 OMP_SCHEDULE=static
+p16 build-gcc 16 blocked_i_omp 2048 256 OMP_SCHEDULE=dynamic
+e16 build-gcc 16 blocked_i_omp 2048 256 OMP_SCHEDULE=static
+e16 build-gcc 16 blocked_i_omp 2048 256 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 blocked_i_omp 2048 256 OMP_SCHEDULE=static
+pe24 build-gcc 24 blocked_i_omp 2048 256 OMP_SCHEDULE=dynamic
+all32 build-gcc 32 blocked_i_omp 2048 256 OMP_SCHEDULE=static
+all32 build-gcc 32 blocked_i_omp 2048 256 OMP_SCHEDULE=dynamic
+p8 build-const-autopar-8 8 ikj 2048 0
+pe24 build-const-autopar-rt-24 24 ikj 2048 0 OMP_SCHEDULE=dynamic
+all32 build-const-autopar-rt-32 32 ikj 2048 0 OMP_SCHEDULE=dynamic
+p8 build-const-autopar-8 8 ikj_blocked 2048 256
+pe24 build-const-autopar-rt-24 24 ikj_blocked 2048 256 OMP_SCHEDULE=dynamic
+all32 build-const-autopar-rt-32 32 ikj_blocked 2048 256 OMP_SCHEDULE=dynamic
+p8 build-gcc 8 openblas 2048 0
+pe24 build-gcc 24 openblas 2048 0
+all32 build-gcc 32 openblas 2048 0

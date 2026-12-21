@@ -13,6 +13,11 @@ void gemm_ikj_packed(int n, int bs, const float *restrict A, const float *restri
 void gemm_micro(int n, int kc, const float *A, const float *B, float *C);
 void gemm_micro_avx2(int n, int kc, const float *A, const float *B, float *C);
 
+/* p1-p3: v1 and v2 with one OpenMP loop. Schedule from OMP_SCHEDULE, threads from OMP_NUM_THREADS. */
+void gemm_ikj_omp(int n, const float *restrict A, const float *restrict B, float *restrict C);
+void gemm_blocked_ii_omp(int n, int bs, const float *A, const float *B, float *C);
+void gemm_blocked_i_omp(int n, int bs, const float *A, const float *B, float *C);
+
 /* reference, src/ref/openblas.c */
 void gemm_openblas(int n, const float *A, const float *B, float *C);
 

@@ -1,6 +1,7 @@
 /* Time one kernel at one size and print one CSV line:
  *     kernel,n,block,reps,seconds,gflops,error,cpus
- * usage: gemm <ijk|ikj|ikj_blocked|ikj_packed|micro|micro_avx2|openblas> <n> [block=256] [check=1]
+ * usage: gemm <ijk|ikj|ikj_blocked|ikj_packed|micro|micro_avx2|openblas
+ *              |ikj_omp|blocked_ii_omp|blocked_i_omp> <n> [block=256] [check=1]
  * One process = one trial; scripts/run/bench.sh repeats it. */
 #include <float.h>
 #include <math.h>
@@ -40,6 +41,12 @@ static void run(const char *kernel, int n, int bs, const float *A, const float *
         gemm_micro(n, bs, A, B, C);
     else if (strcmp(kernel, "micro_avx2") == 0)
         gemm_micro_avx2(n, bs, A, B, C);
+    else if (strcmp(kernel, "ikj_omp") == 0)
+        gemm_ikj_omp(n, A, B, C);
+    else if (strcmp(kernel, "blocked_ii_omp") == 0)
+        gemm_blocked_ii_omp(n, bs, A, B, C);
+    else if (strcmp(kernel, "blocked_i_omp") == 0)
+        gemm_blocked_i_omp(n, bs, A, B, C);
     else
         gemm_openblas(n, A, B, C);
 }
@@ -68,7 +75,8 @@ static double rel_error(int n, const float *A, const float *B, const float *C)
 int main(int argc, char **argv)
 {
     if (argc < 3) {
-        fprintf(stderr, "usage: %s <ijk|ikj|ikj_blocked|ikj_packed|micro|micro_avx2|openblas> <n> [block=256] [check=1]\n",
+        fprintf(stderr, "usage: %s <ijk|ikj|ikj_blocked|ikj_packed|micro|micro_avx2|openblas"
+                "|ikj_omp|blocked_ii_omp|blocked_i_omp> <n> [block=256] [check=1]\n",
                 argv[0]);
         return 1;
     }
@@ -77,9 +85,11 @@ int main(int argc, char **argv)
     int bs = argc > 3 ? atoi(argv[3]) : 256;
     int check = argc > 4 ? atoi(argv[4]) : 1;
     int blocked = strcmp(kernel, "ikj_blocked") == 0 || strcmp(kernel, "ikj_packed") == 0
+                  || strcmp(kernel, "blocked_ii_omp") == 0 || strcmp(kernel, "blocked_i_omp") == 0
                   || strcmp(kernel, "micro") == 0
                   || strcmp(kernel, "micro_avx2") == 0; /* block = KC for micro* */
     if (!blocked && strcmp(kernel, "ijk") != 0 && strcmp(kernel, "ikj") != 0
+        && strcmp(kernel, "ikj_omp") != 0
         && strcmp(kernel, "openblas") != 0) {
         fprintf(stderr, "unknown kernel '%s'\n", kernel);
         return 1;

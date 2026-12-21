@@ -1,0 +1,16 @@
+serial build-gcc 1 ijk 1000 0
+p8 build-autopar-8 8 ijk 1000 0
+p8 build-autopar-rt-8 8 ijk 1000 0 OMP_SCHEDULE=static
+p8 build-autopar-rt-8 8 ijk 1000 0 OMP_SCHEDULE=dynamic
+p8 build-autopar-rt-8 8 ijk 1000 0 OMP_SCHEDULE=dynamic,8
+p8 build-autopar-rt-8 8 ijk 1000 0 OMP_SCHEDULE=guided
+pe24 build-autopar-24 24 ijk 1000 0
+pe24 build-autopar-rt-24 24 ijk 1000 0 OMP_SCHEDULE=static
+pe24 build-autopar-rt-24 24 ijk 1000 0 OMP_SCHEDULE=dynamic
+pe24 build-autopar-rt-24 24 ijk 1000 0 OMP_SCHEDULE=dynamic,8
+pe24 build-autopar-rt-24 24 ijk 1000 0 OMP_SCHEDULE=guided
+all32 build-autopar-32 32 ijk 1000 0
+all32 build-autopar-rt-32 32 ijk 1000 0 OMP_SCHEDULE=static
+all32 build-autopar-rt-32 32 ijk 1000 0 OMP_SCHEDULE=dynamic
+all32 build-autopar-rt-32 32 ijk 1000 0 OMP_SCHEDULE=dynamic,8
+all32 build-autopar-rt-32 32 ijk 1000 0 OMP_SCHEDULE=guided

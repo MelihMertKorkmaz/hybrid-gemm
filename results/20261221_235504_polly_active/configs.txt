@@ -1,0 +1,12 @@
+serial build-clang 1 ijk 1024 0
+serial build-polly 1 ijk 1024 0
+p8 build-polly 8 ijk 1024 0
+p8 build-polly 8 ijk 1024 0 OMP_WAIT_POLICY=active
+p16 build-polly 16 ijk 1024 0
+p16 build-polly 16 ijk 1024 0 OMP_WAIT_POLICY=active
+e16 build-polly 16 ijk 1024 0
+e16 build-polly 16 ijk 1024 0 OMP_WAIT_POLICY=active
+pe24 build-polly 24 ijk 1024 0
+pe24 build-polly 24 ijk 1024 0 OMP_WAIT_POLICY=active
+all32 build-polly 32 ijk 1024 0
+all32 build-polly 32 ijk 1024 0 OMP_WAIT_POLICY=active

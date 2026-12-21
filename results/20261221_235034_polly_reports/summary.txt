@@ -1,0 +1,7 @@
+kernel           polly           polly+force
+v0_ijk           parallel code   parallel code
+v1_ikj           nothing         nothing
+v2_ikj_blocked   nothing         nothing
+v3_ikj_packed    nothing         nothing
+v5_micro         nothing         parallel code
+v6_micro_avx2    nothing         parallel code
