@@ -1,0 +1,49 @@
+serial build-gcc 1 micro 256 256
+p8 build-gcc 8 micro_pack_omp 256 256 OMP_SCHEDULE=dynamic
+p8 build-gcc 8 openblas 256 0
+pe24 build-gcc 24 micro_pack_omp 256 256 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 openblas 256 0
+all32 build-gcc 32 micro_pack_omp 256 256 OMP_SCHEDULE=dynamic
+all32 build-gcc 32 openblas 256 0
+serial build-gcc 1 micro 512 256
+p8 build-gcc 8 micro_pack_omp 512 256 OMP_SCHEDULE=dynamic
+p8 build-gcc 8 openblas 512 0
+pe24 build-gcc 24 micro_pack_omp 512 256 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 openblas 512 0
+all32 build-gcc 32 micro_pack_omp 512 256 OMP_SCHEDULE=dynamic
+all32 build-gcc 32 openblas 512 0
+serial build-gcc 1 micro 768 256
+p8 build-gcc 8 micro_pack_omp 768 256 OMP_SCHEDULE=dynamic
+p8 build-gcc 8 openblas 768 0
+pe24 build-gcc 24 micro_pack_omp 768 256 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 openblas 768 0
+all32 build-gcc 32 micro_pack_omp 768 256 OMP_SCHEDULE=dynamic
+all32 build-gcc 32 openblas 768 0
+serial build-gcc 1 micro 1024 256
+p8 build-gcc 8 micro_pack_omp 1024 256 OMP_SCHEDULE=dynamic
+p8 build-gcc 8 openblas 1024 0
+pe24 build-gcc 24 micro_pack_omp 1024 256 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 openblas 1024 0
+all32 build-gcc 32 micro_pack_omp 1024 256 OMP_SCHEDULE=dynamic
+all32 build-gcc 32 openblas 1024 0
+serial build-gcc 1 micro 1536 256
+p8 build-gcc 8 micro_pack_omp 1536 256 OMP_SCHEDULE=dynamic
+p8 build-gcc 8 openblas 1536 0
+pe24 build-gcc 24 micro_pack_omp 1536 256 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 openblas 1536 0
+all32 build-gcc 32 micro_pack_omp 1536 256 OMP_SCHEDULE=dynamic
+all32 build-gcc 32 openblas 1536 0
+serial build-gcc 1 micro 2048 256
+p8 build-gcc 8 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+p8 build-gcc 8 openblas 2048 0
+pe24 build-gcc 24 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 openblas 2048 0
+all32 build-gcc 32 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+all32 build-gcc 32 openblas 2048 0
+serial build-gcc 1 micro 4096 256
+p8 build-gcc 8 micro_pack_omp 4096 256 OMP_SCHEDULE=dynamic
+p8 build-gcc 8 openblas 4096 0
+pe24 build-gcc 24 micro_pack_omp 4096 256 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 openblas 4096 0
+all32 build-gcc 32 micro_pack_omp 4096 256 OMP_SCHEDULE=dynamic
+all32 build-gcc 32 openblas 4096 0

@@ -48,6 +48,7 @@ scripts/
                       autopar_const.sh (run F: what flags do when the compiler knows N),
                       omp_step1.sh, omp_step2.sh, omp_step3.sh (p1–p3, p4, p5 on every placement),
                       omp_sched.sh, omp_mc.sh (p5: schedules, row block sizes),
+                      omp_sizes.sh (p5 against OpenBLAS, N = 256 to 4096),
                       clock_test.sh (all-core clock stability)
   plot/plot.py        summary tables and plots for one results folder
 results/<date_time>/  raw data, one folder per run: times.csv + meta.txt (commit, flags, clocks)
