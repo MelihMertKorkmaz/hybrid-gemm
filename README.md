@@ -35,7 +35,7 @@ src/
   harness/bench.c     timing, correctness check against a double reference, CSV output
   kernels/            v0–v6 (v4 was v3 + restrict; restrict is now part of v0, v1 and v3);
                       p1–p3: v1 and v2 with one OpenMP loop; p4: v5 with one;
-                      p5: p4 + parallel packing, threads started once
+                      p5: p4 + parallel packing, threads started once, bigger row blocks
   const_n/            v1, v2, v5 for one fixed N, only for autopar_const.sh
   ref/openblas.c      OpenBLAS cblas_sgemm wrapper
 scripts/
@@ -47,6 +47,7 @@ scripts/
                       study: compile screen, timed GCC runs A–E, Clang + Polly),
                       autopar_const.sh (run F: what flags do when the compiler knows N),
                       omp_step1.sh, omp_step2.sh, omp_step3.sh (p1–p3, p4, p5 on every placement),
+                      omp_sched.sh, omp_mc.sh (p5: schedules, row block sizes),
                       clock_test.sh (all-core clock stability)
   plot/plot.py        summary tables and plots for one results folder
 results/<date_time>/  raw data, one folder per run: times.csv + meta.txt (commit, flags, clocks)

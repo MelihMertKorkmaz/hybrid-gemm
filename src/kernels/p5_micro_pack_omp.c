@@ -8,7 +8,8 @@
 #define MR 6  /* rows of a C block: 6 rows x 2 vectors = 12 accumulators */
 #define NR 16 /* columns of a C block: 2 vectors of 8 floats */
 #ifndef MC
-#define MC 168 /* rows of an A block (multiple of MR): 168 x 256 x 4 B = 168 KB, lives in L2 */
+#define MC 672 /* rows of an A block (multiple of MR): 672 x 256 x 4 B = 672 KB, lives in L2.
+                * v5 uses 168; bigger blocks mean fewer waits (scripts/run/omp_mc.sh) */
 #endif
 #ifndef NC
 #define NC 4080 /* columns of a B panel (multiple of NR): 256 x 4080 x 4 B = 4 MB, lives in L3 */

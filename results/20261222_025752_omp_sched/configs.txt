@@ -1,0 +1,36 @@
+p8 build-gcc 8 micro_pack_omp 2048 256 OMP_SCHEDULE=static
+p8 build-gcc 8 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+p8 build-gcc 8 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic,2
+p8 build-gcc 8 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic,4
+p8 build-gcc 8 micro_pack_omp 2048 256 OMP_SCHEDULE=guided
+p8 build-mc336 8 micro_pack_omp 2048 256 OMP_SCHEDULE=static
+p8 build-mc336 8 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+p8 build-mc336 8 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic,2
+p8 build-mc336 8 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic,4
+p8 build-mc336 8 micro_pack_omp 2048 256 OMP_SCHEDULE=guided
+p8 build-mc672 8 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+p8 build-gcc 8 openblas 2048 0
+pe24 build-gcc 24 micro_pack_omp 2048 256 OMP_SCHEDULE=static
+pe24 build-gcc 24 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic,2
+pe24 build-gcc 24 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic,4
+pe24 build-gcc 24 micro_pack_omp 2048 256 OMP_SCHEDULE=guided
+pe24 build-mc336 24 micro_pack_omp 2048 256 OMP_SCHEDULE=static
+pe24 build-mc336 24 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+pe24 build-mc336 24 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic,2
+pe24 build-mc336 24 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic,4
+pe24 build-mc336 24 micro_pack_omp 2048 256 OMP_SCHEDULE=guided
+pe24 build-mc672 24 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 openblas 2048 0
+all32 build-gcc 32 micro_pack_omp 2048 256 OMP_SCHEDULE=static
+all32 build-gcc 32 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+all32 build-gcc 32 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic,2
+all32 build-gcc 32 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic,4
+all32 build-gcc 32 micro_pack_omp 2048 256 OMP_SCHEDULE=guided
+all32 build-mc336 32 micro_pack_omp 2048 256 OMP_SCHEDULE=static
+all32 build-mc336 32 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+all32 build-mc336 32 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic,2
+all32 build-mc336 32 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic,4
+all32 build-mc336 32 micro_pack_omp 2048 256 OMP_SCHEDULE=guided
+all32 build-mc672 32 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+all32 build-gcc 32 openblas 2048 0
