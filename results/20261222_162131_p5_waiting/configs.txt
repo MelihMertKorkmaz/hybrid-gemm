@@ -1,0 +1,12 @@
+p8 build-p5-strips 8 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+pe24 build-p5-strips 24 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+all32 build-p5-strips 32 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+p8 build-p5-rows336 8 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+pe24 build-p5-rows336 24 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+all32 build-p5-rows336 32 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+p8 build-p5-rows168 8 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+pe24 build-p5-rows168 24 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+all32 build-p5-rows168 32 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+p8 build-p5-rows84 8 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+pe24 build-p5-rows84 24 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+all32 build-p5-rows84 32 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic

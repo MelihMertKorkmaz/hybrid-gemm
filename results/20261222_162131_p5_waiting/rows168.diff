@@ -1,0 +1,11 @@
+--- p5_micro_pack_omp.c
++++ rows168.c
+@@ -79,7 +79,7 @@
+             for (int ic = 0; ic < n; ic += MC) {        /* row blocks */
+                 int mc = min(MC, n - ic);
+                 pack_A(mc, kc, &A[ic * n + pc], n, Ap); /* shared */
+-#pragma omp for schedule(runtime)
++#pragma omp for collapse(2) schedule(dynamic, 28)
+                 for (int jr = 0; jr < nc; jr += NR)     /* thin columns: shared */
+                     for (int ir = 0; ir < mc; ir += MR) /* thin rows */
+                         microkernel(kc, &Ap[ir * kc], &Bp[jr * kc],

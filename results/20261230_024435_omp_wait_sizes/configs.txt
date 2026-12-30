@@ -1,0 +1,63 @@
+p8 build-gcc 8 micro_pieces_omp 256 256 OMP_WAIT_POLICY=passive
+p8 build-gcc 8 micro_pieces_omp 256 256 OMP_WAIT_POLICY=active
+p8 build-gcc 8 openblas 256 0
+pe24 build-gcc 24 micro_pieces_omp 256 256 OMP_WAIT_POLICY=passive
+pe24 build-gcc 24 micro_pieces_omp 256 256 OMP_WAIT_POLICY=active
+pe24 build-gcc 24 openblas 256 0
+all32 build-gcc 32 micro_pieces_omp 256 256 OMP_WAIT_POLICY=passive
+all32 build-gcc 32 micro_pieces_omp 256 256 OMP_WAIT_POLICY=active
+all32 build-gcc 32 openblas 256 0
+p8 build-gcc 8 micro_pieces_omp 512 256 OMP_WAIT_POLICY=passive
+p8 build-gcc 8 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+p8 build-gcc 8 openblas 512 0
+pe24 build-gcc 24 micro_pieces_omp 512 256 OMP_WAIT_POLICY=passive
+pe24 build-gcc 24 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+pe24 build-gcc 24 openblas 512 0
+all32 build-gcc 32 micro_pieces_omp 512 256 OMP_WAIT_POLICY=passive
+all32 build-gcc 32 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+all32 build-gcc 32 openblas 512 0
+p8 build-gcc 8 micro_pieces_omp 1024 256 OMP_WAIT_POLICY=passive
+p8 build-gcc 8 micro_pieces_omp 1024 256 OMP_WAIT_POLICY=active
+p8 build-gcc 8 openblas 1024 0
+pe24 build-gcc 24 micro_pieces_omp 1024 256 OMP_WAIT_POLICY=passive
+pe24 build-gcc 24 micro_pieces_omp 1024 256 OMP_WAIT_POLICY=active
+pe24 build-gcc 24 openblas 1024 0
+all32 build-gcc 32 micro_pieces_omp 1024 256 OMP_WAIT_POLICY=passive
+all32 build-gcc 32 micro_pieces_omp 1024 256 OMP_WAIT_POLICY=active
+all32 build-gcc 32 openblas 1024 0
+p8 build-gcc 8 micro_pieces_omp 1536 256 OMP_WAIT_POLICY=passive
+p8 build-gcc 8 micro_pieces_omp 1536 256 OMP_WAIT_POLICY=active
+p8 build-gcc 8 openblas 1536 0
+pe24 build-gcc 24 micro_pieces_omp 1536 256 OMP_WAIT_POLICY=passive
+pe24 build-gcc 24 micro_pieces_omp 1536 256 OMP_WAIT_POLICY=active
+pe24 build-gcc 24 openblas 1536 0
+all32 build-gcc 32 micro_pieces_omp 1536 256 OMP_WAIT_POLICY=passive
+all32 build-gcc 32 micro_pieces_omp 1536 256 OMP_WAIT_POLICY=active
+all32 build-gcc 32 openblas 1536 0
+p8 build-gcc 8 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=passive
+p8 build-gcc 8 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+p8 build-gcc 8 openblas 2048 0
+pe24 build-gcc 24 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=passive
+pe24 build-gcc 24 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+pe24 build-gcc 24 openblas 2048 0
+all32 build-gcc 32 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=passive
+all32 build-gcc 32 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+all32 build-gcc 32 openblas 2048 0
+p8 build-gcc 8 micro_pieces_omp 3000 256 OMP_WAIT_POLICY=passive
+p8 build-gcc 8 micro_pieces_omp 3000 256 OMP_WAIT_POLICY=active
+p8 build-gcc 8 openblas 3000 0
+pe24 build-gcc 24 micro_pieces_omp 3000 256 OMP_WAIT_POLICY=passive
+pe24 build-gcc 24 micro_pieces_omp 3000 256 OMP_WAIT_POLICY=active
+pe24 build-gcc 24 openblas 3000 0
+all32 build-gcc 32 micro_pieces_omp 3000 256 OMP_WAIT_POLICY=passive
+all32 build-gcc 32 micro_pieces_omp 3000 256 OMP_WAIT_POLICY=active
+all32 build-gcc 32 openblas 3000 0
+p8 build-gcc 8 micro_pieces_omp 4096 256 OMP_WAIT_POLICY=passive
+p8 build-gcc 8 micro_pieces_omp 4096 256 OMP_WAIT_POLICY=active
+p8 build-gcc 8 openblas 4096 0
+pe24 build-gcc 24 micro_pieces_omp 4096 256 OMP_WAIT_POLICY=passive
+pe24 build-gcc 24 micro_pieces_omp 4096 256 OMP_WAIT_POLICY=active
+pe24 build-gcc 24 openblas 4096 0
+all32 build-gcc 32 micro_pieces_omp 4096 256 OMP_WAIT_POLICY=passive
+all32 build-gcc 32 micro_pieces_omp 4096 256 OMP_WAIT_POLICY=active
+all32 build-gcc 32 openblas 4096 0
