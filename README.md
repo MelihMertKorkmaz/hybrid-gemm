@@ -12,39 +12,39 @@ complete.
 
 | Kernel | Idea | GFLOP/s | vs naive | % of OpenBLAS |
 |---|---|---|---|---|
-| v0 `ijk` | naive triple loop | 0.68 | 1× | 0.6 % |
-| v1 `ikj` | loop interchange: contiguous, vectorized inner loop | 24.8 | 37× | 24 % |
-| v2 `ikj_blocked` | 256 × 256 cache blocking | 37.8 | 56× | 36 % |
-| v3 `ikj_packed` | blocking + each B tile packed contiguously | 43.6 | 64× | 41 % |
-| **v5 `micro`** | **Goto/BLIS loops + 6 × 16 register-blocked micro-kernel, plain C** | **98.5** | **146×** | **93 %** |
-| v6 `micro_avx2` | v5 with the micro-kernel in AVX2 intrinsics | 99.1 | 146× | 94 % |
-| OpenBLAS 0.3.26 | 1 thread | 105.5 | 156× | 100 % |
+| v0 `ijk` | naive triple loop | 0.63 | 1× | 0.6 % |
+| v1 `ikj` | loop interchange: contiguous, vectorized inner loop | 29.7 | 47× | 28 % |
+| v2 `ikj_blocked` | 256 × 256 cache blocking | 38.0 | 60× | 36 % |
+| v3 `ikj_packed` | blocking + each B tile packed contiguously | 43.4 | 69× | 41 % |
+| **v5 `micro`** | **Goto/BLIS loops + 6 × 16 register-blocked micro-kernel, plain C** | **98.1** | **156×** | **93 %** |
+| v6 `micro_avx2` | v5 with the micro-kernel in AVX2 intrinsics | 99.4 | 158× | 94 % |
+| OpenBLAS 0.3.26 | 1 thread | 105.6 | 168× | 100 % |
 
-v5 reaches **91 % of the core's theoretical peak** (108.8 GFLOP/s) without intrinsics. Medians of
-10 one-process trials in random order; every kernel is checked against a double-precision reference.
+v5 reaches **90 % of the core's theoretical peak** (108.8 GFLOP/s) without intrinsics. Medians of
+5 one-process trials in random order; every kernel is checked against a double-precision reference.
 
 ## Results (multicore, N = 2048, GFLOP/s)
 
 | Version | 8 P-cores | 8 P + 16 E | all 32 threads |
 |---|---|---|---|
 | Best compiler flags, code unchanged (naive `ijk`, N = 1000) | 25 | 41 | 44 |
-| Best compiler flags, code rewritten for one fixed N | 308 | 381 | 468 |
-| p4: v5 + one OpenMP pragma | 539 | 627 | 626 |
-| p5: + parallel packing, threads started once, bigger blocks | 682 | 986 | 1108 |
-| **p6: + shorter pieces of work** | 689 | **1090** | **1184** |
-| OpenBLAS 0.3.26 | **764** | 707 | 1137 |
+| Best compiler flags, code rewritten for one fixed N | 344 | 424 | 535 |
+| p4: v5 + one OpenMP pragma | 575 | 735 | 768 |
+| p5: + parallel packing, threads started once, bigger blocks | 713 | 1005 | 1194 |
+| **p6: + shorter pieces of work, waiting threads stay awake** | 747 | **1188** | **1244** |
+| p6 with an equal split between threads | 768 | 793 | 1029 |
+| OpenBLAS 0.3.26, threads pinned | **827** | 716 | 1150 |
 
-On 24 mixed cores, p6 beats OpenBLAS at every size tested from N = 512 to 4096, by 13 to 54 %. If each may
-use its best thread count, p6 leads by 3 to 10 % from N = 1536 up, and OpenBLAS leads for smaller matrices.
-OpenBLAS is also about 10 % faster on 8 P-cores for most large sizes. Medians of 5 trials; the last three
-rows come from one run, because 32-thread results vary between runs.
+- **24 mixed cores:** OpenBLAS gives every thread the same amount of work, so the fast cores wait for the slow
+  ones. p6 hands out small pieces on demand. With an equal split it loses 84 % of its lead.
+- **8 equal cores:** OpenBLAS is faster, mainly because its single-core kernel is.
+- **Each with its best thread count:** p6 leads by 8 to 27 % from N = 1024 to 4096, OpenBLAS by 21 % at
+  N = 256 and 3 % at N = 512.
 
-These runs let waiting threads sleep. With `OMP_WAIT_POLICY=active` they stay awake, and p6 on 24 cores gets
-faster at every size (4.2× at N = 256, +88 % at 512, +3 to +11 % from 2048 up). In that run p6 is level with
-OpenBLAS or faster at every size, each with its best thread count, and clearly ahead at N = 1024, 1536 and 3000.
+Medians of 5 trials from one session (30 December 2026), except the first row (21 December).
 
 **[PERFORMANCE.md](PERFORMANCE.md)** explains every step with hardware counters and cache arithmetic:
-why a 1024 × 1024 naive multiply runs 4.6× slower than a 1000 × 1000 one, why plain `ikj` loses 41 %
+why a 1024 × 1024 naive multiply runs 4.6× slower than a 1000 × 1000 one, why plain `ikj` loses a third
 once B leaves L2, why packing fixes the TLB, why the micro-kernel is 6 × 16, what compiler flags
 can and can't parallelize, what each OpenMP step gains, and why 24 cores stop short of 1300 GFLOP/s.
 
@@ -56,9 +56,11 @@ src/
   kernels/            v0–v6 (v4 was v3 + restrict; restrict is now part of v0, v1 and v3);
                       p1–p3: v1 and v2 with one OpenMP loop; p4: v5 with one;
                       p5: p4 + parallel packing, threads started once, bigger row blocks;
-                      p6: p5 + shorter pieces (collapse(2) over the two inner loops)
-  const_n/            v1, v2, v5 for one fixed N, only for autopar_const.sh
-  ref/openblas.c      OpenBLAS cblas_sgemm wrapper
+                      p6: p5 + shorter pieces (collapse(2) over the two inner loops);
+                      p7: experiment, p6 with a fixed split by core speed
+  const_n/            v1, v2, v5 for one fixed N, only for autopar_const.sh; micro_tiles.c: what
+                      stops GCC from parallelizing the micro-kernel
+  ref/openblas.c      OpenBLAS cblas_sgemm wrapper; GEMM_BLAS_PIN=1 pins its threads
 scripts/
   run/                benchmark sweeps: bench.sh (single core), bench_mt.sh (thread placements),
                       perf.sh (counters), conflicts.sh (power-of-two sizes, page sizes),
@@ -72,6 +74,12 @@ scripts/
                       omp_sizes.sh, omp_step4.sh (p5, then p6, against OpenBLAS, N = 256 to 4096),
                       omp_piece.sh (p6: piece sizes),
                       omp_wait.sh, omp_wait_sizes.sh (sleeping against spinning threads),
+                      final.sh (every kernel in one session: the results above),
+                      check_all.sh (correctness: sizes, thread counts, Clang, memory errors, broken copies),
+                      energy.sh, memory.sh, load_test.sh (effect of background programs),
+                      autopar_micro.sh, autopar_micro_time.sh (GCC and the micro-kernel, step by step),
+                      openblas_tune.sh (OpenBLAS settings), quiet.sh (screen off; run without a desktop),
+                      screen_test.sh (the laptop's screen slows the P-cores),
                       clock_test.sh (all-core clock stability)
   plot/plot.py        summary tables and plots for one results folder
 results/<date_time>/  raw data, one folder per run: times.csv + meta.txt (commit, flags, clocks)

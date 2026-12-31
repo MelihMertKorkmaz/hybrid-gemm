@@ -1,0 +1,37 @@
+--- p6_micro_pieces_omp.c
++++ build-p6-forks
+@@ -29,7 +29,7 @@
+  * The strip that begins at row i goes to Ap + i*kc, so each thread knows where to write. */
+ static void pack_A(int mc, int kc, const float *A, int n, float *Ap)
+ {
+-#pragma omp for schedule(runtime)
++#pragma omp parallel for schedule(runtime)
+     for (int i = 0; i < mc; i += MR) {
+         float *strip = Ap + i * kc;
+         for (int k = 0; k < kc; k++)
+@@ -42,7 +42,7 @@
+  * The strip that begins at column j goes to Bp + j*kc. */
+ static void pack_B(int kc, int nc, const float *B, int n, float *Bp)
+ {
+-#pragma omp for schedule(runtime)
++#pragma omp parallel for schedule(runtime)
+     for (int j = 0; j < nc; j += NR) {
+         float *strip = Bp + j * kc;
+         for (int k = 0; k < kc; k++)
+@@ -78,7 +78,6 @@
+     float *Ap = aligned_alloc(64, ((size_t)MC * kc_max * sizeof(float) + 63) / 64 * 64);
+     float *Bp = aligned_alloc(64, ((size_t)NC * kc_max * sizeof(float) + 63) / 64 * 64);
+ 
+-#pragma omp parallel /* start the threads once */
+     for (int jc = 0; jc < n; jc += NC) {                /* big columns */
+         int nc = min(NC, n - jc);
+         for (int pc = 0; pc < n; pc += kc_max) {        /* k slices */
+@@ -88,7 +87,7 @@
+                 int mc = min(MC, n - ic);
+                 pack_A(mc, kc, &A[ic * n + pc], n, Ap); /* shared */
+ /* collapse(2): treat jr and ir as one long list of tiles, handed out PIECE at a time */
+-#pragma omp for collapse(2) schedule(SCHED, PIECE)
++#pragma omp parallel for collapse(2) schedule(SCHED, PIECE)
+                 for (int jr = 0; jr < nc; jr += NR)     /* thin columns */
+                     for (int ir = 0; ir < mc; ir += MR) /* thin rows */
+                         microkernel(kc, &Ap[ir * kc], &Bp[jr * kc],

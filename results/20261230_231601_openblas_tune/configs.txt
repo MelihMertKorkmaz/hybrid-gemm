@@ -1,0 +1,45 @@
+p8 build-gcc 8 openblas 512 0 
+p8 build-gcc 8 openblas 512 0 GEMM_BLAS_PIN=1
+p8 build-gcc 8 openblas 512 0 OPENBLAS_THREAD_TIMEOUT=10
+p8 build-gcc 8 openblas 512 0 OPENBLAS_THREAD_TIMEOUT=30
+p8 build-gcc 8 openblas 512 0 OPENBLAS_CORETYPE=Zen
+pe24 build-gcc 24 openblas 512 0 
+pe24 build-gcc 24 openblas 512 0 GEMM_BLAS_PIN=1
+pe24 build-gcc 24 openblas 512 0 OPENBLAS_THREAD_TIMEOUT=10
+pe24 build-gcc 24 openblas 512 0 OPENBLAS_THREAD_TIMEOUT=30
+pe24 build-gcc 24 openblas 512 0 OPENBLAS_CORETYPE=Zen
+all32 build-gcc 32 openblas 512 0 
+all32 build-gcc 32 openblas 512 0 GEMM_BLAS_PIN=1
+all32 build-gcc 32 openblas 512 0 OPENBLAS_THREAD_TIMEOUT=10
+all32 build-gcc 32 openblas 512 0 OPENBLAS_THREAD_TIMEOUT=30
+all32 build-gcc 32 openblas 512 0 OPENBLAS_CORETYPE=Zen
+p8 build-gcc 8 openblas 2048 0 
+p8 build-gcc 8 openblas 2048 0 GEMM_BLAS_PIN=1
+p8 build-gcc 8 openblas 2048 0 OPENBLAS_THREAD_TIMEOUT=10
+p8 build-gcc 8 openblas 2048 0 OPENBLAS_THREAD_TIMEOUT=30
+p8 build-gcc 8 openblas 2048 0 OPENBLAS_CORETYPE=Zen
+pe24 build-gcc 24 openblas 2048 0 
+pe24 build-gcc 24 openblas 2048 0 GEMM_BLAS_PIN=1
+pe24 build-gcc 24 openblas 2048 0 OPENBLAS_THREAD_TIMEOUT=10
+pe24 build-gcc 24 openblas 2048 0 OPENBLAS_THREAD_TIMEOUT=30
+pe24 build-gcc 24 openblas 2048 0 OPENBLAS_CORETYPE=Zen
+all32 build-gcc 32 openblas 2048 0 
+all32 build-gcc 32 openblas 2048 0 GEMM_BLAS_PIN=1
+all32 build-gcc 32 openblas 2048 0 OPENBLAS_THREAD_TIMEOUT=10
+all32 build-gcc 32 openblas 2048 0 OPENBLAS_THREAD_TIMEOUT=30
+all32 build-gcc 32 openblas 2048 0 OPENBLAS_CORETYPE=Zen
+p8 build-gcc 8 openblas 4096 0 
+p8 build-gcc 8 openblas 4096 0 GEMM_BLAS_PIN=1
+p8 build-gcc 8 openblas 4096 0 OPENBLAS_THREAD_TIMEOUT=10
+p8 build-gcc 8 openblas 4096 0 OPENBLAS_THREAD_TIMEOUT=30
+p8 build-gcc 8 openblas 4096 0 OPENBLAS_CORETYPE=Zen
+pe24 build-gcc 24 openblas 4096 0 
+pe24 build-gcc 24 openblas 4096 0 GEMM_BLAS_PIN=1
+pe24 build-gcc 24 openblas 4096 0 OPENBLAS_THREAD_TIMEOUT=10
+pe24 build-gcc 24 openblas 4096 0 OPENBLAS_THREAD_TIMEOUT=30
+pe24 build-gcc 24 openblas 4096 0 OPENBLAS_CORETYPE=Zen
+all32 build-gcc 32 openblas 4096 0 
+all32 build-gcc 32 openblas 4096 0 GEMM_BLAS_PIN=1
+all32 build-gcc 32 openblas 4096 0 OPENBLAS_THREAD_TIMEOUT=10
+all32 build-gcc 32 openblas 4096 0 OPENBLAS_THREAD_TIMEOUT=30
+all32 build-gcc 32 openblas 4096 0 OPENBLAS_CORETYPE=Zen

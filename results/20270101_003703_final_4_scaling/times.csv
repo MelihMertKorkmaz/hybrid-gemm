@@ -1,0 +1,397 @@
+round,t,placement,build,threads,kernel,n,block,reps,seconds,gflops,error,cpus,env,other_cpu
+0,1,all32,build-gcc,32,openblas,2048,0,4,0.014856,1156.430,3.99e-07,32.00,"GEMM_BLAS_PIN=1",5
+0,1,pe24,build-gcc,24,openblas,2048,0,3,0.0239196,718.235,3.99e-07,24.00,"GEMM_BLAS_PIN=1",-2
+0,4,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0139269,1233.577,3.44e-07,23.71,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.8",0
+0,4,e1,build-gcc,1,openblas,512,0,7,0.00727568,36.895,4.68e-07,1.00,"GEMM_BLAS_PIN=1",-2
+0,4,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0143957,1193.401,3.44e-07,32.22,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.3",0
+0,4,p8,build-gcc,8,micro_pieces_omp,512,256,59,0.000401425,668.707,4.94e-07,8.09,"OMP_WAIT_POLICY=active",10
+0,9,e1,build-gcc,1,openblas,2048,0,1,0.455894,37.684,3.99e-07,1.00,"GEMM_BLAS_PIN=1",0
+0,9,pe24,build-p6-static,24,micro_pieces_omp,1024,256,13,0.00280654,765.172,4.38e-07,24.32,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",7
+0,9,pe24,build-gcc,24,micro_pieces_omp,512,256,43,0.000300777,892.472,4.94e-07,24.12,"OMP_WAIT_POLICY=active",-7
+0,9,e2,build-gcc,2,micro_pieces_omp,512,256,12,0.0038834,69.124,4.94e-07,2.01,"OMP_WAIT_POLICY=active",1
+0,9,all32,build-gcc,32,openblas,512,0,64,0.000262152,1023.969,4.94e-07,32.00,"GEMM_BLAS_PIN=1",-8
+0,9,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0228787,750.912,3.44e-07,8.04,"OMP_WAIT_POLICY=active",1
+0,10,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0165598,1037.447,3.44e-07,32.20,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+0,10,serial,build-gcc,1,openblas,512,0,18,0.00261249,102.751,4.68e-07,1.00,"GEMM_BLAS_PIN=1",6
+0,11,p2,build-gcc,2,micro_pieces_omp,2048,256,1,0.090818,189.168,3.44e-07,1.99,"OMP_WAIT_POLICY=active",0
+0,11,all32,build-gcc,32,micro_pieces_omp,1024,256,15,0.00186884,1149.097,4.38e-07,31.96,"OMP_WAIT_POLICY=active",8
+0,12,e4,build-gcc,4,openblas,2048,0,1,0.118378,145.127,3.99e-07,4.00,"GEMM_BLAS_PIN=1",0
+0,12,pe24,build-gcc,24,micro_weighted_omp,1024,256,17,0.0019105,1124.040,4.38e-07,23.66,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.5",8
+0,13,e8,build-gcc,8,openblas,2048,0,1,0.0591102,290.642,3.99e-07,7.99,"GEMM_BLAS_PIN=1",0
+0,15,serial,build-gcc,1,openblas,2048,0,1,0.162501,105.722,3.99e-07,1.00,"GEMM_BLAS_PIN=1",0
+0,15,pe24,build-gcc,24,openblas,512,0,33,0.000673299,398.687,4.94e-07,24.00,"GEMM_BLAS_PIN=1",15
+0,15,all32,build-gcc,32,micro_pieces_omp,512,256,30,0.000271075,990.263,4.94e-07,31.50,"OMP_WAIT_POLICY=active",15
+0,16,e16,build-gcc,16,openblas,2048,0,2,0.0302144,568.599,3.99e-07,15.96,"GEMM_BLAS_PIN=1",3
+0,16,pe24,build-gcc,24,micro_weighted_omp,1024,256,17,0.00187048,1148.090,4.38e-07,23.42,"OMP_WAIT_POLICY=active GEMM_P_SPEED=3.1",6
+0,16,e4,build-gcc,4,openblas,512,0,23,0.00193991,138.375,4.94e-07,4.00,"GEMM_BLAS_PIN=1",0
+0,18,e2,build-gcc,2,micro_pieces_omp,2048,256,1,0.244672,70.216,3.44e-07,2.00,"OMP_WAIT_POLICY=active",0
+0,19,p4,build-gcc,4,openblas,2048,0,2,0.0410001,419.020,3.99e-07,4.00,"GEMM_BLAS_PIN=1",0
+0,19,pe24,build-gcc,24,micro_weighted_omp,1024,256,17,0.00181093,1185.846,4.38e-07,24.16,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.8",-1
+0,19,p16,build-gcc,16,openblas,2048,0,3,0.0203036,846.149,3.99e-07,15.96,"GEMM_BLAS_PIN=1",2
+0,19,all32,build-gcc,32,micro_weighted_omp,1024,256,15,0.0017476,1228.817,4.38e-07,31.75,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.5",14
+0,20,pe24,build-p6-static,24,micro_pieces_omp,2048,256,3,0.0216354,794.062,3.44e-07,24.03,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",1
+0,20,all32,build-p6-static,32,micro_pieces_omp,1024,256,14,0.00216138,993.570,4.38e-07,31.73,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",4
+0,20,all32,build-gcc,32,micro_weighted_omp,1024,256,16,0.00180882,1187.230,4.38e-07,32.06,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.7",8
+0,21,e16,build-gcc,16,micro_pieces_omp,2048,256,2,0.0327855,524.008,3.44e-07,15.87,"OMP_WAIT_POLICY=active",2
+0,21,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0134255,1279.640,3.44e-07,32.17,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.5",2
+0,21,p8,build-gcc,8,openblas,512,0,63,0.000357593,750.673,4.94e-07,8.00,"GEMM_BLAS_PIN=1",-2
+0,21,p16,build-gcc,16,micro_pieces_omp,2048,256,3,0.0215079,798.768,3.44e-07,16.11,"OMP_WAIT_POLICY=active",2
+0,22,p8,build-gcc,8,openblas,2048,0,3,0.0207324,828.649,3.99e-07,7.99,"GEMM_BLAS_PIN=1",1
+0,22,p2,build-gcc,2,openblas,512,0,32,0.00134407,199.718,4.94e-07,2.00,"GEMM_BLAS_PIN=1",10
+0,22,all32,build-gcc,32,micro_pieces_omp,2048,256,4,0.0137696,1247.665,3.44e-07,32.52,"OMP_WAIT_POLICY=active",0
+0,23,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.014717,1167.352,3.44e-07,24.05,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.5",2
+0,23,p4,build-gcc,4,openblas,512,0,53,0.000675469,397.406,4.94e-07,4.00,"GEMM_BLAS_PIN=1",-8
+0,23,p16,build-gcc,16,openblas,512,0,68,0.000340933,787.356,4.94e-07,16.00,"GEMM_BLAS_PIN=1",11
+0,23,all32,build-gcc,32,micro_weighted_omp,1024,256,15,0.00188489,1139.313,4.38e-07,31.70,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.3",3
+0,25,e2,build-gcc,2,openblas,2048,0,1,0.227453,75.532,3.99e-07,2.00,"GEMM_BLAS_PIN=1",0
+0,26,pe24,build-gcc,24,micro_pieces_omp,2048,256,4,0.0144328,1190.333,3.44e-07,24.11,"OMP_WAIT_POLICY=active",0
+0,26,e2,build-gcc,2,openblas,512,0,13,0.00365934,73.356,4.94e-07,2.00,"GEMM_BLAS_PIN=1",12
+0,26,serial,build-gcc,1,micro_pieces_omp,512,256,16,0.00285979,93.865,4.94e-07,1.00,"OMP_WAIT_POLICY=active",-5
+0,26,e8,build-gcc,8,micro_pieces_omp,512,256,31,0.00106336,252.440,4.94e-07,8.01,"OMP_WAIT_POLICY=active",5
+0,26,p2,build-gcc,2,micro_pieces_omp,512,256,27,0.00150229,178.684,4.94e-07,2.01,"OMP_WAIT_POLICY=active",15
+0,26,e8,build-gcc,8,openblas,512,0,41,0.000971916,276.192,4.94e-07,8.00,"GEMM_BLAS_PIN=1",-1
+0,27,p4,build-gcc,4,micro_pieces_omp,2048,256,2,0.0448449,383.095,3.44e-07,3.98,"OMP_WAIT_POLICY=active",1
+0,27,e8,build-gcc,8,micro_pieces_omp,2048,256,1,0.0636029,270.112,3.44e-07,8.04,"OMP_WAIT_POLICY=active",2
+0,28,p2,build-gcc,2,openblas,2048,0,1,0.08184,209.920,3.99e-07,2.00,"GEMM_BLAS_PIN=1",1
+0,28,p16,build-gcc,16,micro_pieces_omp,512,256,41,0.000383061,700.765,4.94e-07,16.28,"OMP_WAIT_POLICY=active",-4
+0,28,pe24,build-gcc,24,micro_pieces_omp,1024,256,17,0.00194188,1105.879,4.38e-07,23.99,"OMP_WAIT_POLICY=active",3
+0,30,serial,build-gcc,1,micro_pieces_omp,2048,256,1,0.173167,99.210,3.44e-07,1.00,"OMP_WAIT_POLICY=active",0
+0,30,e16,build-gcc,16,openblas,512,0,42,0.000533512,503.148,4.94e-07,16.00,"GEMM_BLAS_PIN=1",17
+0,30,e1,build-gcc,1,micro_pieces_omp,512,256,7,0.00771858,34.778,4.94e-07,1.00,"OMP_WAIT_POLICY=active",6
+0,35,e1,build-gcc,1,micro_pieces_omp,2048,256,1,0.486489,35.314,3.44e-07,1.00,"OMP_WAIT_POLICY=active",0
+0,35,e4,build-gcc,4,micro_pieces_omp,512,256,21,0.00202371,132.645,4.94e-07,4.04,"OMP_WAIT_POLICY=active",0
+0,35,e16,build-gcc,16,micro_pieces_omp,512,256,32,0.000583252,460.240,4.94e-07,15.47,"OMP_WAIT_POLICY=active",16
+0,35,p4,build-gcc,4,micro_pieces_omp,512,256,43,0.000780843,343.776,4.94e-07,4.04,"OMP_WAIT_POLICY=active",9
+0,36,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0142119,1208.839,3.44e-07,24.06,"OMP_WAIT_POLICY=active GEMM_P_SPEED=3.1",2
+0,36,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0138547,1240.006,3.44e-07,31.77,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.7",-2
+0,37,e4,build-gcc,4,micro_pieces_omp,2048,256,1,0.125759,136.610,3.44e-07,3.98,"OMP_WAIT_POLICY=active",0
+1,38,pe24,build-gcc,24,micro_pieces_omp,2048,256,4,0.014452,1188.755,nan,24.08,"OMP_WAIT_POLICY=active",0
+1,38,serial,build-gcc,1,openblas,512,0,18,0.00260296,103.127,nan,1.00,"GEMM_BLAS_PIN=1",-3
+1,38,p8,build-gcc,8,openblas,2048,0,3,0.0207464,828.088,nan,8.00,"GEMM_BLAS_PIN=1",-3
+1,38,e8,build-gcc,8,micro_pieces_omp,2048,256,1,0.0636491,269.915,nan,8.04,"OMP_WAIT_POLICY=active",0
+1,39,all32,build-gcc,32,micro_pieces_omp,2048,256,4,0.0137779,1246.911,nan,31.93,"OMP_WAIT_POLICY=active",2
+1,39,e8,build-gcc,8,openblas,2048,0,1,0.0589735,291.315,nan,8.00,"GEMM_BLAS_PIN=1",1
+1,39,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0141781,1211.722,nan,24.12,"OMP_WAIT_POLICY=active GEMM_P_SPEED=3.1",6
+1,39,pe24,build-gcc,24,micro_weighted_omp,1024,256,17,0.00191543,1121.151,nan,24.31,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.5",3
+1,39,p4,build-gcc,4,micro_pieces_omp,512,256,44,0.000774783,346.465,nan,3.99,"OMP_WAIT_POLICY=active",25
+1,39,p4,build-gcc,4,openblas,512,0,49,0.000675303,397.504,nan,4.00,"GEMM_BLAS_PIN=1",0
+1,39,p16,build-gcc,16,micro_pieces_omp,512,256,42,0.000384836,697.532,nan,16.72,"OMP_WAIT_POLICY=active",-10
+1,40,p4,build-gcc,4,openblas,2048,0,2,0.0409952,419.071,nan,4.00,"GEMM_BLAS_PIN=1",-1
+1,40,e16,build-gcc,16,openblas,2048,0,2,0.0301033,570.697,nan,16.00,"GEMM_BLAS_PIN=1",4
+1,40,pe24,build-gcc,24,micro_pieces_omp,512,256,40,0.000300846,892.269,nan,23.93,"OMP_WAIT_POLICY=active",17
+1,40,pe24,build-gcc,24,openblas,512,0,49,0.000672472,399.177,nan,24.00,"GEMM_BLAS_PIN=1",-4
+1,40,p2,build-gcc,2,micro_pieces_omp,512,256,28,0.00150413,178.465,nan,2.00,"OMP_WAIT_POLICY=active",7
+1,41,serial,build-gcc,1,openblas,2048,0,1,0.162517,105.711,nan,1.00,"GEMM_BLAS_PIN=1",3
+1,41,pe24,build-gcc,24,openblas,2048,0,3,0.0239178,718.287,nan,24.00,"GEMM_BLAS_PIN=1",1
+1,41,p8,build-gcc,8,openblas,512,0,65,0.000354496,757.231,nan,8.00,"GEMM_BLAS_PIN=1",-16
+1,41,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0139062,1235.406,nan,24.15,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.8",2
+1,41,p8,build-gcc,8,micro_pieces_omp,512,256,56,0.00045353,591.881,nan,8.15,"OMP_WAIT_POLICY=active",2
+1,41,all32,build-p6-static,32,micro_pieces_omp,1024,256,14,0.00215635,995.888,nan,31.80,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-6
+1,42,e2,build-gcc,2,micro_pieces_omp,2048,256,1,0.243516,70.549,nan,2.00,"OMP_WAIT_POLICY=active",2
+1,42,e16,build-gcc,16,micro_pieces_omp,2048,256,2,0.0327414,524.714,nan,15.89,"OMP_WAIT_POLICY=active",1
+1,43,all32,build-gcc,32,micro_weighted_omp,1024,256,15,0.0018842,1139.731,nan,31.71,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.3",14
+1,43,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0143927,1193.652,nan,32.23,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.3",1
+1,43,all32,build-gcc,32,openblas,512,0,54,0.000262025,1024.464,nan,32.00,"GEMM_BLAS_PIN=1",22
+1,43,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0232221,739.806,nan,8.03,"OMP_WAIT_POLICY=active",1
+1,43,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0165473,1038.226,nan,32.22,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",3
+1,43,e4,build-gcc,4,micro_pieces_omp,512,256,21,0.00202305,132.689,nan,3.97,"OMP_WAIT_POLICY=active",5
+1,44,pe24,build-gcc,24,micro_weighted_omp,1024,256,17,0.00181866,1180.807,nan,24.06,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.8",-1
+1,44,serial,build-gcc,1,micro_pieces_omp,512,256,15,0.00286603,93.661,nan,1.00,"OMP_WAIT_POLICY=active",6
+1,45,e1,build-gcc,1,openblas,2048,0,1,0.45625,37.655,nan,1.00,"GEMM_BLAS_PIN=1",0
+1,45,e2,build-gcc,2,openblas,2048,0,1,0.227609,75.480,nan,2.00,"GEMM_BLAS_PIN=1",2
+1,46,e4,build-gcc,4,openblas,2048,0,1,0.118394,145.107,nan,4.00,"GEMM_BLAS_PIN=1",2
+1,46,e8,build-gcc,8,micro_pieces_omp,512,256,31,0.00106406,252.275,nan,8.00,"OMP_WAIT_POLICY=active",-2
+1,46,all32,build-gcc,32,micro_pieces_omp,1024,256,15,0.00186824,1149.471,nan,31.97,"OMP_WAIT_POLICY=active",-3
+1,46,e4,build-gcc,4,micro_pieces_omp,2048,256,1,0.126165,136.170,nan,4.00,"OMP_WAIT_POLICY=active",0
+1,47,pe24,build-gcc,24,micro_pieces_omp,1024,256,17,0.0019393,1107.347,nan,24.02,"OMP_WAIT_POLICY=active",9
+1,47,e16,build-gcc,16,openblas,512,0,45,0.000532465,504.138,nan,16.00,"GEMM_BLAS_PIN=1",-10
+1,47,pe24,build-gcc,24,micro_weighted_omp,1024,256,17,0.00187382,1146.045,nan,24.10,"OMP_WAIT_POLICY=active GEMM_P_SPEED=3.1",-1
+1,47,e2,build-gcc,2,micro_pieces_omp,512,256,12,0.00388528,69.090,nan,2.01,"OMP_WAIT_POLICY=active",-9
+1,47,p16,build-gcc,16,micro_pieces_omp,2048,256,3,0.0215108,798.661,nan,16.11,"OMP_WAIT_POLICY=active",0
+1,47,p2,build-gcc,2,openblas,2048,0,1,0.0819014,209.763,nan,2.00,"GEMM_BLAS_PIN=1",-2
+1,48,pe24,build-p6-static,24,micro_pieces_omp,1024,256,14,0.00280462,765.694,nan,24.43,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-2
+1,48,e1,build-gcc,1,micro_pieces_omp,512,256,7,0.00772711,34.739,nan,1.00,"OMP_WAIT_POLICY=active",-7
+1,48,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0139499,1231.544,nan,32.10,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.7",6
+1,48,p16,build-gcc,16,openblas,2048,0,3,0.0202576,848.070,nan,16.00,"GEMM_BLAS_PIN=1",1
+1,48,pe24,build-p6-static,24,micro_pieces_omp,2048,256,3,0.0216118,794.930,nan,24.06,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+1,49,serial,build-gcc,1,micro_pieces_omp,2048,256,1,0.173895,98.795,nan,1.00,"OMP_WAIT_POLICY=active",1
+1,49,e8,build-gcc,8,openblas,512,0,32,0.000971155,276.408,nan,8.00,"GEMM_BLAS_PIN=1",0
+1,49,all32,build-gcc,32,micro_pieces_omp,512,256,29,0.000271734,987.861,nan,32.47,"OMP_WAIT_POLICY=active",11
+1,49,all32,build-gcc,32,openblas,2048,0,4,0.0148561,1156.415,nan,32.00,"GEMM_BLAS_PIN=1",1
+1,49,p2,build-gcc,2,openblas,512,0,32,0.00134796,199.143,nan,2.00,"GEMM_BLAS_PIN=1",10
+1,50,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0147176,1167.305,nan,24.05,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.5",3
+1,50,e4,build-gcc,4,openblas,512,0,24,0.00193382,138.811,nan,4.00,"GEMM_BLAS_PIN=1",-6
+1,50,p4,build-gcc,4,micro_pieces_omp,2048,256,2,0.0454018,378.396,nan,4.01,"OMP_WAIT_POLICY=active",-2
+1,50,all32,build-gcc,32,micro_weighted_omp,1024,256,16,0.00175186,1225.829,nan,31.96,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.5",2
+1,51,e1,build-gcc,1,micro_pieces_omp,2048,256,1,0.485834,35.362,nan,1.00,"OMP_WAIT_POLICY=active",1
+1,51,e2,build-gcc,2,openblas,512,0,13,0.00365802,73.383,nan,2.00,"GEMM_BLAS_PIN=1",7
+1,51,e1,build-gcc,1,openblas,512,0,7,0.00728331,36.856,nan,1.00,"GEMM_BLAS_PIN=1",-1
+1,52,p16,build-gcc,16,openblas,512,0,62,0.000409522,655.485,nan,15.84,"GEMM_BLAS_PIN=1",16
+1,52,all32,build-gcc,32,micro_weighted_omp,1024,256,15,0.0018015,1192.054,nan,31.97,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.7",0
+1,52,e16,build-gcc,16,micro_pieces_omp,512,256,31,0.000585861,458.190,nan,15.87,"OMP_WAIT_POLICY=active",1
+1,52,p2,build-gcc,2,micro_pieces_omp,2048,256,1,0.0905985,189.627,nan,2.00,"OMP_WAIT_POLICY=active",3
+1,52,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0133869,1283.332,nan,31.68,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.5",0
+2,53,e2,build-gcc,2,openblas,2048,0,1,0.227684,75.455,nan,2.00,"GEMM_BLAS_PIN=1",0
+2,53,all32,build-gcc,32,micro_weighted_omp,1024,256,15,0.00188495,1139.280,nan,32.79,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.3",7
+2,53,p16,build-gcc,16,micro_pieces_omp,2048,256,3,0.0215306,797.929,nan,15.86,"OMP_WAIT_POLICY=active",5
+2,53,p8,build-gcc,8,openblas,512,0,82,0.000356309,753.379,nan,8.00,"GEMM_BLAS_PIN=1",-20
+2,54,e1,build-gcc,1,openblas,512,0,7,0.00727498,36.898,nan,1.00,"GEMM_BLAS_PIN=1",-12
+2,54,e4,build-gcc,4,openblas,512,0,23,0.00194029,138.348,nan,4.00,"GEMM_BLAS_PIN=1",-12
+2,54,pe24,build-p6-static,24,micro_pieces_omp,2048,256,3,0.0216049,795.184,nan,23.71,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+2,54,p2,build-gcc,2,micro_pieces_omp,512,256,26,0.00147503,181.986,nan,2.02,"OMP_WAIT_POLICY=active",15
+2,54,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0165669,1037.000,nan,32.19,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+2,54,pe24,build-gcc,24,micro_pieces_omp,1024,256,17,0.0019393,1107.349,nan,24.02,"OMP_WAIT_POLICY=active",14
+2,55,all32,build-gcc,32,openblas,2048,0,4,0.0148472,1157.111,nan,32.00,"GEMM_BLAS_PIN=1",-1
+2,55,serial,build-gcc,1,openblas,512,0,18,0.00261504,102.651,nan,1.00,"GEMM_BLAS_PIN=1",-2
+2,55,p16,build-gcc,16,openblas,512,0,58,0.000341207,786.723,nan,16.00,"GEMM_BLAS_PIN=1",28
+2,55,pe24,build-gcc,24,micro_weighted_omp,1024,256,17,0.0019138,1122.106,nan,23.62,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.5",13
+2,55,e8,build-gcc,8,openblas,512,0,34,0.000972338,276.072,nan,8.00,"GEMM_BLAS_PIN=1",7
+2,55,serial,build-gcc,1,micro_pieces_omp,2048,256,1,0.176511,97.331,nan,1.00,"OMP_WAIT_POLICY=active",1
+2,56,e16,build-gcc,16,openblas,2048,0,2,0.0303237,566.548,nan,16.00,"GEMM_BLAS_PIN=1",7
+2,56,p16,build-gcc,16,openblas,2048,0,3,0.0202575,848.073,nan,16.00,"GEMM_BLAS_PIN=1",-1
+2,56,p8,build-gcc,8,micro_pieces_omp,512,256,57,0.000439216,611.169,nan,7.94,"OMP_WAIT_POLICY=active",-11
+2,56,p4,build-gcc,4,openblas,512,0,56,0.000679941,394.792,nan,4.00,"GEMM_BLAS_PIN=1",1
+2,57,e1,build-gcc,1,micro_pieces_omp,2048,256,1,0.485909,35.356,nan,1.00,"OMP_WAIT_POLICY=active",0
+2,57,serial,build-gcc,1,micro_pieces_omp,512,256,16,0.0027984,95.924,nan,1.00,"OMP_WAIT_POLICY=active",-6
+2,57,all32,build-p6-static,32,micro_pieces_omp,1024,256,14,0.00217823,985.883,nan,32.49,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",5
+2,58,pe24,build-gcc,24,micro_weighted_omp,1024,256,18,0.00181291,1184.553,nan,24.26,"OMP_WAIT_POLICY=active GEMM_P_SPEED=3.1",7
+2,58,all32,build-gcc,32,openblas,512,0,58,0.000262072,1024.281,nan,32.00,"GEMM_BLAS_PIN=1",41
+2,58,e2,build-gcc,2,openblas,512,0,13,0.00367102,73.123,nan,2.00,"GEMM_BLAS_PIN=1",8
+2,58,e16,build-gcc,16,micro_pieces_omp,2048,256,2,0.0327486,524.599,nan,16.11,"OMP_WAIT_POLICY=active",0
+2,58,p2,build-gcc,2,openblas,2048,0,1,0.081912,209.736,nan,2.00,"GEMM_BLAS_PIN=1",1
+2,58,p16,build-gcc,16,micro_pieces_omp,512,256,41,0.000384353,698.409,nan,15.28,"OMP_WAIT_POLICY=active",10
+2,59,e4,build-gcc,4,openblas,2048,0,1,0.118538,144.932,nan,4.00,"GEMM_BLAS_PIN=1",1
+2,59,e8,build-gcc,8,micro_pieces_omp,2048,256,1,0.0636464,269.927,nan,7.93,"OMP_WAIT_POLICY=active",0
+2,59,e2,build-gcc,2,micro_pieces_omp,512,256,12,0.00387749,69.229,nan,1.99,"OMP_WAIT_POLICY=active",-1
+2,59,all32,build-gcc,32,micro_pieces_omp,1024,256,15,0.00186725,1150.079,nan,31.99,"OMP_WAIT_POLICY=active",9
+2,60,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0143962,1193.363,nan,31.68,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.3",0
+2,60,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0141618,1213.114,nan,24.14,"OMP_WAIT_POLICY=active GEMM_P_SPEED=3.1",0
+2,60,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0147072,1168.123,nan,23.68,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.5",1
+2,60,pe24,build-gcc,24,openblas,2048,0,3,0.0239265,718.026,nan,24.00,"GEMM_BLAS_PIN=1",-2
+2,61,p2,build-gcc,2,micro_pieces_omp,2048,256,1,0.0903778,190.090,nan,2.00,"OMP_WAIT_POLICY=active",4
+2,61,all32,build-gcc,32,micro_weighted_omp,1024,256,16,0.00180398,1190.416,nan,32.14,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.7",9
+2,61,e16,build-gcc,16,openblas,512,0,55,0.000534532,502.188,nan,16.00,"GEMM_BLAS_PIN=1",1
+2,61,e1,build-gcc,1,micro_pieces_omp,512,256,7,0.00771243,34.806,nan,1.00,"OMP_WAIT_POLICY=active",2
+2,61,p2,build-gcc,2,openblas,512,0,31,0.00134837,199.082,nan,2.00,"GEMM_BLAS_PIN=1",1
+2,61,p4,build-gcc,4,micro_pieces_omp,512,256,43,0.000817036,328.548,nan,3.99,"OMP_WAIT_POLICY=active",9
+2,61,all32,build-gcc,32,micro_weighted_omp,1024,256,16,0.00174842,1228.243,nan,32.02,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.5",6
+2,62,serial,build-gcc,1,openblas,2048,0,1,0.162496,105.725,nan,1.00,"GEMM_BLAS_PIN=1",0
+2,62,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0138927,1236.608,nan,24.18,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.8",3
+2,62,p8,build-gcc,8,openblas,2048,0,3,0.0207186,829.199,nan,8.00,"GEMM_BLAS_PIN=1",5
+2,62,pe24,build-gcc,24,openblas,512,0,40,0.000673616,398.499,nan,24.00,"GEMM_BLAS_PIN=1",1
+2,63,p4,build-gcc,4,micro_pieces_omp,2048,256,2,0.0455943,376.799,nan,3.99,"OMP_WAIT_POLICY=active",2
+2,64,e1,build-gcc,1,openblas,2048,0,1,0.45622,37.657,nan,1.00,"GEMM_BLAS_PIN=1",1
+2,64,p4,build-gcc,4,openblas,2048,0,2,0.0410273,418.742,nan,4.00,"GEMM_BLAS_PIN=1",0
+2,64,pe24,build-gcc,24,micro_weighted_omp,1024,256,18,0.00181706,1181.848,nan,24.20,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.8",-1
+2,64,e8,build-gcc,8,openblas,2048,0,1,0.0589856,291.255,nan,8.00,"GEMM_BLAS_PIN=1",3
+2,65,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0138045,1244.511,nan,32.44,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.7",5
+2,65,pe24,build-gcc,24,micro_pieces_omp,512,256,41,0.000287889,932.426,nan,24.14,"OMP_WAIT_POLICY=active",33
+2,65,e4,build-gcc,4,micro_pieces_omp,512,256,21,0.00202155,132.787,nan,4.04,"OMP_WAIT_POLICY=active",14
+2,65,e8,build-gcc,8,micro_pieces_omp,512,256,31,0.0010651,252.029,nan,8.00,"OMP_WAIT_POLICY=active",10
+2,65,all32,build-gcc,32,micro_pieces_omp,2048,256,4,0.0137624,1248.321,nan,31.97,"OMP_WAIT_POLICY=active",2
+2,66,e2,build-gcc,2,micro_pieces_omp,2048,256,1,0.243552,70.539,nan,2.00,"OMP_WAIT_POLICY=active",1
+2,66,pe24,build-p6-static,24,micro_pieces_omp,1024,256,14,0.00280104,766.674,nan,23.87,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",6
+2,66,pe24,build-gcc,24,micro_pieces_omp,2048,256,4,0.0144595,1188.140,nan,24.06,"OMP_WAIT_POLICY=active",-1
+2,67,e4,build-gcc,4,micro_pieces_omp,2048,256,1,0.125732,136.638,nan,3.98,"OMP_WAIT_POLICY=active",0
+2,67,all32,build-gcc,32,micro_pieces_omp,512,256,29,0.000272868,983.755,nan,32.34,"OMP_WAIT_POLICY=active",-1
+2,67,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0232159,740.005,nan,7.93,"OMP_WAIT_POLICY=active",2
+2,67,e16,build-gcc,16,micro_pieces_omp,512,256,31,0.00058626,457.878,nan,15.86,"OMP_WAIT_POLICY=active",-9
+2,67,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0133577,1286.139,nan,31.75,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.5",2
+3,68,e1,build-gcc,1,openblas,2048,0,1,0.455947,37.680,nan,1.00,"GEMM_BLAS_PIN=1",0
+3,69,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0147255,1166.678,nan,23.65,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.5",1
+3,69,p4,build-gcc,4,micro_pieces_omp,2048,256,2,0.0456939,375.977,nan,3.99,"OMP_WAIT_POLICY=active",0
+3,69,p2,build-gcc,2,openblas,512,0,32,0.00135096,198.700,nan,2.00,"GEMM_BLAS_PIN=1",10
+3,69,serial,build-gcc,1,micro_pieces_omp,512,256,16,0.0028622,93.786,nan,1.00,"OMP_WAIT_POLICY=active",-4
+3,69,p8,build-gcc,8,micro_pieces_omp,512,256,58,0.00041835,641.653,nan,8.20,"OMP_WAIT_POLICY=active",0
+3,70,e1,build-gcc,1,micro_pieces_omp,2048,256,1,0.486861,35.287,nan,1.00,"OMP_WAIT_POLICY=active",0
+3,71,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0133554,1286.363,nan,32.33,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.5",8
+3,71,e4,build-gcc,4,micro_pieces_omp,2048,256,1,0.125785,136.581,nan,4.00,"OMP_WAIT_POLICY=active",3
+3,71,p16,build-gcc,16,micro_pieces_omp,512,256,40,0.000384326,698.458,nan,15.64,"OMP_WAIT_POLICY=active",1
+3,72,e2,build-gcc,2,micro_pieces_omp,2048,256,1,0.24386,70.450,nan,2.00,"OMP_WAIT_POLICY=active",0
+3,72,pe24,build-gcc,24,micro_pieces_omp,2048,256,4,0.0144682,1187.420,nan,24.05,"OMP_WAIT_POLICY=active",2
+3,72,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0138888,1236.957,nan,24.18,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.8",0
+3,73,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0165748,1036.506,nan,32.16,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+3,73,pe24,build-gcc,24,micro_pieces_omp,1024,256,17,0.00194205,1105.783,nan,23.99,"OMP_WAIT_POLICY=active",3
+3,73,p16,build-gcc,16,openblas,512,0,60,0.000340677,787.948,nan,16.00,"GEMM_BLAS_PIN=1",-21
+3,73,p4,build-gcc,4,openblas,512,0,56,0.000677637,396.135,nan,4.00,"GEMM_BLAS_PIN=1",0
+3,73,all32,build-gcc,32,micro_weighted_omp,1024,256,16,0.00174924,1227.664,nan,32.01,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.5",10
+3,73,serial,build-gcc,1,openblas,2048,0,1,0.162483,105.733,nan,1.00,"GEMM_BLAS_PIN=1",0
+3,74,e2,build-gcc,2,openblas,512,0,13,0.00365536,73.436,nan,2.00,"GEMM_BLAS_PIN=1",22
+3,74,e16,build-gcc,16,micro_pieces_omp,2048,256,2,0.0327543,524.507,nan,16.11,"OMP_WAIT_POLICY=active",1
+3,74,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0137937,1245.486,nan,31.90,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.7",0
+3,74,all32,build-gcc,32,micro_pieces_omp,2048,256,4,0.0137654,1248.046,nan,31.96,"OMP_WAIT_POLICY=active",3
+3,74,serial,build-gcc,1,openblas,512,0,18,0.00261161,102.785,nan,1.00,"GEMM_BLAS_PIN=1",-2
+3,75,pe24,build-gcc,24,micro_weighted_omp,1024,256,17,0.00191565,1121.018,nan,23.60,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.5",-1
+3,75,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0143864,1194.173,nan,31.71,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.3",0
+3,75,e8,build-gcc,8,micro_pieces_omp,2048,256,1,0.0636345,269.977,nan,8.04,"OMP_WAIT_POLICY=active",1
+3,75,all32,build-gcc,32,micro_weighted_omp,1024,256,15,0.00180262,1191.314,nan,31.95,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.7",3
+3,76,serial,build-gcc,1,micro_pieces_omp,2048,256,1,0.173042,99.281,nan,1.00,"OMP_WAIT_POLICY=active",4
+3,76,pe24,build-p6-static,24,micro_pieces_omp,2048,256,3,0.0216097,795.006,nan,24.06,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+3,76,p8,build-gcc,8,openblas,2048,0,3,0.0207099,829.550,nan,8.00,"GEMM_BLAS_PIN=1",0
+3,77,all32,build-gcc,32,openblas,2048,0,4,0.0148548,1156.522,nan,32.00,"GEMM_BLAS_PIN=1",0
+3,77,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.014186,1211.048,nan,24.10,"OMP_WAIT_POLICY=active GEMM_P_SPEED=3.1",2
+3,77,all32,build-p6-static,32,micro_pieces_omp,1024,256,14,0.00216084,993.818,nan,31.74,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",12
+3,77,all32,build-gcc,32,micro_pieces_omp,512,256,32,0.000270488,992.410,nan,33.05,"OMP_WAIT_POLICY=active",21
+3,77,e8,build-gcc,8,openblas,512,0,39,0.000971723,276.247,nan,8.00,"GEMM_BLAS_PIN=1",6
+3,77,p2,build-gcc,2,micro_pieces_omp,512,256,27,0.00150587,178.259,nan,2.01,"OMP_WAIT_POLICY=active",20
+3,77,all32,build-gcc,32,openblas,512,0,64,0.000262532,1022.488,nan,32.00,"GEMM_BLAS_PIN=1",-2
+3,77,e8,build-gcc,8,openblas,2048,0,1,0.0589736,291.314,nan,8.00,"GEMM_BLAS_PIN=1",3
+3,78,e16,build-gcc,16,micro_pieces_omp,512,256,32,0.000584211,459.483,nan,16.25,"OMP_WAIT_POLICY=active",-4
+3,78,p2,build-gcc,2,openblas,2048,0,1,0.0819207,209.713,nan,2.00,"GEMM_BLAS_PIN=1",2
+3,78,all32,build-gcc,32,micro_weighted_omp,1024,256,15,0.00188143,1141.413,nan,31.75,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.3",5
+3,78,pe24,build-gcc,24,micro_weighted_omp,1024,256,18,0.00181336,1184.258,nan,24.25,"OMP_WAIT_POLICY=active GEMM_P_SPEED=3.1",-1
+3,78,p16,build-gcc,16,micro_pieces_omp,2048,256,3,0.0215194,798.343,nan,15.87,"OMP_WAIT_POLICY=active",0
+3,78,e4,build-gcc,4,micro_pieces_omp,512,256,21,0.00202123,132.808,nan,3.97,"OMP_WAIT_POLICY=active",-3
+3,79,pe24,build-gcc,24,openblas,2048,0,3,0.0239244,718.089,nan,24.00,"GEMM_BLAS_PIN=1",0
+3,79,p4,build-gcc,4,micro_pieces_omp,512,256,43,0.000791569,339.118,nan,4.00,"OMP_WAIT_POLICY=active",17
+3,79,e8,build-gcc,8,micro_pieces_omp,512,256,30,0.00106315,252.492,nan,8.02,"OMP_WAIT_POLICY=active",1
+3,79,pe24,build-gcc,24,micro_weighted_omp,1024,256,17,0.00181815,1181.140,nan,24.06,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.8",5
+3,79,e2,build-gcc,2,micro_pieces_omp,512,256,12,0.00388808,69.041,nan,2.01,"OMP_WAIT_POLICY=active",6
+3,80,e2,build-gcc,2,openblas,2048,0,1,0.227606,75.481,nan,2.00,"GEMM_BLAS_PIN=1",1
+3,80,p8,build-gcc,8,openblas,512,0,64,0.000357348,751.188,nan,8.00,"GEMM_BLAS_PIN=1",24
+3,80,pe24,build-gcc,24,micro_pieces_omp,512,256,42,0.00030123,891.131,nan,24.56,"OMP_WAIT_POLICY=active",15
+3,80,p4,build-gcc,4,openblas,2048,0,2,0.0410027,418.993,nan,4.00,"GEMM_BLAS_PIN=1",2
+3,80,e16,build-gcc,16,openblas,512,0,40,0.000532947,503.681,nan,16.00,"GEMM_BLAS_PIN=1",9
+3,81,e4,build-gcc,4,openblas,2048,0,1,0.118385,145.118,nan,4.00,"GEMM_BLAS_PIN=1",4
+3,81,e4,build-gcc,4,openblas,512,0,24,0.00193254,138.903,nan,4.00,"GEMM_BLAS_PIN=1",6
+3,81,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0230862,744.162,nan,7.97,"OMP_WAIT_POLICY=active",2
+3,81,e1,build-gcc,1,micro_pieces_omp,512,256,7,0.00770959,34.818,nan,1.00,"OMP_WAIT_POLICY=active",15
+3,81,e1,build-gcc,1,openblas,512,0,7,0.00727695,36.888,nan,1.00,"GEMM_BLAS_PIN=1",-1
+3,81,all32,build-gcc,32,micro_pieces_omp,1024,256,15,0.0018681,1149.553,nan,31.97,"OMP_WAIT_POLICY=active",15
+3,81,e16,build-gcc,16,openblas,2048,0,2,0.0301062,570.643,nan,16.00,"GEMM_BLAS_PIN=1",4
+3,82,p2,build-gcc,2,micro_pieces_omp,2048,256,1,0.0906277,189.565,nan,2.00,"OMP_WAIT_POLICY=active",3
+3,82,p16,build-gcc,16,openblas,2048,0,3,0.0202561,848.134,nan,16.00,"GEMM_BLAS_PIN=1",1
+3,82,pe24,build-gcc,24,openblas,512,0,41,0.000677663,396.120,nan,24.00,"GEMM_BLAS_PIN=1",22
+3,82,pe24,build-p6-static,24,micro_pieces_omp,1024,256,14,0.00280328,766.061,nan,23.86,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",5
+4,82,e4,build-gcc,4,micro_pieces_omp,512,256,21,0.00202219,132.745,nan,4.04,"OMP_WAIT_POLICY=active",3
+4,82,p16,build-gcc,16,micro_pieces_omp,512,256,42,0.000385387,696.536,nan,15.83,"OMP_WAIT_POLICY=active",25
+4,83,e8,build-gcc,8,openblas,2048,0,1,0.058972,291.323,nan,8.00,"GEMM_BLAS_PIN=1",0
+4,83,pe24,build-gcc,24,openblas,2048,0,3,0.0239141,718.399,nan,24.00,"GEMM_BLAS_PIN=1",0
+4,83,p16,build-gcc,16,openblas,512,0,62,0.000340338,788.733,nan,16.00,"GEMM_BLAS_PIN=1",8
+4,83,p4,build-gcc,4,micro_pieces_omp,2048,256,2,0.0457565,375.463,nan,3.98,"OMP_WAIT_POLICY=active",2
+4,83,pe24,build-gcc,24,openblas,512,0,38,0.000673678,398.463,nan,24.00,"GEMM_BLAS_PIN=1",5
+4,84,e8,build-gcc,8,openblas,512,0,42,0.000973361,275.782,nan,8.00,"GEMM_BLAS_PIN=1",-1
+4,84,p16,build-gcc,16,openblas,2048,0,3,0.0202486,848.449,nan,16.00,"GEMM_BLAS_PIN=1",1
+4,85,e1,build-gcc,1,micro_pieces_omp,2048,256,1,0.485818,35.363,nan,1.00,"OMP_WAIT_POLICY=active",0
+4,85,e2,build-gcc,2,micro_pieces_omp,512,256,12,0.003883,69.131,nan,1.99,"OMP_WAIT_POLICY=active",-5
+4,85,pe24,build-gcc,24,micro_weighted_omp,1024,256,17,0.00191591,1120.868,nan,23.60,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.5",4
+4,85,e8,build-gcc,8,micro_pieces_omp,512,256,31,0.0010651,252.028,nan,8.00,"OMP_WAIT_POLICY=active",28
+4,86,p2,build-gcc,2,openblas,2048,0,1,0.0818779,209.823,nan,2.00,"GEMM_BLAS_PIN=1",4
+4,86,e16,build-gcc,16,micro_pieces_omp,2048,256,2,0.0327383,524.764,nan,15.89,"OMP_WAIT_POLICY=active",0
+4,86,p8,build-gcc,8,openblas,2048,0,3,0.0207576,827.641,nan,8.00,"GEMM_BLAS_PIN=1",0
+4,86,pe24,build-gcc,24,micro_weighted_omp,1024,256,18,0.00181506,1183.150,nan,24.23,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.8",4
+4,86,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0229823,747.525,nan,8.01,"OMP_WAIT_POLICY=active",0
+4,87,pe24,build-gcc,24,micro_pieces_omp,512,256,38,0.000300029,894.700,nan,23.18,"OMP_WAIT_POLICY=active",-1
+4,87,all32,build-gcc,32,openblas,2048,0,4,0.0148562,1156.412,nan,32.00,"GEMM_BLAS_PIN=1",2
+4,87,serial,build-gcc,1,micro_pieces_omp,512,256,16,0.00280301,95.767,nan,1.00,"OMP_WAIT_POLICY=active",-6
+4,87,pe24,build-gcc,24,micro_pieces_omp,1024,256,17,0.00195424,1098.885,nan,23.84,"OMP_WAIT_POLICY=active",-2
+4,87,all32,build-p6-static,32,micro_pieces_omp,1024,256,14,0.00216687,991.055,nan,32.67,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",17
+4,87,all32,build-gcc,32,micro_weighted_omp,1024,256,15,0.00188562,1138.872,nan,31.68,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.3",0
+4,88,serial,build-gcc,1,openblas,2048,0,1,0.162437,105.763,nan,1.00,"GEMM_BLAS_PIN=1",1
+4,88,all32,build-gcc,32,micro_pieces_omp,1024,256,15,0.00186786,1149.704,nan,31.98,"OMP_WAIT_POLICY=active",11
+4,88,p4,build-gcc,4,openblas,512,0,50,0.000676491,396.805,nan,4.00,"GEMM_BLAS_PIN=1",7
+4,88,p2,build-gcc,2,micro_pieces_omp,512,256,27,0.00150467,178.402,nan,1.98,"OMP_WAIT_POLICY=active",2
+4,88,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0139019,1235.797,nan,24.16,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.8",3
+4,89,p2,build-gcc,2,micro_pieces_omp,2048,256,1,0.0905119,189.808,nan,1.99,"OMP_WAIT_POLICY=active",0
+4,89,e2,build-gcc,2,openblas,2048,0,1,0.227598,75.483,nan,2.00,"GEMM_BLAS_PIN=1",0
+4,90,e4,build-gcc,4,micro_pieces_omp,2048,256,1,0.125777,136.590,nan,4.01,"OMP_WAIT_POLICY=active",0
+4,91,e1,build-gcc,1,openblas,2048,0,1,0.456306,37.650,nan,1.00,"GEMM_BLAS_PIN=1",1
+4,91,p2,build-gcc,2,openblas,512,0,31,0.00134903,198.984,nan,2.00,"GEMM_BLAS_PIN=1",7
+4,91,pe24,build-p6-static,24,micro_pieces_omp,2048,256,3,0.0216168,794.746,nan,24.05,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",3
+4,91,pe24,build-gcc,24,micro_weighted_omp,1024,256,17,0.00184635,1163.099,nan,24.45,"OMP_WAIT_POLICY=active GEMM_P_SPEED=3.1",3
+4,91,e4,build-gcc,4,openblas,512,0,24,0.00193359,138.828,nan,4.00,"GEMM_BLAS_PIN=1",0
+4,91,p8,build-gcc,8,micro_pieces_omp,512,256,55,0.000452831,592.793,nan,8.03,"OMP_WAIT_POLICY=active",12
+4,91,p8,build-gcc,8,openblas,512,0,71,0.000355354,755.404,nan,8.00,"GEMM_BLAS_PIN=1",-4
+4,91,all32,build-gcc,32,micro_weighted_omp,1024,256,15,0.00175219,1225.600,nan,31.67,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.5",-5
+4,92,p4,build-gcc,4,openblas,2048,0,2,0.0410389,418.624,nan,4.00,"GEMM_BLAS_PIN=1",2
+4,92,e8,build-gcc,8,micro_pieces_omp,2048,256,1,0.0636466,269.926,nan,8.04,"OMP_WAIT_POLICY=active",3
+4,92,e16,build-gcc,16,micro_pieces_omp,512,256,33,0.000584443,459.302,nan,15.78,"OMP_WAIT_POLICY=active",33
+4,92,e2,build-gcc,2,openblas,512,0,13,0.00365634,73.416,nan,2.00,"GEMM_BLAS_PIN=1",-1
+4,93,serial,build-gcc,1,micro_pieces_omp,2048,256,1,0.176253,97.473,nan,1.00,"OMP_WAIT_POLICY=active",1
+4,93,all32,build-gcc,32,micro_weighted_omp,1024,256,15,0.00180579,1189.222,nan,31.90,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.7",6
+4,93,e16,build-gcc,16,openblas,512,0,45,0.000533899,502.783,nan,16.00,"GEMM_BLAS_PIN=1",-5
+4,93,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0133441,1287.451,nan,32.36,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.5",-2
+4,93,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.014192,1210.528,nan,24.09,"OMP_WAIT_POLICY=active GEMM_P_SPEED=3.1",1
+4,94,e1,build-gcc,1,micro_pieces_omp,512,256,7,0.00771152,34.810,nan,1.00,"OMP_WAIT_POLICY=active",4
+4,94,all32,build-gcc,32,micro_pieces_omp,512,256,30,0.00027109,990.208,nan,31.40,"OMP_WAIT_POLICY=active",7
+4,94,e16,build-gcc,16,openblas,2048,0,2,0.030104,570.685,nan,16.00,"GEMM_BLAS_PIN=1",0
+4,94,all32,build-gcc,32,openblas,512,0,57,0.000263016,1020.604,nan,32.00,"GEMM_BLAS_PIN=1",12
+4,94,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0138219,1242.948,nan,31.84,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.7",5
+4,94,serial,build-gcc,1,openblas,512,0,18,0.00261317,102.724,nan,1.00,"GEMM_BLAS_PIN=1",-2
+4,95,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.014461,1188.010,nan,32.07,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.3",0
+4,95,e4,build-gcc,4,openblas,2048,0,1,0.11838,145.125,nan,4.00,"GEMM_BLAS_PIN=1",1
+4,95,e1,build-gcc,1,openblas,512,0,7,0.00727444,36.901,nan,1.00,"GEMM_BLAS_PIN=1",12
+4,96,e2,build-gcc,2,micro_pieces_omp,2048,256,1,0.244092,70.383,nan,2.00,"OMP_WAIT_POLICY=active",2
+4,96,p16,build-gcc,16,micro_pieces_omp,2048,256,3,0.0214926,799.339,nan,16.12,"OMP_WAIT_POLICY=active",1
+4,96,all32,build-gcc,32,micro_pieces_omp,2048,256,4,0.0137954,1245.330,nan,31.89,"OMP_WAIT_POLICY=active",1
+4,97,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0165904,1035.531,nan,32.14,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+4,97,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0147064,1168.188,nan,24.07,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.5",1
+4,97,pe24,build-p6-static,24,micro_pieces_omp,1024,256,14,0.00280091,766.710,nan,23.87,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+4,97,pe24,build-gcc,24,micro_pieces_omp,2048,256,4,0.0144635,1187.811,nan,23.66,"OMP_WAIT_POLICY=active",5
+4,97,p4,build-gcc,4,micro_pieces_omp,512,256,44,0.000800923,335.158,nan,3.98,"OMP_WAIT_POLICY=active",17
+5,97,serial,build-gcc,1,micro_pieces_omp,512,256,15,0.00286684,93.635,nan,1.00,"OMP_WAIT_POLICY=active",6
+5,98,serial,build-gcc,1,micro_pieces_omp,2048,256,1,0.174115,98.670,nan,1.00,"OMP_WAIT_POLICY=active",0
+5,98,all32,build-gcc,32,openblas,512,0,59,0.000263434,1018.984,nan,32.00,"GEMM_BLAS_PIN=1",8
+5,99,e2,build-gcc,2,openblas,2048,0,1,0.227725,75.441,nan,2.00,"GEMM_BLAS_PIN=1",1
+5,99,serial,build-gcc,1,openblas,512,0,18,0.00260483,103.053,nan,1.00,"GEMM_BLAS_PIN=1",-2
+5,99,pe24,build-gcc,24,micro_pieces_omp,1024,256,17,0.0019549,1098.511,nan,24.53,"OMP_WAIT_POLICY=active",0
+5,99,e16,build-gcc,16,micro_pieces_omp,2048,256,2,0.0327519,524.546,nan,16.11,"OMP_WAIT_POLICY=active",4
+5,99,p4,build-gcc,4,openblas,512,0,54,0.000674187,398.162,nan,4.00,"GEMM_BLAS_PIN=1",8
+5,99,all32,build-gcc,32,micro_pieces_omp,2048,256,4,0.0137727,1247.387,nan,32.51,"OMP_WAIT_POLICY=active",0
+5,100,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0141235,1216.402,nan,24.21,"OMP_WAIT_POLICY=active GEMM_P_SPEED=3.1",2
+5,100,e16,build-gcc,16,micro_pieces_omp,512,256,32,0.000586876,457.398,nan,16.18,"OMP_WAIT_POLICY=active",5
+5,100,p2,build-gcc,2,openblas,2048,0,1,0.0818699,209.844,nan,2.00,"GEMM_BLAS_PIN=1",1
+5,100,p8,build-gcc,8,openblas,2048,0,3,0.0207155,829.325,nan,8.00,"GEMM_BLAS_PIN=1",1
+5,100,all32,build-p6-static,32,micro_pieces_omp,1024,256,15,0.00216012,994.150,nan,31.61,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",9
+5,100,p2,build-gcc,2,micro_pieces_omp,512,256,28,0.00147269,182.275,nan,2.02,"OMP_WAIT_POLICY=active",22
+5,101,e1,build-gcc,1,openblas,512,0,7,0.00727744,36.886,nan,1.00,"GEMM_BLAS_PIN=1",0
+5,101,e2,build-gcc,2,micro_pieces_omp,2048,256,1,0.243428,70.575,nan,2.00,"OMP_WAIT_POLICY=active",0
+5,102,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.014449,1188.997,nan,31.57,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.3",5
+5,102,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0139085,1235.207,nan,24.15,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.8",2
+5,102,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0165661,1037.048,nan,32.19,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-1
+5,102,all32,build-gcc,32,openblas,2048,0,4,0.0148506,1156.848,nan,32.00,"GEMM_BLAS_PIN=1",-3
+5,103,p16,build-gcc,16,openblas,2048,0,3,0.0202544,848.205,nan,16.00,"GEMM_BLAS_PIN=1",3
+5,103,p2,build-gcc,2,micro_pieces_omp,2048,256,1,0.0908952,189.008,nan,2.00,"OMP_WAIT_POLICY=active",3
+5,103,p8,build-gcc,8,openblas,512,0,80,0.000355662,754.749,nan,8.00,"GEMM_BLAS_PIN=1",10
+5,103,pe24,build-gcc,24,openblas,512,0,31,0.000673376,398.641,nan,24.00,"GEMM_BLAS_PIN=1",14
+5,103,all32,build-gcc,32,micro_weighted_omp,1024,256,15,0.00188467,1139.449,nan,31.70,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.3",4
+5,103,pe24,build-gcc,24,openblas,2048,0,3,0.023917,718.313,nan,24.00,"GEMM_BLAS_PIN=1",2
+5,104,e8,build-gcc,8,micro_pieces_omp,2048,256,1,0.0635916,270.159,nan,8.04,"OMP_WAIT_POLICY=active",0
+5,104,pe24,build-gcc,24,micro_pieces_omp,512,256,38,0.000300711,892.668,nan,23.14,"OMP_WAIT_POLICY=active",0
+5,104,e8,build-gcc,8,openblas,512,0,39,0.000971341,276.356,nan,8.00,"GEMM_BLAS_PIN=1",-12
+5,104,p8,build-gcc,8,micro_pieces_omp,512,256,56,0.000453998,591.270,nan,7.88,"OMP_WAIT_POLICY=active",-11
+5,104,p2,build-gcc,2,openblas,512,0,32,0.00134805,199.128,nan,2.00,"GEMM_BLAS_PIN=1",9
+5,104,e4,build-gcc,4,openblas,512,0,23,0.0019322,138.928,nan,4.00,"GEMM_BLAS_PIN=1",9
+5,104,e8,build-gcc,8,openblas,2048,0,1,0.0589773,291.296,nan,8.00,"GEMM_BLAS_PIN=1",-1
+5,104,all32,build-gcc,32,micro_weighted_omp,1024,256,15,0.00175837,1221.295,nan,31.55,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.5",0
+5,105,p16,build-gcc,16,micro_pieces_omp,2048,256,3,0.0215293,797.976,nan,15.86,"OMP_WAIT_POLICY=active",0
+5,105,pe24,build-gcc,24,micro_weighted_omp,1024,256,18,0.00180647,1188.772,nan,24.34,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.8",0
+5,105,e16,build-gcc,16,openblas,512,0,48,0.000533839,502.840,nan,16.00,"GEMM_BLAS_PIN=1",4
+5,105,pe24,build-p6-static,24,micro_pieces_omp,2048,256,3,0.021605,795.180,nan,24.07,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",4
+5,105,p16,build-gcc,16,openblas,512,0,56,0.000340588,788.153,nan,16.00,"GEMM_BLAS_PIN=1",3
+5,105,pe24,build-gcc,24,micro_weighted_omp,1024,256,17,0.00191492,1121.447,nan,24.31,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.5",0
+5,106,serial,build-gcc,1,openblas,2048,0,1,0.163043,105.370,nan,1.00,"GEMM_BLAS_PIN=1",4
+5,106,p16,build-gcc,16,micro_pieces_omp,512,256,40,0.000414654,647.372,nan,16.38,"OMP_WAIT_POLICY=active",29
+5,106,e2,build-gcc,2,openblas,512,0,13,0.00365325,73.479,nan,2.00,"GEMM_BLAS_PIN=1",0
+5,106,e1,build-gcc,1,micro_pieces_omp,512,256,7,0.0077142,34.798,nan,1.00,"OMP_WAIT_POLICY=active",3
+5,106,e2,build-gcc,2,micro_pieces_omp,512,256,12,0.00388373,69.118,nan,2.01,"OMP_WAIT_POLICY=active",18
+5,106,pe24,build-gcc,24,micro_weighted_omp,1024,256,17,0.001875,1145.323,nan,24.09,"OMP_WAIT_POLICY=active GEMM_P_SPEED=3.1",4
+5,107,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0133417,1287.680,nan,32.37,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.5",0
+5,107,p4,build-gcc,4,micro_pieces_omp,2048,256,2,0.0454935,377.634,nan,4.00,"OMP_WAIT_POLICY=active",-1
+5,107,all32,build-gcc,32,micro_pieces_omp,1024,256,15,0.00186758,1149.875,nan,31.98,"OMP_WAIT_POLICY=active",0
+5,107,e4,build-gcc,4,openblas,2048,0,1,0.118462,145.024,nan,4.00,"GEMM_BLAS_PIN=1",1
+5,108,p4,build-gcc,4,openblas,2048,0,2,0.0410392,418.620,nan,4.00,"GEMM_BLAS_PIN=1",6
+5,108,p4,build-gcc,4,micro_pieces_omp,512,256,43,0.000792177,338.858,nan,3.99,"OMP_WAIT_POLICY=active",-11
+5,108,pe24,build-gcc,24,micro_pieces_omp,2048,256,4,0.0144612,1187.995,nan,24.06,"OMP_WAIT_POLICY=active",0
+5,108,e4,build-gcc,4,micro_pieces_omp,2048,256,1,0.125769,136.599,nan,4.01,"OMP_WAIT_POLICY=active",2
+5,110,e1,build-gcc,1,openblas,2048,0,1,0.456158,37.662,nan,1.00,"GEMM_BLAS_PIN=1",1
+5,110,e4,build-gcc,4,micro_pieces_omp,512,256,21,0.00202179,132.771,nan,3.97,"OMP_WAIT_POLICY=active",1
+5,110,all32,build-gcc,32,micro_weighted_omp,2048,256,4,0.0138248,1242.682,nan,31.83,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.7",0
+5,110,e8,build-gcc,8,micro_pieces_omp,512,256,31,0.00106446,252.181,nan,8.00,"OMP_WAIT_POLICY=active",5
+5,110,pe24,build-gcc,24,micro_weighted_omp,2048,256,4,0.0147132,1167.654,nan,24.06,"OMP_WAIT_POLICY=active GEMM_P_SPEED=2.5",0
+5,110,all32,build-gcc,32,micro_weighted_omp,1024,256,15,0.00180076,1192.543,nan,31.98,"OMP_WAIT_POLICY=active GEMM_P_SPEED=1.7",-3
+5,110,all32,build-gcc,32,micro_pieces_omp,512,256,31,0.000270357,992.892,nan,33.98,"OMP_WAIT_POLICY=active",-1
+5,111,pe24,build-p6-static,24,micro_pieces_omp,1024,256,13,0.0028152,762.818,nan,23.62,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",1
+5,111,e16,build-gcc,16,openblas,2048,0,2,0.0300923,570.906,nan,16.00,"GEMM_BLAS_PIN=1",5
+5,111,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.023193,740.736,nan,8.04,"OMP_WAIT_POLICY=active",1
+5,112,e1,build-gcc,1,micro_pieces_omp,2048,256,1,0.485676,35.373,nan,1.00,"OMP_WAIT_POLICY=active",0

@@ -19,6 +19,10 @@
 #define PIECE 14 /* tiles per piece: 14 x MR = 84 rows; divides a full strip (112 tiles) evenly */
 #endif
 
+#ifndef SCHED
+#define SCHED dynamic /* -DSCHED=static gives every thread the same number of pieces (comparison only) */
+#endif
+
 static int min(int a, int b) { return a < b ? a : b; }
 
 /* A block (mc x kc) -> Ap as strips of MR rows, shared by the threads.
@@ -84,7 +88,7 @@ void gemm_micro_pieces_omp(int n, int kc_max, const float *A, const float *B, fl
                 int mc = min(MC, n - ic);
                 pack_A(mc, kc, &A[ic * n + pc], n, Ap); /* shared */
 /* collapse(2): treat jr and ir as one long list of tiles, handed out PIECE at a time */
-#pragma omp for collapse(2) schedule(dynamic, PIECE)
+#pragma omp for collapse(2) schedule(SCHED, PIECE)
                 for (int jr = 0; jr < nc; jr += NR)     /* thin columns */
                     for (int ir = 0; ir < mc; ir += MR) /* thin rows */
                         microkernel(kc, &Ap[ir * kc], &Bp[jr * kc],

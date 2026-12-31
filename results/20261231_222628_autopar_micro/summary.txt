@@ -1,0 +1,12 @@
+[as in v5] jr loop: serial
+      2   FAILED: cannot analyze data dependencies
+      1   FAILED: data dependencies exist across iterations
+[-DNO_TILE] jr loop: serial
+      3   FAILED: data dependencies exist across iterations
+[-DSPLIT_IDX] jr loop: serial
+      2   FAILED: cannot analyze data dependencies
+      1   FAILED: data dependencies exist across iterations
+[-DNO_TILE -DSPLIT_IDX] jr loop: PARALLEL
+[-DNO_TILE -DSPLIT_IDX -DPACK] jr loop: PARALLEL
+[-DSCALARS] jr loop: PARALLEL
+[-DSCALARS -DPACK] jr loop: PARALLEL

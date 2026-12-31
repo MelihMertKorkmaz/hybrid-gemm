@@ -1,0 +1,16 @@
+Wed Dec 30 11:46:12 PM +03 2026
+7.0.0-44-generic
+c48e8a3
+profile:           fixed
+ppd profile:       performance
+platform profile:  max-power
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2782 MHz avg (CPUs 0-15)
+E-core clock:      1435 MHz avg (CPUs 16-31)
+package temp:      57 °C

@@ -1,0 +1,27 @@
+serial build-const 1 ikj 2048 0
+serial build-const 1 ikj_blocked 2048 256
+serial build-const 1 micro 2048 256
+p8 build-autopar-8 8 ijk 1024 0
+p8 build-autopar-8 8 ikj 2048 0
+p8 build-autopar-8 8 ikj_blocked 2048 256
+p8 build-autopar-8 8 ikj_packed 2048 256
+p8 build-autopar-8 8 micro 2048 256
+p8 build-const-autopar-rt-8 8 ikj 2048 0 OMP_SCHEDULE=dynamic
+p8 build-const-autopar-rt-8 8 ikj_blocked 2048 256 OMP_SCHEDULE=dynamic
+p8 build-const-autopar-8 8 micro 2048 256
+pe24 build-autopar-24 24 ijk 1024 0
+pe24 build-autopar-24 24 ikj 2048 0
+pe24 build-autopar-24 24 ikj_blocked 2048 256
+pe24 build-autopar-24 24 ikj_packed 2048 256
+pe24 build-autopar-24 24 micro 2048 256
+pe24 build-const-autopar-rt-24 24 ikj 2048 0 OMP_SCHEDULE=dynamic
+pe24 build-const-autopar-rt-24 24 ikj_blocked 2048 256 OMP_SCHEDULE=dynamic
+pe24 build-const-autopar-24 24 micro 2048 256
+all32 build-autopar-32 32 ijk 1024 0
+all32 build-autopar-32 32 ikj 2048 0
+all32 build-autopar-32 32 ikj_blocked 2048 256
+all32 build-autopar-32 32 ikj_packed 2048 256
+all32 build-autopar-32 32 micro 2048 256
+all32 build-const-autopar-rt-32 32 ikj 2048 0 OMP_SCHEDULE=dynamic
+all32 build-const-autopar-rt-32 32 ikj_blocked 2048 256 OMP_SCHEDULE=dynamic
+all32 build-const-autopar-32 32 micro 2048 256

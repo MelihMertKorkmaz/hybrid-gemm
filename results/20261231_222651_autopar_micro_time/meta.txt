@@ -1,0 +1,25 @@
+Thu Dec 31 10:26:51 PM +03 2026
+7.0.0-44-generic
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+c48e8a3
+profile:           fixed
+ppd profile:       performance
+platform profile:  max-power
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2220 MHz avg (CPUs 0-15)
+E-core clock:      1488 MHz avg (CPUs 16-31)
+package temp:      55 °C
+screen: Off
+tile: -O3 -march=native -falign-loops=64 -fopenmp 
+tile_flags: -O3 -march=native -falign-loops=64 -fopenmp -ftree-parallelize-loops=8
+tile_pragma: -O3 -march=native -falign-loops=64 -fopenmp -DPRAGMA
+notile: -O3 -march=native -falign-loops=64 -fopenmp -DNO_TILE -DSPLIT_IDX
+notile_flags: -O3 -march=native -falign-loops=64 -fopenmp -DNO_TILE -DSPLIT_IDX -ftree-parallelize-loops=8
+scalars: -O3 -march=native -falign-loops=64 -fopenmp -DSCALARS
+scalars_flags: -O3 -march=native -falign-loops=64 -fopenmp -DSCALARS -ftree-parallelize-loops=8

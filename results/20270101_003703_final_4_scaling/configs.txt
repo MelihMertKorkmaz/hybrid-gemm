@@ -1,0 +1,66 @@
+serial build-gcc 1 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+serial build-gcc 1 openblas 512 0 GEMM_BLAS_PIN=1
+p2 build-gcc 2 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+p2 build-gcc 2 openblas 512 0 GEMM_BLAS_PIN=1
+p4 build-gcc 4 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+p4 build-gcc 4 openblas 512 0 GEMM_BLAS_PIN=1
+p8 build-gcc 8 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+p8 build-gcc 8 openblas 512 0 GEMM_BLAS_PIN=1
+p16 build-gcc 16 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+p16 build-gcc 16 openblas 512 0 GEMM_BLAS_PIN=1
+e1 build-gcc 1 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+e1 build-gcc 1 openblas 512 0 GEMM_BLAS_PIN=1
+e2 build-gcc 2 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+e2 build-gcc 2 openblas 512 0 GEMM_BLAS_PIN=1
+e4 build-gcc 4 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+e4 build-gcc 4 openblas 512 0 GEMM_BLAS_PIN=1
+e8 build-gcc 8 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+e8 build-gcc 8 openblas 512 0 GEMM_BLAS_PIN=1
+e16 build-gcc 16 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+e16 build-gcc 16 openblas 512 0 GEMM_BLAS_PIN=1
+pe24 build-gcc 24 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+pe24 build-gcc 24 openblas 512 0 GEMM_BLAS_PIN=1
+all32 build-gcc 32 micro_pieces_omp 512 256 OMP_WAIT_POLICY=active
+all32 build-gcc 32 openblas 512 0 GEMM_BLAS_PIN=1
+serial build-gcc 1 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+serial build-gcc 1 openblas 2048 0 GEMM_BLAS_PIN=1
+p2 build-gcc 2 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+p2 build-gcc 2 openblas 2048 0 GEMM_BLAS_PIN=1
+p4 build-gcc 4 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+p4 build-gcc 4 openblas 2048 0 GEMM_BLAS_PIN=1
+p8 build-gcc 8 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+p8 build-gcc 8 openblas 2048 0 GEMM_BLAS_PIN=1
+p16 build-gcc 16 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+p16 build-gcc 16 openblas 2048 0 GEMM_BLAS_PIN=1
+e1 build-gcc 1 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+e1 build-gcc 1 openblas 2048 0 GEMM_BLAS_PIN=1
+e2 build-gcc 2 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+e2 build-gcc 2 openblas 2048 0 GEMM_BLAS_PIN=1
+e4 build-gcc 4 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+e4 build-gcc 4 openblas 2048 0 GEMM_BLAS_PIN=1
+e8 build-gcc 8 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+e8 build-gcc 8 openblas 2048 0 GEMM_BLAS_PIN=1
+e16 build-gcc 16 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+e16 build-gcc 16 openblas 2048 0 GEMM_BLAS_PIN=1
+pe24 build-gcc 24 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+pe24 build-gcc 24 openblas 2048 0 GEMM_BLAS_PIN=1
+all32 build-gcc 32 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+all32 build-gcc 32 openblas 2048 0 GEMM_BLAS_PIN=1
+pe24 build-gcc 24 micro_weighted_omp 1024 256 OMP_WAIT_POLICY=active GEMM_P_SPEED=2.5
+pe24 build-gcc 24 micro_weighted_omp 1024 256 OMP_WAIT_POLICY=active GEMM_P_SPEED=2.8
+pe24 build-gcc 24 micro_weighted_omp 1024 256 OMP_WAIT_POLICY=active GEMM_P_SPEED=3.1
+all32 build-gcc 32 micro_weighted_omp 1024 256 OMP_WAIT_POLICY=active GEMM_P_SPEED=1.3
+all32 build-gcc 32 micro_weighted_omp 1024 256 OMP_WAIT_POLICY=active GEMM_P_SPEED=1.5
+all32 build-gcc 32 micro_weighted_omp 1024 256 OMP_WAIT_POLICY=active GEMM_P_SPEED=1.7
+pe24 build-p6-static 24 micro_pieces_omp 1024 256 OMP_SCHEDULE=static OMP_WAIT_POLICY=active
+all32 build-p6-static 32 micro_pieces_omp 1024 256 OMP_SCHEDULE=static OMP_WAIT_POLICY=active
+pe24 build-gcc 24 micro_weighted_omp 2048 256 OMP_WAIT_POLICY=active GEMM_P_SPEED=2.5
+pe24 build-gcc 24 micro_weighted_omp 2048 256 OMP_WAIT_POLICY=active GEMM_P_SPEED=2.8
+pe24 build-gcc 24 micro_weighted_omp 2048 256 OMP_WAIT_POLICY=active GEMM_P_SPEED=3.1
+all32 build-gcc 32 micro_weighted_omp 2048 256 OMP_WAIT_POLICY=active GEMM_P_SPEED=1.3
+all32 build-gcc 32 micro_weighted_omp 2048 256 OMP_WAIT_POLICY=active GEMM_P_SPEED=1.5
+all32 build-gcc 32 micro_weighted_omp 2048 256 OMP_WAIT_POLICY=active GEMM_P_SPEED=1.7
+pe24 build-p6-static 24 micro_pieces_omp 2048 256 OMP_SCHEDULE=static OMP_WAIT_POLICY=active
+all32 build-p6-static 32 micro_pieces_omp 2048 256 OMP_SCHEDULE=static OMP_WAIT_POLICY=active
+pe24 build-gcc 24 micro_pieces_omp 1024 256 OMP_WAIT_POLICY=active
+all32 build-gcc 32 micro_pieces_omp 1024 256 OMP_WAIT_POLICY=active

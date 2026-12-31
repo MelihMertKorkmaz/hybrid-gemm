@@ -23,6 +23,8 @@ void gemm_micro_jr_omp(int n, int kc, const float *A, const float *B, float *C);
 void gemm_micro_pack_omp(int n, int kc, const float *A, const float *B, float *C);
 /* p6: p5 + shorter pieces of work for mixed P- and E-cores */
 void gemm_micro_pieces_omp(int n, int kc, const float *A, const float *B, float *C);
+/* p7: experiment, p6 with a fixed split by core speed instead of dynamic scheduling */
+void gemm_micro_weighted_omp(int n, int kc, const float *A, const float *B, float *C);
 
 /* reference, src/ref/openblas.c */
 void gemm_openblas(int n, const float *A, const float *B, float *C);

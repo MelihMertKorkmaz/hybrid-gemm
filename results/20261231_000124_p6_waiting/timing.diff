@@ -1,0 +1,88 @@
+--- p6_micro_pieces_omp.c
++++ timed.c
+@@ -4,6 +4,10 @@
+  * Here one piece is 14 tiles: 84 rows x 16 columns, 1/8 of a strip. */
+ #include <stdlib.h>
+ #include "kernels.h"
++#include <stdio.h>
++#include <omp.h>
++#define W omp_get_wtime()
++static double tp[64], tw[64], tc[64]; static long tiles[64];
+ 
+ #define MR 6  /* rows of a C block: 6 rows x 2 vectors = 12 accumulators */
+ #define NR 16 /* columns of a C block: 2 vectors of 8 floats */
+@@ -29,26 +33,34 @@
+  * The strip that begins at row i goes to Ap + i*kc, so each thread knows where to write. */
+ static void pack_A(int mc, int kc, const float *A, int n, float *Ap)
+ {
+-#pragma omp for schedule(runtime)
++    int me = omp_get_thread_num(); double a0 = W, a1;
++#pragma omp for schedule(runtime) nowait
+     for (int i = 0; i < mc; i += MR) {
+         float *strip = Ap + i * kc;
+         for (int k = 0; k < kc; k++)
+             for (int r = 0; r < MR; r++)
+                 *strip++ = i + r < mc ? A[(i + r) * n + k] : 0.0f; /* 0 = padding */
+     }
++    a1 = W; tp[me] += a1 - a0;
++#pragma omp barrier
++    tw[me] += W - a1;
+ }
+ 
+ /* B panel (kc x nc) -> Bp as strips of NR columns, shared by the threads.
+  * The strip that begins at column j goes to Bp + j*kc. */
+ static void pack_B(int kc, int nc, const float *B, int n, float *Bp)
+ {
+-#pragma omp for schedule(runtime)
++    int me = omp_get_thread_num(); double a0 = W, a1;
++#pragma omp for schedule(runtime) nowait
+     for (int j = 0; j < nc; j += NR) {
+         float *strip = Bp + j * kc;
+         for (int k = 0; k < kc; k++)
+             for (int c = 0; c < NR; c++)
+                 *strip++ = j + c < nc ? B[k * n + j + c] : 0.0f;
+     }
++    a1 = W; tp[me] += a1 - a0;
++#pragma omp barrier
++    tw[me] += W - a1;
+ }
+ 
+ /* C[0..mr-1][0..nr-1] += (one A micro-panel) * (one B micro-panel).
+@@ -78,6 +90,8 @@
+     float *Ap = aligned_alloc(64, ((size_t)MC * kc_max * sizeof(float) + 63) / 64 * 64);
+     float *Bp = aligned_alloc(64, ((size_t)NC * kc_max * sizeof(float) + 63) / 64 * 64);
+ 
++    for (int i = 0; i < 64; i++) tp[i] = tw[i] = tc[i] = tiles[i] = 0;
++    double T0 = W;
+ #pragma omp parallel /* start the threads once */
+     for (int jc = 0; jc < n; jc += NC) {                /* big columns */
+         int nc = min(NC, n - jc);
+@@ -87,17 +101,25 @@
+             for (int ic = 0; ic < n; ic += MC) {        /* row blocks */
+                 int mc = min(MC, n - ic);
+                 pack_A(mc, kc, &A[ic * n + pc], n, Ap); /* shared */
++                int me = omp_get_thread_num(); double a0 = W, a1; long cnt = 0;
+ /* collapse(2): treat jr and ir as one long list of tiles, handed out PIECE at a time */
+-#pragma omp for collapse(2) schedule(SCHED, PIECE)
++#pragma omp for collapse(2) schedule(SCHED, PIECE) nowait
+                 for (int jr = 0; jr < nc; jr += NR)     /* thin columns */
+-                    for (int ir = 0; ir < mc; ir += MR) /* thin rows */
++                    for (int ir = 0; ir < mc; ir += MR) { cnt++;
+                         microkernel(kc, &Ap[ir * kc], &Bp[jr * kc],
+                                     &C[(ic + ir) * n + jc + jr], n,
+-                                    min(MR, mc - ir), min(NR, nc - jr));
++                                    min(MR, mc - ir), min(NR, nc - jr)); }
++                a1 = W; tc[me] += a1 - a0; tiles[me] += cnt;
++#pragma omp barrier
++                tw[me] += W - a1;
+             }
+         }
+     }
+ 
++    double T = W - T0; int nt = omp_get_max_threads(), np = getenv("ALLE") ? 0 : nt > 8 ? 8 : nt;
++    for (int g = 0; g < 2; g++) { int lo = g ? np : 0, hi = g ? nt : np, m = hi - lo; if (m <= 0) continue;
++        double p = 0, w = 0, c = 0; long k = 0; for (int i = lo; i < hi; i++) { p += tp[i]; w += tw[i]; c += tc[i]; k += tiles[i]; }
++        fprintf(stderr, "%s,%.3f,%.3f,%.3f,%.3f,%.1f\n", g ? "E" : "P", T * 1e3, p / m * 1e3, c / m * 1e3, w / m * 1e3, k * 2.0 * 6 * 16 * kc_max / c * 1e-9); }
+     free(Ap);
+     free(Bp);
+ }

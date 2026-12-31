@@ -1,0 +1,10 @@
+all32 build-gcc 32 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+all32 build-gcc 32 micro_pieces_omp 1536 256 OMP_WAIT_POLICY=active
+all32 build-gcc 32 openblas 1024 0 GEMM_BLAS_PIN=1
+all32 build-gcc 32 micro_pack_omp 2048 256 OMP_SCHEDULE=dynamic
+p8 build-gcc 8 openblas 1024 0 GEMM_BLAS_PIN=1
+p8 build-gcc 8 openblas 1024 0
+p8 build-gcc 8 blocked_ii_omp 2048 64 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 micro_pieces_omp 2048 256 OMP_WAIT_POLICY=active
+serial build-gcc 1 micro 2048 256
+serial build-gcc 1 ikj_blocked 2048 64

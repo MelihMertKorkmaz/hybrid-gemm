@@ -1,0 +1,3 @@
+p8 build-gcc 8 blocked_ii_omp 2048 256 OMP_SCHEDULE=dynamic
+p8 build-gcc 8 blocked_i_omp 2048 256 OMP_SCHEDULE=dynamic
+serial build-gcc 1 ikj_blocked 2048 256

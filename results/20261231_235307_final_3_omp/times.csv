@@ -1,0 +1,1117 @@
+round,t,placement,build,threads,kernel,n,block,reps,seconds,gflops,error,cpus,env,other_cpu
+0,0,pe24,build-gcc,24,micro_jr_omp,1024,256,9,0.00423692,506.850,4.38e-07,23.46,"OMP_SCHEDULE=dynamic",14
+0,3,p8,build-gcc,8,micro_pieces_omp,4096,256,1,0.191787,716.621,3.8e-07,7.94,"OMP_WAIT_POLICY=passive",0
+0,3,all32,build-gcc,32,micro_pieces_omp,2048,256,3,0.0146626,1171.682,3.44e-07,29.36,"OMP_WAIT_POLICY=passive",1
+0,3,p8,build-gcc,8,openblas,512,0,80,0.000365463,734.509,4.94e-07,8.00,"GEMM_BLAS_PIN=1",4
+0,3,pe24,build-gcc,24,micro_jr_omp,256,256,45,0.000198575,168.976,5.69e-07,23.24,"OMP_SCHEDULE=dynamic",0
+0,4,p8,build-gcc,8,openblas,2048,0,3,0.0207486,828.002,3.99e-07,7.99,"GEMM_BLAS_PIN=1",1
+0,6,pe24,build-gcc,24,micro_jr_omp,4096,256,1,0.169342,811.607,3.8e-07,17.17,"OMP_SCHEDULE=dynamic",1
+0,6,all32,build-gcc,32,openblas,1024,0,22,0.00206672,1039.076,4.34e-07,32.00,"-",8
+0,6,pe24,build-gcc,24,openblas,512,0,64,0.000681595,393.834,4.94e-07,24.00,"-",0
+0,7,p8,build-p6-static,8,micro_pieces_omp,1024,256,14,0.00306002,701.787,4.38e-07,7.88,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",11
+0,7,pe24,build-gcc,24,openblas,3000,0,1,0.0683357,790.216,4.24e-07,23.93,"-",0
+0,8,all32,build-gcc,32,micro_pieces_omp,3000,256,2,0.0451882,1195.002,3.84e-07,29.68,"OMP_WAIT_POLICY=passive",0
+0,8,pe24,build-gcc,24,micro_jr_omp,512,256,27,0.000892885,300.638,4.94e-07,23.38,"OMP_SCHEDULE=dynamic",-2
+0,11,pe24,build-gcc,24,micro_pieces_omp,4096,256,1,0.130971,1049.382,3.8e-07,21.34,"OMP_WAIT_POLICY=passive",0
+0,11,p8,build-gcc,8,micro_pack_omp,1024,256,14,0.00306432,700.803,4.38e-07,7.94,"OMP_SCHEDULE=dynamic",1
+0,11,pe24,build-gcc,24,micro_pieces_omp,1024,256,17,0.00195008,1101.228,4.38e-07,23.89,"OMP_WAIT_POLICY=active",13
+0,11,all32,build-p6-static,32,micro_pieces_omp,1024,256,14,0.00216106,993.715,4.38e-07,31.74,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",8
+0,11,pe24,build-gcc,24,micro_jr_omp,2048,256,2,0.0234156,733.693,3.44e-07,15.06,"OMP_SCHEDULE=dynamic",0
+0,11,all32,build-gcc,32,micro_pieces_omp,1536,256,7,0.00591368,1225.591,4.35e-07,32.45,"OMP_WAIT_POLICY=active",-2
+0,12,all32,build-p6-static,32,micro_pieces_omp,3000,256,1,0.0665046,811.974,3.84e-07,21.29,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+0,12,p8,build-gcc,8,micro_pieces_omp,256,256,113,6.39543e-05,524.662,5.69e-07,7.47,"OMP_WAIT_POLICY=active",-7
+0,12,pe24,build-p6-static,24,micro_pieces_omp,1024,256,11,0.00351563,610.839,4.38e-07,23.80,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",5
+0,13,pe24,build-gcc,24,openblas,1024,0,15,0.00338826,633.802,4.84e-07,23.00,"-",8
+0,16,p8,build-gcc,8,micro_pieces_omp,4096,256,1,0.186403,737.321,3.8e-07,7.98,"OMP_WAIT_POLICY=active",1
+0,16,p8,build-p6-static,8,micro_pieces_omp,256,256,112,6.22811e-05,538.758,5.69e-07,8.02,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",10
+0,16,pe24,build-gcc,24,micro_pieces_omp,256,256,54,6.2344e-05,538.215,5.69e-07,20.20,"OMP_WAIT_POLICY=active",-9
+0,16,all32,build-gcc,32,micro_jr_omp,2048,256,2,0.0223301,769.359,3.44e-07,19.73,"OMP_SCHEDULE=dynamic",1
+0,16,p8,build-gcc,8,openblas,1024,0,9,0.00463625,463.194,4.84e-07,7.15,"-",8
+0,17,p8,build-p6-static,8,micro_pieces_omp,1536,256,5,0.00988373,733.302,4.35e-07,7.63,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",4
+0,17,p8,build-gcc,8,micro_pieces_omp,256,256,100,8.79302e-05,381.603,5.69e-07,7.76,"OMP_WAIT_POLICY=passive",7
+0,20,p8,build-gcc,8,micro_pack_omp,4096,256,1,0.203832,674.277,3.8e-07,7.57,"OMP_SCHEDULE=dynamic",0
+0,20,all32,build-p6-static,32,micro_pieces_omp,256,256,28,0.000264998,126.622,5.69e-07,31.22,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-17
+0,20,all32,build-gcc,32,micro_pieces_omp,512,256,24,0.000573231,468.285,4.94e-07,31.42,"OMP_WAIT_POLICY=passive",-9
+0,20,all32,build-p6-static,32,micro_pieces_omp,512,256,31,0.0003009,892.108,4.94e-07,34.23,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-16
+0,22,all32,build-p6-static,32,micro_pieces_omp,4096,256,1,0.137648,998.478,3.8e-07,32.07,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+0,22,all32,build-gcc,32,micro_pack_omp,2048,256,3,0.0148616,1155.989,3.44e-07,28.74,"OMP_SCHEDULE=dynamic",0
+0,23,all32,build-gcc,32,micro_pack_omp,1536,256,5,0.00736982,983.438,4.35e-07,24.36,"OMP_SCHEDULE=dynamic",0
+0,24,all32,build-gcc,32,micro_pieces_omp,4096,256,1,0.112923,1217.105,3.8e-07,30.19,"OMP_WAIT_POLICY=passive",0
+0,24,all32,build-gcc,32,openblas,512,0,27,0.000264284,1015.707,4.94e-07,32.02,"GEMM_BLAS_PIN=1",37
+0,25,pe24,build-gcc,24,openblas,1536,0,6,0.00836224,866.724,4.83e-07,24.00,"GEMM_BLAS_PIN=1",1
+0,26,pe24,build-gcc,24,micro_pieces_omp,3000,256,2,0.0457474,1180.394,3.84e-07,24.12,"OMP_WAIT_POLICY=active",0
+0,26,all32,build-gcc,32,micro_pack_omp,3000,256,1,0.0501898,1075.916,3.84e-07,27.21,"OMP_SCHEDULE=dynamic",0
+0,26,p8,build-gcc,8,micro_pieces_omp,512,256,59,0.00040112,669.216,4.94e-07,7.80,"OMP_WAIT_POLICY=active",-4
+0,27,pe24,build-gcc,24,micro_jr_omp,3000,256,1,0.0680167,793.922,3.84e-07,16.42,"OMP_SCHEDULE=dynamic",0
+0,27,pe24,build-gcc,24,micro_pack_omp,1024,256,14,0.00285848,751.267,4.38e-07,23.25,"OMP_SCHEDULE=dynamic",3
+0,28,all32,build-gcc,32,micro_jr_omp,1024,256,7,0.00501357,428.334,4.38e-07,31.35,"OMP_SCHEDULE=dynamic",0
+0,28,p8,build-gcc,8,openblas,512,0,59,0.000702529,382.099,4.94e-07,7.00,"-",16
+0,28,pe24,build-gcc,24,blocked_ii_omp,2048,256,1,0.059274,289.838,1.92e-06,7.95,"OMP_SCHEDULE=static",4
+0,28,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0232297,739.563,3.44e-07,7.94,"OMP_WAIT_POLICY=passive",1
+0,29,p8,build-gcc,8,micro_pack_omp,2048,256,2,0.0239255,718.057,3.44e-07,7.88,"OMP_SCHEDULE=dynamic",0
+0,29,pe24,build-p6-static,24,micro_pieces_omp,2048,256,2,0.0263265,652.569,3.44e-07,15.90,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+0,29,pe24,build-gcc,24,openblas,1536,0,6,0.00838463,864.410,4.83e-07,23.00,"-",9
+0,30,p8,build-gcc,8,blocked_i_omp,2048,256,1,0.0635909,270.162,1.92e-06,7.74,"OMP_SCHEDULE=dynamic",0
+0,30,pe24,build-gcc,24,micro_pieces_omp,1536,256,6,0.00664627,1090.501,4.35e-07,22.01,"OMP_WAIT_POLICY=passive",0
+0,30,p8,build-gcc,8,micro_pieces_omp,1536,256,5,0.0096619,750.138,4.35e-07,7.96,"OMP_WAIT_POLICY=active",3
+0,30,p8,build-gcc,8,openblas,1536,0,6,0.0182446,397.255,4.94e-07,6.24,"-",-2
+0,31,pe24,build-p6-static,24,micro_pieces_omp,1536,256,5,0.0103538,700.010,4.35e-07,17.31,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+0,31,pe24,build-gcc,24,micro_pieces_omp,256,256,50,0.00020142,166.589,5.69e-07,23.28,"OMP_WAIT_POLICY=passive",-3
+0,31,pe24,build-gcc,24,micro_pieces_omp,512,256,42,0.000299524,896.207,4.94e-07,22.94,"OMP_WAIT_POLICY=active",11
+0,33,pe24,build-gcc,24,openblas,4096,0,1,0.168014,818.021,4.14e-07,23.97,"GEMM_BLAS_PIN=1",0
+0,34,all32,build-gcc,32,openblas,3000,0,1,0.0540849,998.431,4.24e-07,31.87,"GEMM_BLAS_PIN=1",1
+0,34,all32,build-gcc,32,micro_pack_omp,256,256,29,0.000279278,120.147,5.69e-07,31.14,"OMP_SCHEDULE=dynamic",2
+0,34,pe24,build-gcc,24,blocked_ii_omp,2048,256,1,0.0576347,298.082,1.92e-06,7.93,"OMP_SCHEDULE=dynamic",0
+0,34,pe24,build-gcc,24,micro_pieces_omp,512,256,34,0.00050218,534.540,4.94e-07,23.49,"OMP_WAIT_POLICY=passive",18
+0,34,p8,build-p6-static,8,micro_pieces_omp,256,256,96,9.83858e-05,341.049,5.69e-07,7.62,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",23
+0,35,all32,build-gcc,32,blocked_ii_omp,2048,256,1,0.175088,98.121,1.92e-06,6.59,"OMP_SCHEDULE=dynamic",1
+0,38,p8,build-gcc,8,openblas,4096,0,1,0.163134,842.492,4.01e-07,7.99,"-",0
+0,41,p8,build-p6-static,8,micro_pieces_omp,4096,256,1,0.191893,716.229,3.8e-07,7.59,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+0,42,pe24,build-p6-static,24,micro_pieces_omp,3000,256,1,0.0692438,779.853,3.84e-07,23.92,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+0,43,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0182394,941.909,3.44e-07,23.84,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",3
+0,43,pe24,build-gcc,24,openblas,512,0,42,0.000676387,396.867,4.94e-07,24.00,"GEMM_BLAS_PIN=1",12
+0,45,pe24,build-gcc,24,micro_pieces_omp,2048,256,4,0.0144324,1190.369,3.44e-07,24.11,"OMP_WAIT_POLICY=active",0
+0,47,all32,build-gcc,32,micro_pieces_omp,4096,256,1,0.109449,1255.735,3.8e-07,31.87,"OMP_WAIT_POLICY=active",0
+0,47,p8,build-gcc,8,micro_pack_omp,256,256,108,8.72668e-05,384.504,5.69e-07,7.75,"OMP_SCHEDULE=dynamic",23
+0,49,all32,build-gcc,32,micro_pack_omp,4096,256,1,0.137781,997.516,3.8e-07,25.16,"OMP_SCHEDULE=dynamic",0
+0,52,p8,build-gcc,8,openblas,4096,0,1,0.163969,838.202,4.01e-07,7.99,"GEMM_BLAS_PIN=1",0
+0,52,pe24,build-gcc,24,micro_pieces_omp,2048,256,3,0.0154278,1113.568,3.44e-07,22.20,"OMP_WAIT_POLICY=passive",1
+0,53,all32,build-gcc,32,micro_pieces_omp,1536,256,6,0.00632723,1145.487,4.35e-07,29.08,"OMP_WAIT_POLICY=passive",3
+0,55,all32,build-gcc,32,micro_jr_omp,1536,256,4,0.0104571,693.096,4.35e-07,17.78,"OMP_SCHEDULE=dynamic",0
+0,56,all32,build-gcc,32,micro_jr_omp,3000,256,1,0.0627378,860.726,3.84e-07,21.75,"OMP_SCHEDULE=dynamic",0
+0,56,pe24,build-gcc,24,micro_pack_omp,3000,256,1,0.0552173,977.954,3.84e-07,20.18,"OMP_SCHEDULE=dynamic",-1
+0,57,pe24,build-gcc,24,ikj_omp,2048,0,1,0.0534224,321.585,1.92e-06,23.75,"OMP_SCHEDULE=dynamic",-2
+0,57,pe24,build-p6-static,24,micro_pieces_omp,256,256,54,5.94468e-05,564.444,5.69e-07,25.36,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",21
+0,58,p8,build-p6-static,8,micro_pieces_omp,3000,256,1,0.0715292,754.937,3.84e-07,7.81,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+0,58,all32,build-gcc,32,openblas,1024,0,17,0.00207108,1036.892,4.34e-07,32.00,"GEMM_BLAS_PIN=1",0
+0,58,pe24,build-gcc,24,openblas,256,0,155,0.000170219,197.126,5.69e-07,22.01,"-",6
+0,59,pe24,build-p6-static,24,micro_pieces_omp,2048,256,3,0.0216578,793.242,3.44e-07,24.01,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",5
+0,59,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0165384,1038.786,3.44e-07,31.62,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",4
+0,59,all32,build-p6-static,32,micro_pieces_omp,1536,256,6,0.00702252,1032.073,4.35e-07,31.90,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+0,61,all32,build-p6-static,32,micro_pieces_omp,1024,256,11,0.0030838,696.375,4.38e-07,31.69,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",6
+0,61,pe24,build-gcc,24,micro_pieces_omp,1536,256,7,0.0061466,1179.148,4.35e-07,23.99,"OMP_WAIT_POLICY=active",2
+0,62,pe24,build-gcc,24,blocked_i_omp,2048,256,2,0.0476352,360.655,1.92e-06,20.11,"OMP_SCHEDULE=dynamic",-1
+0,62,all32,build-gcc,32,blocked_i_omp,2048,256,2,0.0459802,373.637,1.92e-06,25.99,"OMP_SCHEDULE=dynamic",2
+0,65,pe24,build-gcc,24,ikj_omp,2048,0,1,0.0664727,258.450,1.92e-06,19.19,"OMP_SCHEDULE=static",3
+0,65,pe24,build-p6-static,24,micro_pieces_omp,256,256,43,0.000218255,153.739,5.69e-07,23.17,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-7
+0,68,p8,build-p6-static,8,micro_pieces_omp,4096,256,1,0.180358,762.036,3.8e-07,7.99,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+0,68,pe24,build-p6-static,24,micro_pieces_omp,1024,256,14,0.0028022,766.356,4.38e-07,23.86,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",8
+0,69,pe24,build-gcc,24,openblas,3000,0,1,0.0684581,788.804,4.24e-07,23.93,"GEMM_BLAS_PIN=1",0
+0,71,pe24,build-gcc,24,openblas,4096,0,1,0.168118,817.516,4.14e-07,23.97,"-",0
+0,73,p8,build-gcc,8,micro_jr_omp,512,256,38,0.000669182,401.140,4.94e-07,7.59,"OMP_SCHEDULE=dynamic",8
+0,73,all32,build-gcc,32,micro_jr_omp,256,256,27,0.000283478,118.367,5.69e-07,31.20,"OMP_SCHEDULE=dynamic",21
+0,74,all32,build-gcc,32,blocked_ii_omp,2048,256,1,0.118562,144.901,1.92e-06,7.90,"OMP_SCHEDULE=static",2
+0,74,p8,build-gcc,8,micro_pieces_omp,1536,256,5,0.00981977,738.078,4.35e-07,7.91,"OMP_WAIT_POLICY=passive",0
+0,74,p8,build-gcc,8,micro_jr_omp,1024,256,11,0.00406803,527.893,4.38e-07,7.94,"OMP_SCHEDULE=dynamic",-2
+0,74,all32,build-p6-static,32,micro_pieces_omp,512,256,23,0.000654975,409.841,4.94e-07,31.50,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",20
+0,74,p8,build-gcc,8,openblas,256,0,173,9.71151e-05,345.512,5.69e-07,7.00,"-",6
+0,75,p8,build-gcc,8,ikj_omp,2048,0,1,0.0942737,182.234,1.92e-06,7.70,"OMP_SCHEDULE=static",2
+0,75,all32,build-gcc,32,micro_jr_omp,512,256,16,0.00116609,230.201,4.94e-07,31.54,"OMP_SCHEDULE=dynamic",12
+0,76,all32,build-gcc,32,micro_pieces_omp,3000,256,2,0.0423815,1274.141,3.84e-07,31.72,"OMP_WAIT_POLICY=active",1
+0,76,all32,build-gcc,32,openblas,256,0,79,6.27312e-05,534.892,3.28e-07,32.01,"GEMM_BLAS_PIN=1",21
+0,76,all32,build-gcc,32,ikj_omp,2048,0,2,0.0450568,381.293,1.92e-06,31.51,"OMP_SCHEDULE=dynamic",1
+0,76,pe24,build-gcc,24,micro_pack_omp,256,256,47,0.000227725,147.346,5.69e-07,23.29,"OMP_SCHEDULE=dynamic",58
+0,76,pe24,build-gcc,24,openblas,2048,0,3,0.0239178,718.287,3.99e-07,24.00,"GEMM_BLAS_PIN=1",1
+0,79,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0227757,754.308,3.44e-07,8.07,"OMP_WAIT_POLICY=active",1
+0,79,p8,build-gcc,8,ikj_omp,2048,0,1,0.0893064,192.370,1.92e-06,7.98,"OMP_SCHEDULE=dynamic",2
+0,80,p8,build-gcc,8,blocked_ii_omp,2048,256,1,0.0572345,300.166,1.92e-06,7.96,"OMP_SCHEDULE=dynamic",5
+0,82,all32,build-gcc,32,micro_jr_omp,4096,256,1,0.160348,857.131,3.8e-07,21.56,"OMP_SCHEDULE=dynamic",0
+0,84,pe24,build-p6-static,24,micro_pieces_omp,4096,256,1,0.178904,768.227,3.8e-07,24.01,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+0,88,all32,build-gcc,32,openblas,4096,0,1,0.233897,587.606,4.14e-07,30.97,"-",3
+0,90,p8,build-gcc,8,micro_pack_omp,512,256,45,0.000443515,605.245,4.94e-07,7.94,"OMP_SCHEDULE=dynamic",-7
+0,91,pe24,build-gcc,24,blocked_i_omp,2048,256,1,0.0703538,244.193,1.92e-06,17.01,"OMP_SCHEDULE=static",2
+0,93,all32,build-gcc,32,micro_pieces_omp,1024,256,12,0.00259883,826.326,4.38e-07,31.67,"OMP_WAIT_POLICY=passive",-1
+0,93,p8,build-gcc,8,micro_jr_omp,256,256,92,0.000125702,266.935,5.69e-07,7.41,"OMP_SCHEDULE=dynamic",35
+0,93,all32,build-gcc,32,openblas,256,0,177,6.23079e-05,538.526,3.28e-07,32.02,"-",30
+0,93,p8,build-gcc,8,micro_jr_omp,2048,256,2,0.0295066,582.237,3.44e-07,6.55,"OMP_SCHEDULE=dynamic",3
+0,94,p8,build-gcc,8,blocked_ii_omp,2048,256,1,0.0644325,266.634,1.92e-06,7.84,"OMP_SCHEDULE=static",0
+0,94,pe24,build-p6-static,24,micro_pieces_omp,512,256,34,0.000622251,431.394,4.94e-07,23.57,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",6
+0,94,p8,build-p6-static,8,micro_pieces_omp,2048,256,3,0.0222492,772.158,3.44e-07,8.03,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+0,94,all32,build-gcc,32,micro_pack_omp,512,256,23,0.000638734,420.262,4.94e-07,31.33,"OMP_SCHEDULE=dynamic",8
+0,95,all32,build-p6-static,32,micro_pieces_omp,3000,256,1,0.0523249,1032.013,3.84e-07,31.81,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",3
+0,96,p8,build-gcc,8,micro_jr_omp,3000,256,1,0.0932824,578.887,3.84e-07,6.70,"OMP_SCHEDULE=dynamic",1
+0,96,p8,build-p6-static,8,micro_pieces_omp,1536,256,5,0.00931552,778.031,4.35e-07,7.91,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",4
+0,97,all32,build-gcc,32,micro_pieces_omp,1024,256,15,0.00186666,1150.439,4.38e-07,32.00,"OMP_WAIT_POLICY=active",11
+0,97,all32,build-gcc,32,micro_pieces_omp,2048,256,4,0.0137955,1245.325,3.44e-07,31.89,"OMP_WAIT_POLICY=active",3
+0,97,p8,build-gcc,8,openblas,256,0,166,5.37948e-05,623.749,5.69e-07,8.00,"GEMM_BLAS_PIN=1",22
+0,97,p8,build-gcc,8,micro_pieces_omp,512,256,49,0.000450741,595.542,4.94e-07,7.92,"OMP_WAIT_POLICY=passive",2
+0,98,all32,build-gcc,32,openblas,3000,0,1,0.054175,996.770,4.24e-07,31.88,"-",1
+0,100,all32,build-p6-static,32,micro_pieces_omp,1536,256,5,0.00781892,926.951,4.35e-07,23.45,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",6
+0,100,p8,build-gcc,8,openblas,1024,0,17,0.00265859,807.754,4.84e-07,8.00,"GEMM_BLAS_PIN=1",3
+0,101,all32,build-gcc,32,openblas,2048,0,4,0.0148573,1156.325,3.99e-07,32.00,"GEMM_BLAS_PIN=1",1
+0,101,all32,build-gcc,32,openblas,2048,0,4,0.0149176,1151.652,3.99e-07,31.98,"-",4
+0,103,p8,build-gcc,8,micro_jr_omp,1536,256,4,0.0122664,590.865,4.35e-07,6.43,"OMP_SCHEDULE=dynamic",1
+0,104,p8,build-gcc,8,micro_pieces_omp,3000,256,1,0.0725271,744.549,3.84e-07,7.95,"OMP_WAIT_POLICY=active",0
+0,105,all32,build-gcc,32,openblas,1536,0,8,0.00646559,1120.974,4.94e-07,32.00,"GEMM_BLAS_PIN=1",0
+0,105,all32,build-gcc,32,ikj_omp,2048,0,1,0.0497797,345.118,1.92e-06,24.35,"OMP_SCHEDULE=static",2
+0,107,pe24,build-p6-static,24,micro_pieces_omp,1536,256,5,0.00920623,787.266,4.35e-07,23.99,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",3
+0,109,all32,build-gcc,32,openblas,4096,0,1,0.120147,1143.922,4.14e-07,31.94,"GEMM_BLAS_PIN=1",1
+0,112,p8,build-gcc,8,openblas,3000,0,1,0.0683266,790.322,4.24e-07,7.99,"-",0
+0,112,pe24,build-p6-static,24,micro_pieces_omp,512,256,39,0.000378827,708.596,4.94e-07,24.35,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",46
+0,113,pe24,build-p6-static,24,micro_pieces_omp,3000,256,1,0.083091,649.890,3.84e-07,16.25,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+0,114,p8,build-gcc,8,blocked_i_omp,2048,256,1,0.0706193,243.275,1.92e-06,7.60,"OMP_SCHEDULE=static",0
+0,114,all32,build-gcc,32,openblas,1536,0,8,0.00695413,1042.224,4.94e-07,31.42,"-",1
+0,116,pe24,build-gcc,24,micro_jr_omp,1536,256,4,0.0101822,711.806,4.35e-07,15.28,"OMP_SCHEDULE=dynamic",-1
+0,117,p8,build-gcc,8,openblas,2048,0,3,0.0209208,821.187,3.99e-07,7.99,"-",0
+0,117,pe24,build-gcc,24,openblas,2048,0,3,0.025312,678.723,3.99e-07,16.68,"-",1
+0,119,pe24,build-gcc,24,micro_pack_omp,4096,256,1,0.147683,930.634,3.8e-07,19.55,"OMP_SCHEDULE=dynamic",0
+0,119,p8,build-gcc,8,micro_pack_omp,1536,256,5,0.0101,717.596,4.35e-07,7.77,"OMP_SCHEDULE=dynamic",-1
+0,120,p8,build-p6-static,8,micro_pieces_omp,2048,256,2,0.0225031,763.443,3.44e-07,7.88,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-2
+0,122,pe24,build-p6-static,24,micro_pieces_omp,4096,256,1,0.204654,671.566,3.8e-07,16.82,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+0,122,p8,build-gcc,8,micro_pieces_omp,1024,256,15,0.00293777,730.990,4.38e-07,7.99,"OMP_WAIT_POLICY=active",9
+0,123,p8,build-p6-static,8,micro_pieces_omp,3000,256,1,0.0697415,774.288,3.84e-07,7.93,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+0,124,all32,build-gcc,32,blocked_i_omp,2048,256,1,0.0574485,299.048,1.92e-06,21.47,"OMP_SCHEDULE=static",2
+0,126,all32,build-p6-static,32,micro_pieces_omp,256,256,37,5.97702e-05,561.391,5.69e-07,29.03,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-20
+0,126,all32,build-gcc,32,micro_pieces_omp,256,256,39,6.14593e-05,545.962,5.69e-07,29.80,"OMP_WAIT_POLICY=active",31
+0,126,all32,build-gcc,32,micro_pieces_omp,512,256,30,0.000272169,986.283,4.94e-07,31.37,"OMP_WAIT_POLICY=active",-3
+0,126,pe24,build-gcc,24,openblas,1024,0,13,0.00331921,646.987,4.84e-07,24.00,"GEMM_BLAS_PIN=1",7
+0,126,all32,build-gcc,32,micro_pieces_omp,256,256,29,0.000261959,128.090,5.69e-07,31.23,"OMP_WAIT_POLICY=passive",3
+0,128,all32,build-p6-static,32,micro_pieces_omp,4096,256,1,0.162955,843.415,3.8e-07,22.19,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+0,128,p8,build-p6-static,8,micro_pieces_omp,512,256,59,0.000402046,667.673,4.94e-07,8.08,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",5
+0,128,pe24,build-gcc,24,micro_pack_omp,1536,256,6,0.00755006,959.960,4.35e-07,20.45,"OMP_SCHEDULE=dynamic",2
+0,130,p8,build-p6-static,8,micro_pieces_omp,512,256,49,0.000468201,573.334,4.94e-07,7.85,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-17
+0,130,p8,build-gcc,8,openblas,1536,0,6,0.00866831,836.121,4.94e-07,8.00,"GEMM_BLAS_PIN=1",-1
+0,130,pe24,build-gcc,24,openblas,256,0,74,0.000165916,202.237,5.69e-07,24.01,"GEMM_BLAS_PIN=1",16
+0,131,pe24,build-gcc,24,micro_pieces_omp,1024,256,14,0.00249609,860.339,4.38e-07,23.42,"OMP_WAIT_POLICY=passive",2
+0,131,all32,build-gcc,32,openblas,512,0,89,0.000321809,834.144,4.94e-07,31.00,"-",-3
+0,131,all32,build-gcc,32,micro_pack_omp,1024,256,11,0.00310175,692.346,4.38e-07,31.50,"OMP_SCHEDULE=dynamic",4
+0,132,pe24,build-gcc,24,micro_pieces_omp,3000,256,1,0.051678,1044.933,3.84e-07,21.25,"OMP_WAIT_POLICY=passive",0
+0,132,p8,build-gcc,8,micro_pieces_omp,1024,256,14,0.0030421,705.921,4.38e-07,7.98,"OMP_WAIT_POLICY=passive",4
+0,132,p8,build-p6-static,8,micro_pieces_omp,1024,256,15,0.00286496,749.568,4.38e-07,8.00,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+0,135,p8,build-gcc,8,micro_jr_omp,4096,256,1,0.241788,568.427,3.8e-07,6.72,"OMP_SCHEDULE=dynamic",0
+0,137,p8,build-gcc,8,openblas,3000,0,1,0.0684021,789.449,4.24e-07,7.99,"GEMM_BLAS_PIN=1",0
+0,138,p8,build-gcc,8,micro_pieces_omp,3000,256,1,0.0751197,718.852,3.84e-07,7.96,"OMP_WAIT_POLICY=passive",0
+0,138,pe24,build-gcc,24,micro_pack_omp,512,256,36,0.000555866,482.914,4.94e-07,23.57,"OMP_SCHEDULE=dynamic",0
+0,140,pe24,build-gcc,24,micro_pieces_omp,4096,256,1,0.116648,1178.236,3.8e-07,24.07,"OMP_WAIT_POLICY=active",0
+0,142,pe24,build-gcc,24,micro_pack_omp,2048,256,3,0.017773,966.625,3.44e-07,19.55,"OMP_SCHEDULE=dynamic",0
+0,143,p8,build-gcc,8,micro_pack_omp,3000,256,1,0.0795832,678.535,3.84e-07,7.75,"OMP_SCHEDULE=dynamic",0
+1,143,all32,build-gcc,32,micro_pieces_omp,1536,256,6,0.00648371,1117.841,nan,28.90,"OMP_WAIT_POLICY=passive",-1
+1,143,pe24,build-gcc,24,openblas,256,0,144,0.000166208,201.883,nan,23.00,"-",7
+1,144,all32,build-gcc,32,openblas,1536,0,8,0.0064661,1120.885,nan,32.00,"GEMM_BLAS_PIN=1",0
+1,146,pe24,build-p6-static,24,micro_pieces_omp,512,256,38,0.000378863,708.529,nan,23.36,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",32
+1,146,p8,build-gcc,8,micro_jr_omp,512,256,38,0.000670686,400.240,nan,7.57,"OMP_SCHEDULE=dynamic",9
+1,146,all32,build-gcc,32,micro_pieces_omp,2048,256,4,0.0138463,1240.758,nan,31.78,"OMP_WAIT_POLICY=active",1
+1,146,all32,build-p6-static,32,micro_pieces_omp,1536,256,6,0.00705636,1027.124,nan,32.48,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",4
+1,147,all32,build-gcc,32,blocked_i_omp,2048,256,2,0.0457577,375.453,nan,26.27,"OMP_SCHEDULE=dynamic",2
+1,149,pe24,build-gcc,24,micro_jr_omp,256,256,36,0.000197601,169.809,nan,23.23,"OMP_SCHEDULE=dynamic",60
+1,149,all32,build-gcc,32,openblas,1024,0,23,0.00206649,1039.194,nan,32.00,"-",0
+1,149,p8,build-gcc,8,micro_jr_omp,1024,256,11,0.00405052,530.175,nan,7.73,"OMP_SCHEDULE=dynamic",9
+1,150,all32,build-gcc,32,micro_jr_omp,4096,256,1,0.158354,867.922,nan,21.83,"OMP_SCHEDULE=dynamic",1
+1,150,p8,build-gcc,8,openblas,2048,0,3,0.0207575,827.647,nan,8.00,"GEMM_BLAS_PIN=1",7
+1,150,pe24,build-gcc,24,openblas,1536,0,6,0.00838347,864.530,nan,24.00,"-",5
+1,151,p8,build-gcc,8,micro_pack_omp,3000,256,1,0.0798627,676.160,nan,7.74,"OMP_SCHEDULE=dynamic",0
+1,151,all32,build-gcc,32,blocked_i_omp,2048,256,1,0.0555956,309.015,nan,22.98,"OMP_SCHEDULE=static",0
+1,153,all32,build-gcc,32,openblas,1024,0,19,0.00206324,1040.832,nan,32.00,"GEMM_BLAS_PIN=1",-4
+1,153,pe24,build-gcc,24,micro_pieces_omp,1536,256,7,0.00616149,1176.299,nan,23.93,"OMP_WAIT_POLICY=active",0
+1,153,pe24,build-gcc,24,micro_pack_omp,1536,256,6,0.0079968,906.332,nan,21.72,"OMP_SCHEDULE=dynamic",2
+1,154,pe24,build-gcc,24,ikj_omp,2048,0,1,0.0672378,255.509,nan,19.36,"OMP_SCHEDULE=static",-1
+1,154,p8,build-gcc,8,micro_jr_omp,3000,256,1,0.0918813,587.715,nan,6.79,"OMP_SCHEDULE=dynamic",-1
+1,155,all32,build-p6-static,32,micro_pieces_omp,3000,256,1,0.0522659,1033.178,nan,31.84,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+1,155,p8,build-gcc,8,micro_pieces_omp,3000,256,1,0.0739347,730.374,nan,8.01,"OMP_WAIT_POLICY=active",2
+1,155,p8,build-p6-static,8,micro_pieces_omp,1024,256,14,0.00288742,743.738,nan,7.93,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",8
+1,155,all32,build-gcc,32,micro_jr_omp,256,256,27,0.000288478,116.315,nan,31.65,"OMP_SCHEDULE=dynamic",27
+1,155,p8,build-gcc,8,openblas,256,0,196,0.000109728,305.796,nan,6.00,"-",20
+1,156,all32,build-gcc,32,micro_pieces_omp,2048,256,3,0.0140672,1221.268,nan,30.59,"OMP_WAIT_POLICY=passive",6
+1,156,all32,build-gcc,32,micro_pieces_omp,3000,256,2,0.0430791,1253.508,nan,31.09,"OMP_WAIT_POLICY=passive",0
+1,157,pe24,build-gcc,24,micro_jr_omp,3000,256,1,0.0641931,841.212,nan,17.26,"OMP_SCHEDULE=dynamic",0
+1,157,pe24,build-p6-static,24,micro_pieces_omp,1536,256,5,0.00922494,785.670,nan,23.94,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",8
+1,157,all32,build-gcc,32,blocked_ii_omp,2048,256,1,0.111135,154.585,nan,7.71,"OMP_SCHEDULE=static",0
+1,157,all32,build-gcc,32,micro_pack_omp,2048,256,3,0.0143413,1197.926,nan,29.73,"OMP_SCHEDULE=dynamic",1
+1,158,pe24,build-gcc,24,micro_pieces_omp,4096,256,1,0.118034,1164.400,nan,23.21,"OMP_WAIT_POLICY=passive",0
+1,159,p8,build-p6-static,8,micro_pieces_omp,4096,256,1,0.181087,758.968,nan,7.89,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+1,160,pe24,build-gcc,24,micro_pack_omp,3000,256,1,0.050245,1074.734,nan,21.91,"OMP_SCHEDULE=dynamic",0
+1,160,all32,build-gcc,32,micro_pieces_omp,512,256,24,0.000568239,472.399,nan,31.43,"OMP_WAIT_POLICY=passive",15
+1,160,p8,build-gcc,8,openblas,3000,0,1,0.0683122,790.489,nan,8.00,"-",2
+1,160,all32,build-p6-static,32,micro_pieces_omp,256,256,37,6.00341e-05,558.923,nan,28.39,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",21
+1,161,p8,build-gcc,8,blocked_i_omp,2048,256,1,0.069761,246.268,nan,7.58,"OMP_SCHEDULE=static",0
+1,161,pe24,build-gcc,24,micro_pieces_omp,3000,256,2,0.0458516,1177.712,nan,23.82,"OMP_WAIT_POLICY=active",3
+1,161,p8,build-gcc,8,openblas,1024,0,10,0.00523164,410.480,nan,7.00,"-",0
+1,162,all32,build-gcc,32,micro_pack_omp,3000,256,1,0.0474921,1137.031,nan,28.71,"OMP_SCHEDULE=dynamic",1
+1,162,all32,build-gcc,32,micro_pack_omp,512,256,23,0.000643003,417.471,nan,31.45,"OMP_SCHEDULE=dynamic",27
+1,162,p8,build-p6-static,8,micro_pieces_omp,2048,256,3,0.0224099,766.621,nan,7.91,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",4
+1,162,all32,build-gcc,32,micro_pieces_omp,1024,256,12,0.0026036,824.814,nan,31.67,"OMP_WAIT_POLICY=passive",3
+1,162,all32,build-p6-static,32,micro_pieces_omp,256,256,28,0.000258793,129.657,nan,31.16,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",43
+1,162,p8,build-gcc,8,ikj_omp,2048,0,1,0.0904387,189.961,nan,7.98,"OMP_SCHEDULE=dynamic",1
+1,162,pe24,build-gcc,24,openblas,1024,0,14,0.00337936,635.471,nan,24.00,"-",11
+1,163,p8,build-gcc,8,micro_pack_omp,2048,256,2,0.0244912,701.470,nan,7.78,"OMP_SCHEDULE=dynamic",2
+1,163,p8,build-gcc,8,micro_pieces_omp,1536,256,5,0.00981485,738.448,nan,7.99,"OMP_WAIT_POLICY=active",3
+1,163,pe24,build-p6-static,24,micro_pieces_omp,2048,256,3,0.0216362,794.034,nan,24.03,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+1,163,all32,build-gcc,32,ikj_omp,2048,0,1,0.0508522,337.839,nan,24.35,"OMP_SCHEDULE=static",1
+1,164,pe24,build-gcc,24,micro_pieces_omp,1536,256,6,0.00717047,1010.778,nan,22.39,"OMP_WAIT_POLICY=passive",0
+1,167,pe24,build-gcc,24,openblas,4096,0,1,0.167916,818.496,nan,24.00,"-",1
+1,167,pe24,build-gcc,24,micro_jr_omp,1024,256,9,0.00428098,501.634,nan,23.45,"OMP_SCHEDULE=dynamic",4
+1,169,p8,build-gcc,8,ikj_omp,2048,0,1,0.108459,158.400,nan,7.98,"OMP_SCHEDULE=static",0
+1,169,p8,build-gcc,8,micro_pack_omp,512,256,49,0.000441504,608.003,nan,7.89,"OMP_SCHEDULE=dynamic",25
+1,169,pe24,build-gcc,24,openblas,2048,0,3,0.0239697,716.734,nan,24.00,"GEMM_BLAS_PIN=1",3
+1,169,all32,build-p6-static,32,micro_pieces_omp,1024,256,11,0.00305065,703.942,nan,31.45,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+1,171,p8,build-gcc,8,micro_jr_omp,4096,256,1,0.239403,574.092,nan,6.69,"OMP_SCHEDULE=dynamic",2
+1,171,all32,build-gcc,32,openblas,1536,0,7,0.0064909,1116.604,nan,32.00,"-",9
+1,171,p8,build-p6-static,8,micro_pieces_omp,1536,256,5,0.00980164,739.444,nan,7.77,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+1,171,pe24,build-gcc,24,micro_pack_omp,1024,256,13,0.00282441,760.330,nan,23.46,"OMP_SCHEDULE=dynamic",-3
+1,171,pe24,build-p6-static,24,micro_pieces_omp,256,256,46,0.000218634,153.473,nan,22.97,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",17
+1,171,p8,build-gcc,8,micro_pack_omp,256,256,81,8.57321e-05,391.387,nan,7.65,"OMP_SCHEDULE=dynamic",-30
+1,171,p8,build-gcc,8,openblas,3000,0,1,0.0684071,789.392,nan,8.00,"GEMM_BLAS_PIN=1",1
+1,172,pe24,build-gcc,24,openblas,3000,0,1,0.0682094,791.679,nan,24.00,"GEMM_BLAS_PIN=1",2
+1,172,all32,build-gcc,32,openblas,512,0,66,0.000263406,1019.093,nan,32.00,"GEMM_BLAS_PIN=1",14
+1,172,p8,build-gcc,8,blocked_i_omp,2048,256,1,0.0640172,268.363,nan,7.74,"OMP_SCHEDULE=dynamic",1
+1,172,p8,build-gcc,8,micro_pieces_omp,512,256,58,0.000402481,666.951,nan,7.90,"OMP_WAIT_POLICY=active",1
+1,173,all32,build-gcc,32,blocked_ii_omp,2048,256,1,0.175151,98.086,nan,6.39,"OMP_SCHEDULE=dynamic",1
+1,173,pe24,build-gcc,24,ikj_omp,2048,0,1,0.0548117,313.434,nan,23.73,"OMP_SCHEDULE=dynamic",0
+1,173,p8,build-gcc,8,openblas,1536,0,6,0.00865921,836.999,nan,8.00,"GEMM_BLAS_PIN=1",-2
+1,174,pe24,build-gcc,24,openblas,2048,0,3,0.0242285,709.076,nan,24.00,"-",1
+1,176,pe24,build-gcc,24,openblas,3000,0,1,0.0682498,791.211,nan,24.00,"-",1
+1,176,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0165397,1038.706,nan,32.24,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",3
+1,177,p8,build-gcc,8,micro_jr_omp,1536,256,4,0.0125787,576.193,nan,6.96,"OMP_SCHEDULE=dynamic",7
+1,177,all32,build-gcc,32,micro_jr_omp,1024,256,7,0.00535111,401.316,nan,31.30,"OMP_SCHEDULE=dynamic",13
+1,177,all32,build-gcc,32,micro_jr_omp,1536,256,4,0.0101205,716.147,nan,18.23,"OMP_SCHEDULE=dynamic",4
+1,177,all32,build-p6-static,32,micro_pieces_omp,1536,256,5,0.00772853,937.792,nan,23.83,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",3
+1,180,p8,build-gcc,8,openblas,4096,0,1,0.163564,840.275,nan,8.00,"-",2
+1,180,pe24,build-gcc,24,micro_pieces_omp,1024,256,17,0.00195192,1100.191,nan,23.87,"OMP_WAIT_POLICY=active",12
+1,180,p8,build-p6-static,8,micro_pieces_omp,1024,256,14,0.00302465,709.993,nan,7.89,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",4
+1,180,all32,build-p6-static,32,micro_pieces_omp,512,256,23,0.000643831,416.935,nan,31.45,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+1,180,pe24,build-gcc,24,openblas,512,0,65,0.00068462,392.094,nan,24.00,"-",1
+1,180,pe24,build-gcc,24,micro_pieces_omp,256,256,58,6.17593e-05,543.310,nan,25.09,"OMP_WAIT_POLICY=active",26
+1,180,p8,build-gcc,8,micro_pieces_omp,256,256,117,6.52237e-05,514.452,nan,7.42,"OMP_WAIT_POLICY=active",14
+1,180,p8,build-gcc,8,micro_pieces_omp,512,256,54,0.000479914,559.340,nan,7.93,"OMP_WAIT_POLICY=passive",8
+1,181,pe24,build-gcc,24,openblas,1024,0,13,0.00331961,646.908,nan,24.00,"GEMM_BLAS_PIN=1",-4
+1,181,pe24,build-gcc,24,blocked_i_omp,2048,256,1,0.0692636,248.036,nan,17.06,"OMP_SCHEDULE=static",0
+1,183,p8,build-p6-static,8,micro_pieces_omp,512,256,50,0.000491886,545.727,nan,7.87,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",9
+1,183,p8,build-p6-static,8,micro_pieces_omp,512,256,59,0.000408846,656.569,nan,7.96,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",14
+1,183,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0171566,1001.357,nan,25.33,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",7
+1,184,pe24,build-gcc,24,micro_jr_omp,4096,256,1,0.166974,823.118,nan,17.37,"OMP_SCHEDULE=dynamic",0
+1,184,pe24,build-p6-static,24,micro_pieces_omp,1024,256,11,0.00348969,615.380,nan,23.80,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",5
+1,185,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0230547,745.178,nan,7.93,"OMP_WAIT_POLICY=passive",3
+1,185,pe24,build-gcc,24,micro_pack_omp,4096,256,1,0.147419,932.302,nan,19.56,"OMP_SCHEDULE=dynamic",0
+1,186,pe24,build-gcc,24,micro_pieces_omp,1024,256,15,0.00250485,857.331,nan,23.71,"OMP_WAIT_POLICY=passive",4
+1,186,all32,build-gcc,32,micro_pieces_omp,4096,256,1,0.10949,1255.270,nan,32.14,"OMP_WAIT_POLICY=active",1
+1,186,p8,build-gcc,8,openblas,512,0,74,0.000364232,736.991,nan,8.00,"GEMM_BLAS_PIN=1",9
+1,187,pe24,build-gcc,24,blocked_i_omp,2048,256,1,0.0511454,335.903,nan,20.60,"OMP_SCHEDULE=dynamic",1
+1,190,pe24,build-gcc,24,openblas,4096,0,1,0.167794,819.093,nan,24.00,"GEMM_BLAS_PIN=1",0
+1,190,p8,build-p6-static,8,micro_pieces_omp,1536,256,5,0.00949051,763.685,nan,7.93,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-1
+1,191,all32,build-gcc,32,micro_pack_omp,4096,256,1,0.133002,1033.357,nan,26.04,"OMP_SCHEDULE=dynamic",1
+1,191,p8,build-p6-static,8,micro_pieces_omp,3000,256,1,0.0712681,757.702,nan,7.84,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+1,191,p8,build-gcc,8,micro_pack_omp,1024,256,14,0.00308838,695.344,nan,7.97,"OMP_SCHEDULE=dynamic",3
+1,192,p8,build-gcc,8,openblas,2048,0,3,0.0207155,829.323,nan,8.00,"-",1
+1,192,p8,build-p6-static,8,micro_pieces_omp,4096,256,1,0.182264,754.064,nan,7.99,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",1
+1,193,all32,build-gcc,32,openblas,256,0,103,6.30617e-05,532.089,nan,32.01,"-",-10
+1,193,p8,build-gcc,8,micro_pieces_omp,256,256,104,8.80786e-05,380.960,nan,7.72,"OMP_WAIT_POLICY=passive",10
+1,193,p8,build-gcc,8,blocked_ii_omp,2048,256,1,0.0703538,244.192,nan,7.69,"OMP_SCHEDULE=dynamic",2
+1,193,pe24,build-gcc,24,micro_pack_omp,256,256,46,0.000227097,147.754,nan,23.27,"OMP_SCHEDULE=dynamic",-12
+1,193,all32,build-gcc,32,micro_pieces_omp,1024,256,16,0.00187389,1146.006,nan,32.02,"OMP_WAIT_POLICY=active",6
+1,193,pe24,build-gcc,24,micro_jr_omp,2048,256,2,0.0236186,727.387,nan,15.03,"OMP_SCHEDULE=dynamic",2
+1,193,pe24,build-gcc,24,micro_pieces_omp,512,256,42,0.00028847,930.547,nan,23.78,"OMP_WAIT_POLICY=active",24
+1,193,p8,build-gcc,8,openblas,1536,0,6,0.00867339,835.631,nan,8.00,"-",2
+1,194,p8,build-gcc,8,micro_jr_omp,2048,256,2,0.0291301,589.763,nan,6.47,"OMP_SCHEDULE=dynamic",2
+1,194,pe24,build-gcc,24,openblas,256,0,66,0.000166045,202.080,nan,24.00,"GEMM_BLAS_PIN=1",59
+1,194,p8,build-gcc,8,micro_jr_omp,256,256,77,0.000127314,263.556,nan,7.44,"OMP_SCHEDULE=dynamic",20
+1,194,all32,build-gcc,32,micro_jr_omp,3000,256,1,0.061827,873.405,nan,22.04,"OMP_SCHEDULE=dynamic",2
+1,195,all32,build-gcc,32,openblas,3000,0,1,0.0540906,998.325,nan,32.00,"-",1
+1,195,pe24,build-gcc,24,micro_jr_omp,1536,256,4,0.0120587,601.037,nan,16.86,"OMP_SCHEDULE=dynamic",6
+1,195,pe24,build-p6-static,24,micro_pieces_omp,2048,256,2,0.0230853,744.190,nan,18.31,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",4
+1,195,p8,build-gcc,8,openblas,256,0,227,5.11491e-05,656.012,nan,8.00,"GEMM_BLAS_PIN=1",3
+1,195,pe24,build-gcc,24,openblas,512,0,34,0.0006735,398.568,nan,24.00,"GEMM_BLAS_PIN=1",11
+1,195,pe24,build-gcc,24,openblas,1536,0,6,0.00835484,867.492,nan,24.00,"GEMM_BLAS_PIN=1",4
+1,198,p8,build-gcc,8,micro_pieces_omp,4096,256,1,0.189028,727.081,nan,8.00,"OMP_WAIT_POLICY=active",0
+1,198,all32,build-gcc,32,openblas,512,0,99,0.000297606,901.983,nan,31.42,"-",-6
+1,198,p8,build-p6-static,8,micro_pieces_omp,256,256,118,6.23945e-05,537.779,nan,7.62,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-37
+1,199,all32,build-p6-static,32,micro_pieces_omp,3000,256,1,0.0639356,844.600,nan,21.93,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+1,200,all32,build-gcc,32,openblas,4096,0,1,0.119878,1146.488,nan,32.00,"GEMM_BLAS_PIN=1",0
+1,200,pe24,build-gcc,24,micro_pieces_omp,2048,256,4,0.0144747,1186.888,nan,24.04,"OMP_WAIT_POLICY=active",0
+1,200,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0233465,735.864,nan,8.00,"OMP_WAIT_POLICY=active",2
+1,201,all32,build-gcc,32,micro_pack_omp,1536,256,5,0.0073194,990.212,nan,24.80,"OMP_SCHEDULE=dynamic",1
+1,201,all32,build-p6-static,32,micro_pieces_omp,1024,256,14,0.00216139,993.566,nan,31.73,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",7
+1,201,all32,build-gcc,32,openblas,2048,0,4,0.0148617,1155.982,nan,32.00,"GEMM_BLAS_PIN=1",3
+1,201,pe24,build-gcc,24,micro_pieces_omp,3000,256,1,0.048787,1106.851,nan,22.47,"OMP_WAIT_POLICY=passive",0
+1,202,pe24,build-gcc,24,micro_pieces_omp,4096,256,1,0.117717,1167.533,nan,24.05,"OMP_WAIT_POLICY=active",0
+1,202,pe24,build-gcc,24,micro_jr_omp,512,256,25,0.000900698,298.030,nan,23.32,"OMP_SCHEDULE=dynamic",4
+1,202,all32,build-gcc,32,micro_pieces_omp,1536,256,7,0.00590519,1227.354,nan,31.75,"OMP_WAIT_POLICY=active",4
+1,202,all32,build-gcc,32,micro_pieces_omp,256,256,36,6.19866e-05,541.318,nan,27.62,"OMP_WAIT_POLICY=active",0
+1,202,all32,build-gcc,32,micro_pieces_omp,512,256,31,0.000271536,988.583,nan,34.01,"OMP_WAIT_POLICY=active",7
+1,203,pe24,build-p6-static,24,micro_pieces_omp,512,256,34,0.000632869,424.156,nan,23.61,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+1,203,p8,build-p6-static,8,micro_pieces_omp,2048,256,3,0.0224251,766.099,nan,8.08,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",6
+1,204,all32,build-p6-static,32,micro_pieces_omp,4096,256,1,0.137411,1000.202,nan,31.90,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+1,204,pe24,build-p6-static,24,micro_pieces_omp,1536,256,5,0.0108258,669.487,nan,19.17,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+1,206,p8,build-gcc,8,openblas,1024,0,17,0.0026273,817.374,nan,8.00,"GEMM_BLAS_PIN=1",-6
+1,206,p8,build-gcc,8,micro_pack_omp,1536,256,5,0.0102222,709.022,nan,7.85,"OMP_SCHEDULE=dynamic",4
+1,207,pe24,build-p6-static,24,micro_pieces_omp,3000,256,1,0.0831897,649.119,nan,16.00,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+1,208,p8,build-gcc,8,micro_pieces_omp,4096,256,1,0.187387,733.449,nan,7.95,"OMP_WAIT_POLICY=passive",0
+1,208,all32,build-gcc,32,micro_pieces_omp,4096,256,1,0.111186,1236.113,nan,30.68,"OMP_WAIT_POLICY=passive",0
+1,209,p8,build-gcc,8,micro_pieces_omp,1024,256,14,0.00301626,711.968,nan,7.98,"OMP_WAIT_POLICY=passive",4
+1,210,pe24,build-p6-static,24,micro_pieces_omp,4096,256,1,0.198278,693.162,nan,17.35,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+1,210,p8,build-gcc,8,blocked_ii_omp,2048,256,1,0.0706182,243.278,nan,7.71,"OMP_SCHEDULE=static",0
+1,210,pe24,build-gcc,24,micro_pieces_omp,256,256,46,0.00020427,164.265,nan,23.26,"OMP_WAIT_POLICY=passive",7
+1,210,p8,build-gcc,8,openblas,512,0,58,0.000702019,382.376,nan,7.00,"-",22
+1,211,pe24,build-p6-static,24,micro_pieces_omp,4096,256,1,0.179144,767.198,nan,23.98,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+1,211,pe24,build-p6-static,24,micro_pieces_omp,1024,256,14,0.00280469,765.675,nan,23.84,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",15
+1,211,pe24,build-gcc,24,micro_pack_omp,512,256,35,0.000552755,485.632,nan,23.05,"OMP_SCHEDULE=dynamic",11
+1,211,all32,build-gcc,32,micro_jr_omp,2048,256,2,0.0217287,790.653,nan,20.27,"OMP_SCHEDULE=dynamic",4
+1,212,all32,build-gcc,32,openblas,4096,0,1,0.119981,1145.507,nan,32.00,"-",0
+1,213,all32,build-gcc,32,micro_pieces_omp,3000,256,2,0.0423869,1273.979,nan,32.08,"OMP_WAIT_POLICY=active",3
+1,213,p8,build-p6-static,8,micro_pieces_omp,3000,256,1,0.0711616,758.836,nan,7.98,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+1,213,all32,build-gcc,32,micro_pack_omp,1024,256,11,0.00304872,704.388,nan,31.49,"OMP_SCHEDULE=dynamic",4
+1,214,pe24,build-gcc,24,blocked_ii_omp,2048,256,1,0.146241,117.476,nan,4.14,"OMP_SCHEDULE=dynamic",1
+1,214,pe24,build-gcc,24,micro_pieces_omp,512,256,36,0.000503308,533.342,nan,23.52,"OMP_WAIT_POLICY=passive",-7
+1,214,pe24,build-p6-static,24,micro_pieces_omp,3000,256,1,0.0691108,781.354,nan,23.96,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+1,215,p8,build-gcc,8,openblas,4096,0,1,0.163033,843.011,nan,8.00,"GEMM_BLAS_PIN=1",2
+1,215,all32,build-p6-static,32,micro_pieces_omp,512,256,30,0.00030326,885.166,nan,31.70,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",19
+1,216,all32,build-gcc,32,openblas,2048,0,4,0.0149299,1150.703,nan,32.00,"-",5
+1,216,p8,build-gcc,8,micro_pieces_omp,1536,256,5,0.00978854,740.433,nan,7.94,"OMP_WAIT_POLICY=passive",8
+1,216,pe24,build-gcc,24,blocked_ii_omp,2048,256,1,0.0657845,261.154,nan,7.81,"OMP_SCHEDULE=static",1
+1,216,pe24,build-p6-static,24,micro_pieces_omp,256,256,54,6.01909e-05,557.466,nan,27.28,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",8
+1,216,all32,build-gcc,32,micro_jr_omp,512,256,17,0.00114812,233.805,nan,31.42,"OMP_SCHEDULE=dynamic",8
+1,217,p8,build-gcc,8,micro_pieces_omp,3000,256,1,0.0742551,727.223,nan,7.95,"OMP_WAIT_POLICY=passive",1
+1,218,all32,build-p6-static,32,micro_pieces_omp,4096,256,1,0.159936,859.336,nan,22.63,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+1,218,p8,build-gcc,8,micro_pieces_omp,1024,256,14,0.00295804,725.981,nan,7.93,"OMP_WAIT_POLICY=active",1
+1,218,all32,build-gcc,32,ikj_omp,2048,0,1,0.0497356,345.424,nan,31.60,"OMP_SCHEDULE=dynamic",0
+1,218,pe24,build-gcc,24,micro_pieces_omp,2048,256,3,0.0148199,1159.240,nan,23.12,"OMP_WAIT_POLICY=passive",0
+1,218,all32,build-gcc,32,micro_pieces_omp,256,256,29,0.000255311,131.426,nan,31.20,"OMP_WAIT_POLICY=passive",56
+1,218,p8,build-p6-static,8,micro_pieces_omp,256,256,107,9.97649e-05,336.335,nan,7.62,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-38
+1,219,p8,build-gcc,8,micro_pack_omp,4096,256,1,0.202165,679.834,nan,7.59,"OMP_SCHEDULE=dynamic",0
+1,219,all32,build-gcc,32,openblas,256,0,41,6.39422e-05,524.762,nan,32.01,"GEMM_BLAS_PIN=1",46
+1,220,pe24,build-gcc,24,micro_pack_omp,2048,256,3,0.0169763,1011.989,nan,20.32,"OMP_SCHEDULE=dynamic",1
+1,220,all32,build-gcc,32,micro_pack_omp,256,256,28,0.000279584,120.016,nan,31.15,"OMP_SCHEDULE=dynamic",46
+1,220,all32,build-gcc,32,openblas,3000,0,1,0.053903,1001.800,nan,32.00,"GEMM_BLAS_PIN=1",3
+2,220,p8,build-p6-static,8,micro_pieces_omp,1024,256,15,0.00288795,743.601,nan,7.95,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+2,221,all32,build-gcc,32,ikj_omp,2048,0,2,0.0459063,374.238,nan,31.47,"OMP_SCHEDULE=dynamic",-2
+2,221,pe24,build-gcc,24,micro_jr_omp,1024,256,9,0.00427674,502.131,nan,23.45,"OMP_SCHEDULE=dynamic",9
+2,221,pe24,build-gcc,24,micro_pieces_omp,256,256,49,0.000205254,163.477,nan,23.28,"OMP_WAIT_POLICY=passive",21
+2,221,all32,build-gcc,32,micro_jr_omp,3000,256,1,0.0618182,873.529,nan,22.11,"OMP_SCHEDULE=dynamic",2
+2,221,p8,build-gcc,8,openblas,512,0,56,0.000702573,382.075,nan,7.00,"-",6
+2,222,all32,build-gcc,32,micro_pieces_omp,3000,256,2,0.0425031,1270.494,nan,31.99,"OMP_WAIT_POLICY=active",3
+2,222,pe24,build-gcc,24,micro_pieces_omp,1024,256,14,0.00250352,857.787,nan,23.70,"OMP_WAIT_POLICY=passive",0
+2,222,all32,build-gcc,32,openblas,1536,0,8,0.00647073,1120.084,nan,32.00,"GEMM_BLAS_PIN=1",-1
+2,225,p8,build-gcc,8,micro_pieces_omp,4096,256,1,0.187341,733.629,nan,7.96,"OMP_WAIT_POLICY=passive",1
+2,226,p8,build-gcc,8,micro_pack_omp,4096,256,1,0.198847,691.180,nan,7.62,"OMP_SCHEDULE=dynamic",0
+2,226,all32,build-gcc,32,micro_pieces_omp,256,256,37,6.26678e-05,535.434,nan,26.41,"OMP_WAIT_POLICY=active",64
+2,226,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.02334,736.070,nan,7.94,"OMP_WAIT_POLICY=passive",0
+2,227,pe24,build-gcc,24,micro_jr_omp,2048,256,2,0.0237352,723.813,nan,15.06,"OMP_SCHEDULE=dynamic",4
+2,227,p8,build-gcc,8,micro_pieces_omp,512,256,53,0.000471954,568.775,nan,7.93,"OMP_WAIT_POLICY=passive",-3
+2,227,p8,build-p6-static,8,micro_pieces_omp,1024,256,14,0.00303744,707.004,nan,7.95,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",11
+2,227,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0166769,1030.157,nan,31.97,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",4
+2,227,p8,build-gcc,8,micro_jr_omp,1536,256,4,0.0129081,561.489,nan,6.87,"OMP_SCHEDULE=dynamic",-1
+2,227,all32,build-p6-static,32,micro_pieces_omp,1024,256,15,0.00216149,993.519,nan,32.55,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-6
+2,227,all32,build-gcc,32,micro_pack_omp,1536,256,5,0.00736501,984.080,nan,24.76,"OMP_SCHEDULE=dynamic",-1
+2,227,pe24,build-gcc,24,micro_pieces_omp,512,256,42,0.000288196,931.434,nan,23.80,"OMP_WAIT_POLICY=active",1
+2,228,pe24,build-p6-static,24,micro_pieces_omp,512,256,35,0.000634587,423.008,nan,23.43,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+2,228,pe24,build-gcc,24,micro_jr_omp,512,256,26,0.000904906,296.645,nan,23.32,"OMP_SCHEDULE=dynamic",17
+2,229,p8,build-p6-static,8,micro_pieces_omp,4096,256,1,0.181256,758.258,nan,7.89,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+2,229,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0171064,1004.296,nan,25.36,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",2
+2,229,p8,build-p6-static,8,micro_pieces_omp,512,256,52,0.000457567,586.658,nan,7.88,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-23
+2,229,p8,build-gcc,8,micro_pack_omp,3000,256,1,0.0803004,672.475,nan,7.70,"OMP_SCHEDULE=dynamic",1
+2,230,all32,build-gcc,32,openblas,3000,0,1,0.0540807,998.508,nan,32.00,"-",0
+2,230,pe24,build-gcc,24,openblas,512,0,62,0.000681719,393.763,nan,24.00,"-",-10
+2,230,all32,build-gcc,32,openblas,512,0,102,0.000282019,951.836,nan,31.66,"-",26
+2,230,pe24,build-gcc,24,micro_pieces_omp,256,256,56,6.19165e-05,541.931,nan,20.73,"OMP_WAIT_POLICY=active",22
+2,230,p8,build-gcc,8,openblas,256,0,231,9.62451e-05,348.635,nan,7.00,"-",6
+2,230,p8,build-gcc,8,micro_pieces_omp,1024,256,14,0.00300097,715.596,nan,8.00,"OMP_WAIT_POLICY=active",8
+2,230,pe24,build-gcc,24,openblas,1536,0,6,0.00838874,863.986,nan,24.00,"-",2
+2,233,all32,build-gcc,32,micro_jr_omp,2048,256,3,0.0211778,811.220,nan,20.82,"OMP_SCHEDULE=dynamic",2
+2,233,pe24,build-gcc,24,openblas,3000,0,1,0.0682377,791.351,nan,24.00,"-",0
+2,233,all32,build-gcc,32,openblas,1536,0,8,0.00646984,1120.237,nan,32.00,"-",3
+2,233,pe24,build-gcc,24,micro_pack_omp,512,256,35,0.000553616,484.876,nan,23.57,"OMP_SCHEDULE=dynamic",20
+2,233,p8,build-gcc,8,openblas,1536,0,6,0.00870319,832.770,nan,8.00,"-",3
+2,234,p8,build-gcc,8,openblas,3000,0,1,0.0683959,789.520,nan,8.00,"GEMM_BLAS_PIN=1",1
+2,234,pe24,build-p6-static,24,micro_pieces_omp,1024,256,14,0.0028034,766.029,nan,23.85,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",12
+2,234,p8,build-gcc,8,openblas,2048,0,3,0.020729,828.783,nan,8.00,"-",1
+2,234,all32,build-p6-static,32,micro_pieces_omp,256,256,37,6.10395e-05,549.717,nan,28.46,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",38
+2,235,pe24,build-p6-static,24,micro_pieces_omp,2048,256,2,0.0239315,717.876,nan,17.55,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+2,235,p8,build-gcc,8,ikj_omp,2048,0,1,0.0894536,192.053,nan,7.98,"OMP_SCHEDULE=dynamic",1
+2,236,all32,build-gcc,32,openblas,4096,0,1,0.120002,1145.309,nan,32.00,"-",1
+2,236,p8,build-gcc,8,blocked_i_omp,2048,256,1,0.0719892,238.645,nan,7.75,"OMP_SCHEDULE=dynamic",4
+2,236,all32,build-gcc,32,micro_pieces_omp,1024,256,12,0.0026198,819.712,nan,31.66,"OMP_WAIT_POLICY=passive",0
+2,236,all32,build-gcc,32,openblas,512,0,61,0.000262703,1021.820,nan,32.00,"GEMM_BLAS_PIN=1",21
+2,237,pe24,build-gcc,24,openblas,2048,0,3,0.023949,717.352,nan,24.00,"GEMM_BLAS_PIN=1",1
+2,237,pe24,build-p6-static,24,micro_pieces_omp,4096,256,1,0.179083,767.459,nan,23.99,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+2,238,all32,build-gcc,32,blocked_i_omp,2048,256,1,0.0494602,347.347,nan,26.35,"OMP_SCHEDULE=dynamic",3
+2,238,all32,build-gcc,32,micro_pieces_omp,512,256,30,0.000272329,985.702,nan,31.36,"OMP_WAIT_POLICY=active",18
+2,238,pe24,build-p6-static,24,micro_pieces_omp,256,256,48,0.00022285,150.569,nan,23.47,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",38
+2,238,pe24,build-gcc,24,blocked_i_omp,2048,256,1,0.0506595,339.124,nan,20.55,"OMP_SCHEDULE=dynamic",-2
+2,240,all32,build-p6-static,32,micro_pieces_omp,512,256,30,0.000302061,888.681,nan,31.55,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",30
+2,240,all32,build-gcc,32,micro_pack_omp,1024,256,11,0.00304542,705.152,nan,31.50,"OMP_SCHEDULE=dynamic",0
+2,241,p8,build-gcc,8,blocked_ii_omp,2048,256,1,0.0642182,267.523,nan,7.86,"OMP_SCHEDULE=static",-3
+2,241,p8,build-gcc,8,micro_pack_omp,512,256,49,0.000453547,591.858,nan,7.84,"OMP_SCHEDULE=dynamic",11
+2,241,pe24,build-gcc,24,micro_pieces_omp,4096,256,1,0.117718,1167.529,nan,23.86,"OMP_WAIT_POLICY=active",0
+2,242,pe24,build-gcc,24,openblas,4096,0,1,0.167889,818.631,nan,24.00,"-",0
+2,243,all32,build-gcc,32,openblas,2048,0,4,0.0149434,1149.660,nan,32.00,"-",2
+2,245,pe24,build-gcc,24,micro_pieces_omp,2048,256,3,0.0148317,1158.325,nan,23.12,"OMP_WAIT_POLICY=passive",-2
+2,245,p8,build-gcc,8,openblas,256,0,154,5.17728e-05,648.110,nan,8.00,"GEMM_BLAS_PIN=1",92
+2,245,p8,build-gcc,8,micro_jr_omp,2048,256,2,0.0300287,572.115,nan,6.47,"OMP_SCHEDULE=dynamic",1
+2,245,pe24,build-p6-static,24,micro_pieces_omp,1536,256,5,0.0106408,681.130,nan,19.65,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+2,245,p8,build-gcc,8,micro_jr_omp,1024,256,11,0.00412109,521.096,nan,7.95,"OMP_SCHEDULE=dynamic",0
+2,246,p8,build-p6-static,8,micro_pieces_omp,4096,256,1,0.181358,757.832,nan,8.02,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+2,247,all32,build-gcc,32,ikj_omp,2048,0,1,0.067178,255.737,nan,29.38,"OMP_SCHEDULE=static",0
+2,247,pe24,build-gcc,24,micro_pack_omp,256,256,47,0.000225171,149.017,nan,23.28,"OMP_SCHEDULE=dynamic",-9
+2,247,p8,build-gcc,8,blocked_i_omp,2048,256,1,0.074533,230.500,nan,7.57,"OMP_SCHEDULE=static",-1
+2,248,p8,build-gcc,8,openblas,3000,0,1,0.0685508,787.737,nan,8.00,"-",0
+2,248,pe24,build-gcc,24,micro_pieces_omp,512,256,35,0.000508422,527.978,nan,23.48,"OMP_WAIT_POLICY=passive",14
+2,248,p8,build-p6-static,8,micro_pieces_omp,2048,256,3,0.0224301,765.928,nan,7.97,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",4
+2,248,pe24,build-gcc,24,micro_pieces_omp,1536,256,6,0.00719688,1007.069,nan,22.48,"OMP_WAIT_POLICY=passive",7
+2,248,p8,build-gcc,8,micro_pieces_omp,256,256,114,6.49173e-05,516.880,nan,7.62,"OMP_WAIT_POLICY=active",0
+2,248,pe24,build-gcc,24,openblas,1024,0,13,0.0033149,647.827,nan,24.00,"GEMM_BLAS_PIN=1",6
+2,248,p8,build-gcc,8,micro_pieces_omp,1536,256,5,0.00992366,730.351,nan,7.94,"OMP_WAIT_POLICY=passive",2
+2,248,all32,build-gcc,32,micro_jr_omp,256,256,27,0.000288896,116.147,nan,31.64,"OMP_SCHEDULE=dynamic",-10
+2,249,all32,build-gcc,32,micro_jr_omp,1536,256,4,0.0102047,710.235,nan,18.13,"OMP_SCHEDULE=dynamic",1
+2,249,all32,build-p6-static,32,micro_pieces_omp,4096,256,1,0.137407,1000.231,nan,31.91,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+2,250,pe24,build-p6-static,24,micro_pieces_omp,3000,256,1,0.0691414,781.008,nan,23.95,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+2,250,p8,build-gcc,8,openblas,512,0,74,0.000356715,752.520,nan,8.00,"GEMM_BLAS_PIN=1",20
+2,250,all32,build-gcc,32,micro_pack_omp,2048,256,3,0.0143372,1198.275,nan,29.80,"OMP_SCHEDULE=dynamic",-1
+2,251,p8,build-gcc,8,openblas,4096,0,1,0.163078,842.781,nan,8.00,"GEMM_BLAS_PIN=1",0
+2,252,p8,build-gcc,8,micro_pieces_omp,3000,256,1,0.0742999,726.784,nan,7.96,"OMP_WAIT_POLICY=passive",0
+2,252,pe24,build-p6-static,24,micro_pieces_omp,3000,256,1,0.0830137,650.495,nan,16.19,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",2
+2,253,all32,build-gcc,32,openblas,3000,0,1,0.0538589,1002.619,nan,32.00,"GEMM_BLAS_PIN=1",0
+2,253,pe24,build-gcc,24,micro_pack_omp,1536,256,6,0.007992,906.877,nan,21.61,"OMP_SCHEDULE=dynamic",0
+2,255,p8,build-gcc,8,blocked_ii_omp,2048,256,1,0.0583614,294.370,nan,7.94,"OMP_SCHEDULE=dynamic",9
+2,256,pe24,build-gcc,24,blocked_ii_omp,2048,256,1,0.175086,98.123,nan,6.96,"OMP_SCHEDULE=dynamic",0
+2,256,p8,build-p6-static,8,micro_pieces_omp,3000,256,1,0.0703531,767.557,nan,7.96,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+2,256,all32,build-gcc,32,micro_jr_omp,1024,256,7,0.0052242,411.065,nan,31.60,"OMP_SCHEDULE=dynamic",0
+2,256,all32,build-gcc,32,openblas,256,0,139,6.28993e-05,533.463,nan,32.00,"-",32
+2,256,pe24,build-gcc,24,micro_pack_omp,1024,256,14,0.00282943,758.980,nan,23.70,"OMP_SCHEDULE=dynamic",11
+2,256,p8,build-gcc,8,micro_pieces_omp,512,256,58,0.00041935,640.122,nan,7.91,"OMP_WAIT_POLICY=active",31
+2,257,pe24,build-p6-static,24,micro_pieces_omp,1536,256,5,0.00920387,787.468,nan,23.99,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",5
+2,257,all32,build-gcc,32,openblas,1024,0,20,0.00206414,1040.379,nan,32.00,"GEMM_BLAS_PIN=1",5
+2,257,pe24,build-p6-static,24,micro_pieces_omp,256,256,57,6.07283e-05,552.534,nan,25.38,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-7
+2,257,all32,build-gcc,32,micro_pieces_omp,1536,256,6,0.00640502,1131.574,nan,28.95,"OMP_WAIT_POLICY=passive",1
+2,257,pe24,build-gcc,24,micro_pieces_omp,3000,256,1,0.0492338,1096.808,nan,22.20,"OMP_WAIT_POLICY=passive",0
+2,257,all32,build-p6-static,32,micro_pieces_omp,1536,256,5,0.00778577,930.898,nan,23.63,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-2
+2,258,all32,build-p6-static,32,micro_pieces_omp,4096,256,1,0.161384,851.627,nan,22.44,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+2,259,all32,build-gcc,32,micro_jr_omp,4096,256,1,0.158757,865.721,nan,21.77,"OMP_SCHEDULE=dynamic",0
+2,260,p8,build-gcc,8,openblas,2048,0,3,0.0207441,828.180,nan,8.00,"GEMM_BLAS_PIN=1",1
+2,260,all32,build-gcc,32,micro_pieces_omp,256,256,28,0.000256798,130.665,nan,31.21,"OMP_WAIT_POLICY=passive",43
+2,260,pe24,build-gcc,24,ikj_omp,2048,0,1,0.0742454,231.393,nan,19.65,"OMP_SCHEDULE=static",3
+2,260,pe24,build-gcc,24,openblas,2048,0,3,0.0242306,709.014,nan,24.00,"-",5
+2,263,pe24,build-p6-static,24,micro_pieces_omp,4096,256,1,0.202091,680.084,nan,17.02,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+2,264,pe24,build-gcc,24,openblas,4096,0,1,0.16784,818.868,nan,24.00,"GEMM_BLAS_PIN=1",0
+2,264,all32,build-p6-static,32,micro_pieces_omp,1024,256,11,0.00304648,704.906,nan,31.46,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+2,267,pe24,build-gcc,24,micro_pieces_omp,3000,256,2,0.0455756,1184.845,nan,23.96,"OMP_WAIT_POLICY=active",2
+2,267,p8,build-gcc,8,micro_jr_omp,3000,256,1,0.0916259,589.353,nan,6.80,"OMP_SCHEDULE=dynamic",2
+2,267,pe24,build-p6-static,24,micro_pieces_omp,1024,256,12,0.00348188,616.760,nan,23.03,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",7
+2,268,pe24,build-gcc,24,blocked_i_omp,2048,256,1,0.0692188,248.197,nan,17.11,"OMP_SCHEDULE=static",0
+2,271,p8,build-gcc,8,micro_jr_omp,4096,256,1,0.231783,592.965,nan,6.69,"OMP_SCHEDULE=dynamic",1
+2,271,all32,build-gcc,32,micro_pieces_omp,1024,256,16,0.00187114,1147.689,nan,32.06,"OMP_WAIT_POLICY=active",5
+2,271,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0232027,740.427,nan,7.94,"OMP_WAIT_POLICY=active",5
+2,271,pe24,build-gcc,24,openblas,256,0,97,0.000166517,201.507,nan,24.00,"-",11
+2,271,all32,build-gcc,32,micro_pieces_omp,512,256,24,0.000575547,466.401,nan,31.43,"OMP_WAIT_POLICY=passive",5
+2,271,p8,build-gcc,8,micro_pack_omp,256,256,84,8.56766e-05,391.640,nan,7.73,"OMP_SCHEDULE=dynamic",20
+2,272,pe24,build-gcc,24,micro_jr_omp,1536,256,4,0.0111713,648.781,nan,18.35,"OMP_SCHEDULE=dynamic",7
+2,272,all32,build-gcc,32,blocked_i_omp,2048,256,1,0.0554825,309.645,nan,23.02,"OMP_SCHEDULE=static",1
+2,272,pe24,build-gcc,24,micro_pieces_omp,1536,256,7,0.00615245,1178.027,nan,23.96,"OMP_WAIT_POLICY=active",-5
+2,272,p8,build-p6-static,8,micro_pieces_omp,512,256,55,0.000442396,606.776,nan,8.16,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+2,273,p8,build-p6-static,8,micro_pieces_omp,3000,256,1,0.0732258,737.445,nan,7.65,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",2
+2,273,all32,build-gcc,32,openblas,256,0,80,6.35558e-05,527.952,nan,32.00,"GEMM_BLAS_PIN=1",10
+2,273,p8,build-gcc,8,micro_pack_omp,1536,256,5,0.0101751,712.304,nan,7.79,"OMP_SCHEDULE=dynamic",-3
+2,273,pe24,build-gcc,24,micro_pack_omp,2048,256,3,0.0170014,1010.499,nan,20.35,"OMP_SCHEDULE=dynamic",4
+2,273,pe24,build-gcc,24,openblas,1024,0,15,0.00337059,637.124,nan,24.00,"-",8
+2,273,all32,build-p6-static,32,micro_pieces_omp,1536,256,6,0.00703016,1030.952,nan,31.86,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+2,274,pe24,build-gcc,24,micro_pack_omp,3000,256,1,0.0487401,1107.918,nan,22.54,"OMP_SCHEDULE=dynamic",3
+2,274,all32,build-gcc,32,openblas,1024,0,22,0.00206784,1038.517,nan,32.00,"-",6
+2,274,p8,build-p6-static,8,micro_pieces_omp,1536,256,5,0.00995891,727.766,nan,7.75,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",3
+2,274,all32,build-p6-static,32,micro_pieces_omp,512,256,23,0.000655757,409.352,nan,31.48,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",24
+2,274,p8,build-p6-static,8,micro_pieces_omp,256,256,80,0.000100006,335.523,nan,7.59,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-40
+2,274,pe24,build-gcc,24,micro_pieces_omp,2048,256,4,0.0144835,1186.166,nan,24.03,"OMP_WAIT_POLICY=active",-3
+2,275,all32,build-gcc,32,micro_pieces_omp,3000,256,2,0.0430579,1254.125,nan,31.11,"OMP_WAIT_POLICY=passive",0
+2,275,p8,build-gcc,8,micro_jr_omp,512,256,38,0.000671118,399.982,nan,7.62,"OMP_SCHEDULE=dynamic",-6
+2,275,p8,build-gcc,8,micro_pieces_omp,3000,256,1,0.0736727,732.972,nan,8.03,"OMP_WAIT_POLICY=active",0
+2,276,all32,build-gcc,32,openblas,4096,0,1,0.119881,1146.466,nan,32.00,"GEMM_BLAS_PIN=1",0
+2,277,all32,build-p6-static,32,micro_pieces_omp,3000,256,1,0.0653124,826.796,nan,21.48,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+2,277,p8,build-gcc,8,openblas,1024,0,17,0.00265026,810.293,nan,8.00,"GEMM_BLAS_PIN=1",2
+2,277,all32,build-gcc,32,blocked_ii_omp,2048,256,1,0.107197,160.264,nan,7.93,"OMP_SCHEDULE=dynamic",0
+2,278,p8,build-gcc,8,micro_pieces_omp,4096,256,1,0.190299,722.225,nan,8.03,"OMP_WAIT_POLICY=active",0
+2,279,all32,build-gcc,32,micro_pack_omp,3000,256,1,0.0472523,1142.802,nan,28.86,"OMP_SCHEDULE=dynamic",0
+2,280,p8,build-gcc,8,openblas,4096,0,1,0.163114,842.594,nan,8.00,"-",0
+2,280,all32,build-gcc,32,blocked_ii_omp,2048,256,1,0.119175,144.156,nan,7.91,"OMP_SCHEDULE=static",1
+2,280,p8,build-gcc,8,micro_pieces_omp,1536,256,5,0.00972963,744.916,nan,8.05,"OMP_WAIT_POLICY=active",-1
+2,280,p8,build-gcc,8,openblas,1024,0,9,0.00529036,405.924,nan,7.00,"-",7
+2,281,p8,build-gcc,8,ikj_omp,2048,0,1,0.0943077,182.168,nan,7.55,"OMP_SCHEDULE=static",0
+2,281,pe24,build-gcc,24,ikj_omp,2048,0,1,0.0541333,317.362,nan,23.71,"OMP_SCHEDULE=dynamic",2
+2,281,all32,build-p6-static,32,micro_pieces_omp,256,256,29,0.000260204,128.954,nan,31.15,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+2,282,all32,build-gcc,32,micro_pack_omp,4096,256,1,0.129713,1059.561,nan,26.65,"OMP_SCHEDULE=dynamic",0
+2,282,p8,build-p6-static,8,micro_pieces_omp,2048,256,3,0.0226613,758.116,nan,7.86,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+2,282,all32,build-gcc,32,micro_pack_omp,256,256,29,0.000280695,119.540,nan,31.16,"OMP_SCHEDULE=dynamic",21
+2,282,pe24,build-gcc,24,micro_jr_omp,256,256,46,0.000201024,166.918,nan,23.24,"OMP_SCHEDULE=dynamic",25
+2,283,all32,build-gcc,32,micro_pieces_omp,4096,256,1,0.109357,1256.789,nan,31.90,"OMP_WAIT_POLICY=active",0
+2,284,pe24,build-gcc,24,micro_pieces_omp,4096,256,1,0.118323,1161.556,nan,23.20,"OMP_WAIT_POLICY=passive",0
+2,284,pe24,build-gcc,24,micro_jr_omp,3000,256,1,0.0641343,841.983,nan,17.22,"OMP_SCHEDULE=dynamic",1
+2,284,p8,build-gcc,8,micro_jr_omp,256,256,87,0.000128682,260.755,nan,7.41,"OMP_SCHEDULE=dynamic",14
+2,284,p8,build-gcc,8,micro_pieces_omp,256,256,106,9.01056e-05,372.390,nan,7.74,"OMP_WAIT_POLICY=passive",58
+2,285,all32,build-p6-static,32,micro_pieces_omp,3000,256,1,0.052273,1033.039,nan,31.84,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+2,285,pe24,build-p6-static,24,micro_pieces_omp,512,256,39,0.000380756,705.006,nan,24.23,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",6
+2,285,p8,build-gcc,8,micro_pack_omp,1024,256,14,0.00307086,699.310,nan,7.97,"OMP_SCHEDULE=dynamic",1
+2,285,all32,build-gcc,32,micro_pieces_omp,2048,256,3,0.0141312,1215.736,nan,30.47,"OMP_WAIT_POLICY=passive",2
+2,286,pe24,build-gcc,24,openblas,3000,0,1,0.0681094,792.842,nan,24.00,"GEMM_BLAS_PIN=1",0
+2,287,all32,build-gcc,32,micro_pieces_omp,4096,256,1,0.111186,1236.122,nan,30.69,"OMP_WAIT_POLICY=passive",2
+2,287,all32,build-gcc,32,micro_pieces_omp,1536,256,7,0.00590501,1227.391,nan,32.50,"OMP_WAIT_POLICY=active",0
+2,287,pe24,build-p6-static,24,micro_pieces_omp,2048,256,3,0.0216515,793.473,nan,24.02,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",4
+2,289,all32,build-gcc,32,micro_jr_omp,512,256,17,0.00118395,226.728,nan,31.23,"OMP_SCHEDULE=dynamic",17
+2,289,pe24,build-gcc,24,micro_pieces_omp,1024,256,17,0.00194014,1106.872,nan,24.01,"OMP_WAIT_POLICY=active",4
+2,290,all32,build-gcc,32,micro_pieces_omp,2048,256,4,0.0137985,1245.053,nan,31.89,"OMP_WAIT_POLICY=active",4
+2,290,all32,build-gcc,32,openblas,2048,0,4,0.014874,1155.027,nan,31.99,"GEMM_BLAS_PIN=1",0
+2,290,all32,build-gcc,32,micro_pack_omp,512,256,23,0.000641341,418.553,nan,31.35,"OMP_SCHEDULE=dynamic",3
+2,290,p8,build-p6-static,8,micro_pieces_omp,1536,256,5,0.00944862,767.071,nan,7.96,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",9
+2,290,p8,build-gcc,8,openblas,1536,0,6,0.00867698,835.286,nan,8.00,"GEMM_BLAS_PIN=1",1
+2,290,pe24,build-gcc,24,openblas,512,0,36,0.000672991,398.869,nan,24.00,"GEMM_BLAS_PIN=1",14
+2,290,p8,build-gcc,8,micro_pack_omp,2048,256,2,0.0240425,714.563,nan,7.90,"OMP_SCHEDULE=dynamic",0
+2,291,pe24,build-gcc,24,micro_jr_omp,4096,256,1,0.166056,827.667,nan,17.55,"OMP_SCHEDULE=dynamic",0
+2,291,p8,build-p6-static,8,micro_pieces_omp,256,256,119,6.76015e-05,496.356,nan,7.41,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-16
+2,292,p8,build-gcc,8,micro_pieces_omp,1024,256,14,0.00304245,705.841,nan,7.97,"OMP_WAIT_POLICY=passive",0
+2,292,pe24,build-gcc,24,openblas,256,0,42,0.000166313,201.755,nan,24.00,"GEMM_BLAS_PIN=1",-24
+2,292,pe24,build-gcc,24,blocked_ii_omp,2048,256,1,0.0653226,263.001,nan,7.80,"OMP_SCHEDULE=static",-1
+2,293,pe24,build-gcc,24,micro_pack_omp,4096,256,1,0.14563,943.754,nan,19.67,"OMP_SCHEDULE=dynamic",0
+2,293,pe24,build-gcc,24,openblas,1536,0,6,0.00835327,867.655,nan,24.00,"GEMM_BLAS_PIN=1",-5
+3,293,pe24,build-gcc,24,openblas,3000,0,1,0.0680809,793.174,nan,24.00,"GEMM_BLAS_PIN=1",0
+3,296,pe24,build-gcc,24,micro_pieces_omp,1536,256,6,0.00724498,1000.384,nan,22.35,"OMP_WAIT_POLICY=passive",-6
+3,296,pe24,build-p6-static,24,micro_pieces_omp,1024,256,14,0.00284486,754.866,nan,24.10,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",6
+3,296,all32,build-gcc,32,openblas,3000,0,1,0.0540287,999.469,nan,32.00,"-",0
+3,296,all32,build-gcc,32,ikj_omp,2048,0,1,0.0502246,342.061,nan,24.41,"OMP_SCHEDULE=static",1
+3,297,pe24,build-gcc,24,micro_jr_omp,512,256,27,0.000904167,296.887,nan,23.32,"OMP_SCHEDULE=dynamic",8
+3,297,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0165386,1038.777,nan,31.61,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",5
+3,297,p8,build-gcc,8,micro_pack_omp,3000,256,1,0.0799589,675.347,nan,7.73,"OMP_SCHEDULE=dynamic",0
+3,298,all32,build-gcc,32,openblas,4096,0,1,0.119855,1146.709,nan,32.00,"-",1
+3,298,pe24,build-gcc,24,openblas,512,0,61,0.000721599,372.001,nan,23.00,"-",12
+3,298,p8,build-gcc,8,micro_pieces_omp,256,256,121,6.52253e-05,514.439,nan,7.82,"OMP_WAIT_POLICY=active",-21
+3,298,p8,build-gcc,8,openblas,2048,0,3,0.0207408,828.315,nan,8.00,"GEMM_BLAS_PIN=1",-1
+3,299,all32,build-p6-static,32,micro_pieces_omp,4096,256,1,0.160343,857.154,nan,22.61,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+3,300,all32,build-gcc,32,openblas,1536,0,8,0.00648192,1118.151,nan,32.00,"GEMM_BLAS_PIN=1",6
+3,300,p8,build-gcc,8,openblas,1024,0,9,0.00529876,405.280,nan,7.00,"-",0
+3,300,p8,build-gcc,8,micro_pack_omp,1024,256,14,0.00308889,695.227,nan,7.96,"OMP_SCHEDULE=dynamic",10
+3,300,pe24,build-gcc,24,openblas,256,0,76,0.000165452,202.805,nan,24.00,"GEMM_BLAS_PIN=1",-1
+3,300,pe24,build-gcc,24,micro_pieces_omp,1536,256,7,0.00621607,1165.972,nan,24.26,"OMP_WAIT_POLICY=active",17
+3,300,pe24,build-gcc,24,openblas,2048,0,3,0.0242299,709.037,nan,24.00,"-",1
+3,302,all32,build-gcc,32,openblas,1024,0,16,0.00206373,1040.582,nan,32.00,"GEMM_BLAS_PIN=1",9
+3,303,p8,build-gcc,8,openblas,2048,0,3,0.0207275,828.845,nan,8.00,"-",7
+3,303,pe24,build-gcc,24,micro_pack_omp,2048,256,3,0.0170056,1010.251,nan,20.39,"OMP_SCHEDULE=dynamic",3
+3,303,p8,build-gcc,8,micro_jr_omp,512,256,42,0.000663314,404.689,nan,7.51,"OMP_SCHEDULE=dynamic",0
+3,303,p8,build-gcc,8,openblas,1536,0,6,0.00866687,836.260,nan,8.00,"GEMM_BLAS_PIN=1",3
+3,303,pe24,build-gcc,24,micro_pieces_omp,256,256,47,0.000204148,164.364,nan,23.24,"OMP_WAIT_POLICY=passive",21
+3,303,all32,build-gcc,32,micro_jr_omp,1024,256,7,0.0053839,398.871,nan,31.32,"OMP_SCHEDULE=dynamic",8
+3,303,pe24,build-gcc,24,micro_jr_omp,1024,256,9,0.00426336,503.706,nan,23.44,"OMP_SCHEDULE=dynamic",0
+3,304,all32,build-gcc,32,micro_jr_omp,1536,256,4,0.0102505,707.063,nan,17.98,"OMP_SCHEDULE=dynamic",-1
+3,304,pe24,build-gcc,24,blocked_i_omp,2048,256,1,0.0692152,248.209,nan,16.83,"OMP_SCHEDULE=static",0
+3,306,pe24,build-gcc,24,ikj_omp,2048,0,1,0.0561339,306.052,nan,23.67,"OMP_SCHEDULE=dynamic",-3
+3,307,pe24,build-p6-static,24,micro_pieces_omp,4096,256,1,0.178905,768.225,nan,23.88,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+3,308,pe24,build-gcc,24,openblas,4096,0,1,0.167802,819.052,nan,24.00,"GEMM_BLAS_PIN=1",1
+3,308,p8,build-gcc,8,micro_jr_omp,1024,256,10,0.00409788,524.047,nan,7.92,"OMP_SCHEDULE=dynamic",0
+3,309,p8,build-gcc,8,micro_pieces_omp,4096,256,1,0.187249,733.989,nan,7.94,"OMP_WAIT_POLICY=passive",0
+3,310,all32,build-p6-static,32,micro_pieces_omp,3000,256,1,0.0523951,1030.631,nan,31.76,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",3
+3,310,pe24,build-gcc,24,micro_pieces_omp,512,256,35,0.000501031,535.767,nan,23.48,"OMP_WAIT_POLICY=passive",10
+3,310,p8,build-gcc,8,micro_pieces_omp,1536,256,5,0.00991937,730.667,nan,7.94,"OMP_WAIT_POLICY=passive",6
+3,310,p8,build-gcc,8,openblas,1024,0,17,0.00265233,809.660,nan,8.00,"GEMM_BLAS_PIN=1",12
+3,310,pe24,build-p6-static,24,micro_pieces_omp,2048,256,2,0.0248951,690.091,nan,16.81,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",2
+3,310,pe24,build-gcc,24,openblas,1024,0,14,0.00338093,635.176,nan,23.08,"-",3
+3,313,p8,build-p6-static,8,micro_pieces_omp,2048,256,3,0.0222891,770.776,nan,8.01,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+3,313,all32,build-gcc,32,blocked_ii_omp,2048,256,1,0.105701,162.532,nan,7.98,"OMP_SCHEDULE=static",2
+3,313,p8,build-gcc,8,micro_pieces_omp,3000,256,1,0.0739629,730.096,nan,7.96,"OMP_WAIT_POLICY=passive",1
+3,313,all32,build-gcc,32,openblas,256,0,83,6.28357e-05,534.003,nan,31.98,"GEMM_BLAS_PIN=1",59
+3,314,pe24,build-gcc,24,micro_pack_omp,4096,256,1,0.147701,930.524,nan,19.56,"OMP_SCHEDULE=dynamic",0
+3,314,all32,build-gcc,32,micro_pack_omp,1024,256,11,0.0030524,703.540,nan,31.63,"OMP_SCHEDULE=dynamic",6
+3,315,all32,build-gcc,32,micro_pieces_omp,512,256,25,0.00056938,471.452,nan,31.43,"OMP_WAIT_POLICY=passive",11
+3,315,all32,build-gcc,32,micro_pieces_omp,4096,256,1,0.109404,1256.252,nan,31.88,"OMP_WAIT_POLICY=active",2
+3,316,pe24,build-gcc,24,micro_jr_omp,3000,256,1,0.0653844,825.885,nan,16.98,"OMP_SCHEDULE=dynamic",1
+3,316,pe24,build-p6-static,24,micro_pieces_omp,512,256,34,0.0006336,423.667,nan,23.63,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",26
+3,316,all32,build-gcc,32,micro_pieces_omp,256,256,28,0.000255017,131.577,nan,31.23,"OMP_WAIT_POLICY=passive",14
+3,316,p8,build-gcc,8,micro_pack_omp,2048,256,2,0.0243607,705.228,nan,7.84,"OMP_SCHEDULE=dynamic",0
+3,316,all32,build-gcc,32,openblas,2048,0,4,0.0149433,1149.672,nan,32.00,"-",-2
+3,316,pe24,build-gcc,24,micro_pieces_omp,256,256,57,6.17894e-05,543.045,nan,26.42,"OMP_WAIT_POLICY=active",-4
+3,317,all32,build-gcc,32,micro_pieces_omp,1024,256,12,0.00260031,825.855,nan,31.66,"OMP_WAIT_POLICY=passive",4
+3,317,all32,build-gcc,32,openblas,1536,0,7,0.00713724,1015.484,nan,31.00,"-",4
+3,319,all32,build-p6-static,32,micro_pieces_omp,1024,256,11,0.00305486,702.974,nan,31.68,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",6
+3,319,p8,build-p6-static,8,micro_pieces_omp,1536,256,5,0.0100096,724.081,nan,7.65,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-5
+3,320,pe24,build-p6-static,24,micro_pieces_omp,3000,256,1,0.0828245,651.981,nan,16.04,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+3,320,p8,build-gcc,8,blocked_ii_omp,2048,256,1,0.0643963,266.784,nan,7.81,"OMP_SCHEDULE=dynamic",6
+3,320,pe24,build-gcc,24,micro_pieces_omp,2048,256,3,0.0148215,1159.122,nan,23.13,"OMP_WAIT_POLICY=passive",2
+3,320,all32,build-gcc,32,blocked_i_omp,2048,256,1,0.0553131,310.593,nan,22.63,"OMP_SCHEDULE=static",0
+3,323,pe24,build-gcc,24,micro_pieces_omp,4096,256,1,0.118773,1157.157,nan,24.04,"OMP_WAIT_POLICY=active",0
+3,323,pe24,build-gcc,24,micro_jr_omp,1536,256,4,0.010967,660.869,nan,18.57,"OMP_SCHEDULE=dynamic",9
+3,324,pe24,build-gcc,24,micro_pieces_omp,3000,256,2,0.0458153,1178.646,nan,24.09,"OMP_WAIT_POLICY=active",0
+3,324,all32,build-gcc,32,micro_jr_omp,512,256,17,0.00116989,229.454,nan,31.18,"OMP_SCHEDULE=dynamic",2
+3,324,all32,build-gcc,32,micro_pieces_omp,2048,256,3,0.0140865,1219.596,nan,30.54,"OMP_WAIT_POLICY=passive",1
+3,324,p8,build-gcc,8,ikj_omp,2048,0,1,0.0958519,179.234,nan,7.98,"OMP_SCHEDULE=dynamic",0
+3,325,p8,build-gcc,8,blocked_i_omp,2048,256,1,0.0630044,272.677,nan,7.69,"OMP_SCHEDULE=static",2
+3,326,p8,build-p6-static,8,micro_pieces_omp,4096,256,1,0.18141,757.616,nan,7.88,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",2
+3,326,all32,build-gcc,32,micro_jr_omp,3000,256,1,0.0618316,873.340,nan,22.09,"OMP_SCHEDULE=dynamic",1
+3,326,all32,build-gcc,32,micro_pieces_omp,256,256,37,6.20758e-05,540.540,nan,27.59,"OMP_WAIT_POLICY=active",33
+3,326,pe24,build-p6-static,24,micro_pieces_omp,512,256,40,0.000380323,705.809,nan,23.68,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",4
+3,326,pe24,build-p6-static,24,micro_pieces_omp,256,256,49,0.000227682,147.374,nan,23.44,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",42
+3,327,all32,build-gcc,32,openblas,3000,0,1,0.0538437,1002.902,nan,32.00,"GEMM_BLAS_PIN=1",2
+3,327,pe24,build-p6-static,24,micro_pieces_omp,256,256,54,6.07425e-05,552.405,nan,27.29,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",33
+3,327,all32,build-gcc,32,openblas,512,0,78,0.000477538,562.124,nan,31.00,"-",-2
+3,327,pe24,build-gcc,24,openblas,2048,0,3,0.0239076,718.595,nan,24.00,"GEMM_BLAS_PIN=1",-1
+3,329,p8,build-p6-static,8,micro_pieces_omp,1024,256,14,0.00301751,711.673,nan,7.95,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",3
+3,330,p8,build-gcc,8,openblas,4096,0,1,0.163282,841.729,nan,8.00,"-",0
+3,330,p8,build-p6-static,8,micro_pieces_omp,512,256,52,0.000492689,544.838,nan,7.78,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+3,330,p8,build-p6-static,8,micro_pieces_omp,512,256,59,0.00040889,656.498,nan,7.96,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",17
+3,331,all32,build-gcc,32,micro_pack_omp,2048,256,3,0.014325,1199.290,nan,29.77,"OMP_SCHEDULE=dynamic",1
+3,331,pe24,build-gcc,24,blocked_ii_omp,2048,256,1,0.068685,250.126,nan,7.73,"OMP_SCHEDULE=static",1
+3,331,p8,build-gcc,8,blocked_i_omp,2048,256,1,0.0727591,236.120,nan,7.73,"OMP_SCHEDULE=dynamic",1
+3,331,pe24,build-gcc,24,micro_pieces_omp,2048,256,4,0.0144562,1188.407,nan,24.07,"OMP_WAIT_POLICY=active",0
+3,332,p8,build-gcc,8,micro_pieces_omp,1024,256,15,0.00297092,722.835,nan,7.91,"OMP_WAIT_POLICY=active",0
+3,332,p8,build-gcc,8,ikj_omp,2048,0,1,0.0937147,183.321,nan,7.53,"OMP_SCHEDULE=static",2
+3,332,pe24,build-p6-static,24,micro_pieces_omp,1536,256,5,0.00921155,786.812,nan,23.97,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-7
+3,333,all32,build-gcc,32,micro_pieces_omp,3000,256,2,0.0433741,1244.984,nan,30.89,"OMP_WAIT_POLICY=passive",0
+3,333,all32,build-gcc,32,micro_pack_omp,1536,256,5,0.00737152,983.210,nan,24.83,"OMP_SCHEDULE=dynamic",1
+3,333,p8,build-gcc,8,micro_pack_omp,1536,256,5,0.0100981,717.735,nan,7.88,"OMP_SCHEDULE=dynamic",0
+3,333,p8,build-gcc,8,micro_jr_omp,1536,256,4,0.0125733,576.438,nan,6.97,"OMP_SCHEDULE=dynamic",0
+3,334,pe24,build-gcc,24,openblas,4096,0,1,0.167846,818.838,nan,24.00,"-",0
+3,334,p8,build-gcc,8,micro_jr_omp,2048,256,2,0.0287221,598.142,nan,6.51,"OMP_SCHEDULE=dynamic",-1
+3,335,all32,build-gcc,32,micro_jr_omp,2048,256,3,0.020909,821.649,nan,21.10,"OMP_SCHEDULE=dynamic",0
+3,335,all32,build-gcc,32,micro_pieces_omp,1024,256,16,0.00186531,1151.273,nan,32.16,"OMP_WAIT_POLICY=active",-2
+3,336,p8,build-gcc,8,micro_pieces_omp,4096,256,1,0.19,723.363,nan,8.00,"OMP_WAIT_POLICY=active",1
+3,336,p8,build-p6-static,8,micro_pieces_omp,1024,256,15,0.00288373,744.689,nan,7.96,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",8
+3,336,all32,build-p6-static,32,micro_pieces_omp,256,256,39,6.02789e-05,556.653,nan,26.94,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",16
+3,336,all32,build-gcc,32,openblas,1024,0,23,0.00206482,1040.035,nan,32.00,"-",8
+3,336,p8,build-gcc,8,openblas,512,0,67,0.000357631,750.593,nan,8.00,"-",2
+3,336,all32,build-gcc,32,micro_jr_omp,256,256,28,0.000301094,111.442,nan,31.17,"OMP_SCHEDULE=dynamic",0
+3,336,p8,build-gcc,8,openblas,512,0,75,0.000356848,752.240,nan,8.00,"GEMM_BLAS_PIN=1",23
+3,336,all32,build-p6-static,32,micro_pieces_omp,1024,256,14,0.00215756,995.330,nan,31.79,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",5
+3,336,p8,build-gcc,8,micro_pieces_omp,512,256,58,0.000434687,617.538,nan,7.93,"OMP_WAIT_POLICY=passive",0
+3,337,p8,build-gcc,8,openblas,3000,0,1,0.0685321,787.951,nan,8.00,"GEMM_BLAS_PIN=1",1
+3,337,pe24,build-gcc,24,openblas,1536,0,6,0.00835406,867.573,nan,24.00,"GEMM_BLAS_PIN=1",4
+3,338,p8,build-p6-static,8,micro_pieces_omp,4096,256,1,0.181981,755.239,nan,7.96,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+3,338,p8,build-p6-static,8,micro_pieces_omp,2048,256,3,0.0226644,758.013,nan,7.88,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",2
+3,338,pe24,build-gcc,24,blocked_ii_omp,2048,256,1,0.0711875,241.333,nan,7.72,"OMP_SCHEDULE=dynamic",2
+3,339,all32,build-gcc,32,micro_pieces_omp,2048,256,4,0.0137588,1248.649,nan,31.98,"OMP_WAIT_POLICY=active",1
+3,339,pe24,build-p6-static,24,micro_pieces_omp,2048,256,3,0.0216275,794.352,nan,24.04,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+3,339,all32,build-gcc,32,micro_pack_omp,256,256,28,0.000279681,119.974,nan,31.14,"OMP_SCHEDULE=dynamic",36
+3,339,all32,build-p6-static,32,micro_pieces_omp,256,256,30,0.000256379,130.878,nan,31.14,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",6
+3,340,all32,build-gcc,32,openblas,4096,0,1,0.119963,1145.678,nan,31.99,"GEMM_BLAS_PIN=1",0
+3,340,all32,build-gcc,32,micro_pieces_omp,3000,256,2,0.0423975,1273.661,nan,31.71,"OMP_WAIT_POLICY=active",4
+3,341,all32,build-p6-static,32,micro_pieces_omp,4096,256,1,0.137918,996.529,nan,31.79,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+3,341,pe24,build-gcc,24,openblas,512,0,31,0.000677291,396.337,nan,24.00,"GEMM_BLAS_PIN=1",5
+3,342,all32,build-gcc,32,blocked_ii_omp,2048,256,1,0.175261,98.024,nan,6.73,"OMP_SCHEDULE=dynamic",0
+3,342,p8,build-gcc,8,micro_pieces_omp,1536,256,5,0.00965596,750.599,nan,7.96,"OMP_WAIT_POLICY=active",1
+3,343,p8,build-gcc,8,micro_jr_omp,4096,256,1,0.230291,596.806,nan,6.69,"OMP_SCHEDULE=dynamic",0
+3,343,all32,build-p6-static,32,micro_pieces_omp,512,256,22,0.000655018,409.814,nan,31.45,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",20
+3,343,all32,build-gcc,32,ikj_omp,2048,0,1,0.0578067,297.195,nan,31.64,"OMP_SCHEDULE=dynamic",3
+3,343,p8,build-gcc,8,openblas,256,0,169,5.14549e-05,652.113,nan,8.00,"GEMM_BLAS_PIN=1",-5
+3,344,all32,build-p6-static,32,micro_pieces_omp,1536,256,6,0.00704005,1029.504,nan,31.82,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",7
+3,345,all32,build-gcc,32,micro_pack_omp,4096,256,1,0.135521,1014.150,nan,25.52,"OMP_SCHEDULE=dynamic",1
+3,345,p8,build-gcc,8,micro_pieces_omp,256,256,90,8.78857e-05,381.796,nan,7.74,"OMP_WAIT_POLICY=passive",56
+3,345,p8,build-p6-static,8,micro_pieces_omp,1536,256,5,0.00950423,762.583,nan,8.07,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",4
+3,346,pe24,build-p6-static,24,micro_pieces_omp,4096,256,1,0.199936,687.416,nan,17.16,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+3,346,p8,build-p6-static,8,micro_pieces_omp,3000,256,1,0.0701897,769.344,nan,7.98,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",4
+3,346,all32,build-gcc,32,openblas,512,0,63,0.00026215,1023.977,nan,32.00,"GEMM_BLAS_PIN=1",-6
+3,346,pe24,build-gcc,24,micro_pieces_omp,512,256,42,0.000289543,927.101,nan,23.56,"OMP_WAIT_POLICY=active",4
+3,346,pe24,build-p6-static,24,micro_pieces_omp,1536,256,5,0.0106482,680.653,nan,19.18,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",2
+3,347,p8,build-p6-static,8,micro_pieces_omp,256,256,122,6.88998e-05,487.003,nan,8.12,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",10
+3,347,pe24,build-gcc,24,micro_pack_omp,1536,256,6,0.00801301,904.499,nan,21.64,"OMP_SCHEDULE=dynamic",6
+3,347,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0171355,1002.591,nan,25.31,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+3,349,p8,build-gcc,8,micro_pieces_omp,1024,256,14,0.00305498,702.945,nan,7.97,"OMP_WAIT_POLICY=passive",-1
+3,349,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0233681,735.183,nan,7.92,"OMP_WAIT_POLICY=passive",2
+3,350,pe24,build-gcc,24,openblas,3000,0,1,0.068207,791.708,nan,24.00,"-",2
+3,350,pe24,build-p6-static,24,micro_pieces_omp,1024,256,12,0.00346542,619.689,nan,23.11,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-1
+3,351,p8,build-gcc,8,micro_pack_omp,4096,256,1,0.203285,676.090,nan,7.59,"OMP_SCHEDULE=dynamic",0
+3,351,pe24,build-gcc,24,openblas,1536,0,6,0.00838498,864.374,nan,24.00,"-",4
+3,352,pe24,build-gcc,24,micro_pieces_omp,4096,256,1,0.118372,1161.073,nan,23.24,"OMP_WAIT_POLICY=passive",1
+3,352,pe24,build-gcc,24,micro_pack_omp,256,256,48,0.000225105,149.062,nan,23.24,"OMP_SCHEDULE=dynamic",7
+3,353,pe24,build-gcc,24,micro_jr_omp,4096,256,1,0.164925,833.340,nan,17.44,"OMP_SCHEDULE=dynamic",1
+3,353,pe24,build-gcc,24,micro_pieces_omp,1024,256,17,0.00194095,1106.410,nan,24.00,"OMP_WAIT_POLICY=active",-8
+3,353,all32,build-gcc,32,micro_pieces_omp,1536,256,7,0.00593973,1220.216,nan,31.56,"OMP_WAIT_POLICY=active",-3
+3,353,all32,build-gcc,32,blocked_i_omp,2048,256,1,0.0474832,361.809,nan,26.20,"OMP_SCHEDULE=dynamic",3
+3,356,all32,build-p6-static,32,micro_pieces_omp,1536,256,5,0.00779906,929.311,nan,23.54,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-1
+3,356,pe24,build-gcc,24,micro_pieces_omp,3000,256,1,0.0476553,1133.138,nan,22.96,"OMP_WAIT_POLICY=passive",0
+3,356,p8,build-gcc,8,blocked_ii_omp,2048,256,1,0.0582471,294.948,nan,7.93,"OMP_SCHEDULE=static",1
+3,357,p8,build-p6-static,8,micro_pieces_omp,3000,256,1,0.0717772,752.328,nan,7.77,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+3,357,p8,build-gcc,8,openblas,1536,0,6,0.00870198,832.886,nan,8.00,"-",6
+3,358,all32,build-gcc,32,micro_pieces_omp,4096,256,1,0.11123,1235.629,nan,30.66,"OMP_WAIT_POLICY=passive",0
+3,358,p8,build-gcc,8,openblas,256,0,147,9.70575e-05,345.717,nan,7.00,"-",31
+3,358,pe24,build-gcc,24,micro_jr_omp,256,256,43,0.00019385,173.095,nan,23.25,"OMP_SCHEDULE=dynamic",26
+3,358,p8,build-gcc,8,micro_pieces_omp,512,256,58,0.000418497,641.428,nan,7.92,"OMP_WAIT_POLICY=active",3
+3,358,all32,build-gcc,32,openblas,256,0,261,6.71262e-05,499.871,nan,31.00,"-",41
+3,358,all32,build-gcc,32,micro_pieces_omp,512,256,31,0.000271181,989.876,nan,30.50,"OMP_WAIT_POLICY=active",-3
+3,358,p8,build-p6-static,8,micro_pieces_omp,256,256,110,0.000100024,335.465,nan,7.60,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",15
+3,358,p8,build-gcc,8,micro_pack_omp,512,256,51,0.000439316,611.030,nan,7.94,"OMP_SCHEDULE=dynamic",-1
+3,358,pe24,build-gcc,24,openblas,1024,0,14,0.00331316,648.167,nan,24.00,"GEMM_BLAS_PIN=1",1
+3,359,p8,build-gcc,8,micro_jr_omp,3000,256,1,0.0918231,588.087,nan,6.78,"OMP_SCHEDULE=dynamic",0
+3,359,p8,build-gcc,8,openblas,3000,0,1,0.0683487,790.066,nan,8.00,"-",2
+3,360,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0232173,739.959,nan,7.93,"OMP_WAIT_POLICY=active",1
+3,360,pe24,build-p6-static,24,micro_pieces_omp,3000,256,1,0.0692081,780.255,nan,23.93,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",3
+3,360,all32,build-gcc,32,micro_pack_omp,512,256,24,0.000649267,413.444,nan,31.46,"OMP_SCHEDULE=dynamic",12
+3,360,p8,build-gcc,8,micro_pack_omp,256,256,109,8.70917e-05,385.277,nan,7.74,"OMP_SCHEDULE=dynamic",-19
+3,360,all32,build-p6-static,32,micro_pieces_omp,512,256,31,0.000301819,889.391,nan,30.80,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",32
+3,361,all32,build-gcc,32,micro_jr_omp,4096,256,1,0.159962,859.197,nan,21.66,"OMP_SCHEDULE=dynamic",0
+3,361,pe24,build-gcc,24,micro_jr_omp,2048,256,2,0.0228715,751.146,nan,15.40,"OMP_SCHEDULE=dynamic",0
+3,362,pe24,build-gcc,24,ikj_omp,2048,0,1,0.0975874,176.046,nan,19.84,"OMP_SCHEDULE=static",3
+3,362,pe24,build-gcc,24,micro_pack_omp,3000,256,1,0.0494568,1091.863,nan,22.25,"OMP_SCHEDULE=dynamic",0
+3,362,all32,build-gcc,32,micro_pieces_omp,1536,256,6,0.00642216,1128.554,nan,29.17,"OMP_WAIT_POLICY=passive",1
+3,362,pe24,build-gcc,24,micro_pack_omp,512,256,34,0.000542968,494.385,nan,23.41,"OMP_SCHEDULE=dynamic",17
+3,362,p8,build-gcc,8,micro_jr_omp,256,256,80,0.000127456,263.262,nan,7.44,"OMP_SCHEDULE=dynamic",29
+3,363,p8,build-gcc,8,micro_pieces_omp,3000,256,1,0.0740379,729.356,nan,8.00,"OMP_WAIT_POLICY=active",0
+3,363,all32,build-p6-static,32,micro_pieces_omp,3000,256,1,0.0646268,835.566,nan,21.73,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+3,363,pe24,build-gcc,24,openblas,256,0,136,0.000166828,201.132,nan,23.00,"-",25
+3,363,pe24,build-gcc,24,micro_pieces_omp,1024,256,14,0.00251091,855.262,nan,23.72,"OMP_WAIT_POLICY=passive",4
+3,364,all32,build-gcc,32,openblas,2048,0,4,0.0148631,1155.876,nan,32.00,"GEMM_BLAS_PIN=1",0
+3,366,pe24,build-gcc,24,blocked_i_omp,2048,256,1,0.0479943,357.956,nan,20.37,"OMP_SCHEDULE=dynamic",-4
+3,366,all32,build-gcc,32,micro_pack_omp,3000,256,1,0.0475018,1136.798,nan,28.72,"OMP_SCHEDULE=dynamic",0
+3,367,pe24,build-gcc,24,micro_pack_omp,1024,256,14,0.00281167,763.776,nan,23.75,"OMP_SCHEDULE=dynamic",18
+3,367,p8,build-gcc,8,openblas,4096,0,1,0.163804,839.043,nan,8.00,"GEMM_BLAS_PIN=1",0
+4,368,p8,build-gcc,8,openblas,1536,0,6,0.00871607,831.540,nan,8.00,"GEMM_BLAS_PIN=1",7
+4,368,all32,build-gcc,32,blocked_ii_omp,2048,256,1,0.151918,113.086,nan,7.50,"OMP_SCHEDULE=dynamic",1
+4,368,all32,build-gcc,32,openblas,512,0,74,0.000322958,831.177,nan,31.00,"-",19
+4,368,all32,build-gcc,32,micro_pack_omp,512,256,23,0.000639749,419.595,nan,31.37,"OMP_SCHEDULE=dynamic",13
+4,368,all32,build-p6-static,32,micro_pieces_omp,256,256,39,6.07608e-05,552.238,nan,26.66,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",22
+4,369,pe24,build-gcc,24,blocked_i_omp,2048,256,1,0.0696874,246.528,nan,17.05,"OMP_SCHEDULE=static",1
+4,371,pe24,build-gcc,24,openblas,2048,0,3,0.0242396,708.753,nan,24.00,"-",2
+4,371,all32,build-p6-static,32,micro_pieces_omp,1536,256,5,0.00780364,928.766,nan,23.67,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",3
+4,373,all32,build-gcc,32,micro_jr_omp,1536,256,4,0.0102256,708.786,nan,18.15,"OMP_SCHEDULE=dynamic",2
+4,374,p8,build-gcc,8,openblas,3000,0,1,0.068333,790.248,nan,8.00,"-",0
+4,374,p8,build-p6-static,8,micro_pieces_omp,1024,256,15,0.00287841,746.067,nan,7.97,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",4
+4,374,p8,build-p6-static,8,micro_pieces_omp,256,256,90,0.000102628,326.950,nan,7.68,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",9
+4,374,p8,build-gcc,8,micro_pieces_omp,512,256,57,0.000442976,605.982,nan,7.93,"OMP_WAIT_POLICY=active",17
+4,374,p8,build-p6-static,8,micro_pieces_omp,512,256,56,0.000423277,634.183,nan,7.79,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",18
+4,374,p8,build-gcc,8,openblas,256,0,157,9.57726e-05,350.355,nan,7.02,"-",14
+4,374,p8,build-gcc,8,micro_pack_omp,512,256,50,0.000459063,584.747,nan,7.91,"OMP_SCHEDULE=dynamic",3
+4,375,p8,build-p6-static,8,micro_pieces_omp,3000,256,1,0.072227,747.643,nan,7.75,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+4,375,all32,build-p6-static,32,micro_pieces_omp,3000,256,1,0.0635709,849.446,nan,22.00,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+4,375,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0165509,1038.000,nan,32.22,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+4,375,pe24,build-gcc,24,openblas,1024,0,15,0.0033775,635.820,nan,23.00,"-",8
+4,376,all32,build-gcc,32,ikj_omp,2048,0,2,0.045615,376.628,nan,31.58,"OMP_SCHEDULE=dynamic",0
+4,376,p8,build-gcc,8,blocked_ii_omp,2048,256,1,0.0572734,299.962,nan,7.96,"OMP_SCHEDULE=static",1
+4,377,p8,build-gcc,8,micro_pieces_omp,4096,256,1,0.186509,736.902,nan,8.02,"OMP_WAIT_POLICY=active",0
+4,377,all32,build-gcc,32,micro_pieces_omp,1024,256,15,0.00186953,1148.676,nan,31.95,"OMP_WAIT_POLICY=active",2
+4,378,pe24,build-gcc,24,micro_pieces_omp,3000,256,1,0.0467805,1154.327,nan,23.42,"OMP_WAIT_POLICY=passive",0
+4,378,pe24,build-gcc,24,micro_pieces_omp,1536,256,7,0.00615207,1178.100,nan,23.97,"OMP_WAIT_POLICY=active",7
+4,378,pe24,build-gcc,24,micro_jr_omp,2048,256,2,0.0234369,733.028,nan,15.53,"OMP_SCHEDULE=dynamic",0
+4,378,p8,build-p6-static,8,micro_pieces_omp,2048,256,3,0.0224344,765.784,nan,7.97,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",1
+4,378,pe24,build-gcc,24,micro_pack_omp,2048,256,3,0.0172684,994.876,nan,20.08,"OMP_SCHEDULE=dynamic",-1
+4,379,p8,build-gcc,8,openblas,2048,0,3,0.0208052,825.747,nan,8.00,"-",2
+4,379,pe24,build-gcc,24,micro_pieces_omp,256,256,54,6.25576e-05,536.377,nan,25.69,"OMP_WAIT_POLICY=active",-4
+4,379,pe24,build-p6-static,24,micro_pieces_omp,1024,256,14,0.0028027,766.221,nan,23.86,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",5
+4,379,pe24,build-gcc,24,micro_pieces_omp,512,256,35,0.000509205,527.166,nan,23.47,"OMP_WAIT_POLICY=passive",-23
+4,380,all32,build-gcc,32,openblas,4096,0,1,0.119936,1145.936,nan,32.00,"-",0
+4,381,all32,build-gcc,32,micro_jr_omp,4096,256,1,0.16052,856.213,nan,21.61,"OMP_SCHEDULE=dynamic",0
+4,381,p8,build-gcc,8,ikj_omp,2048,0,1,0.149487,114.925,nan,7.99,"OMP_SCHEDULE=static",0
+4,381,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0236029,727.872,nan,8.02,"OMP_WAIT_POLICY=active",-1
+4,381,p8,build-gcc,8,micro_pack_omp,1024,256,14,0.00314293,683.274,nan,7.97,"OMP_SCHEDULE=dynamic",0
+4,382,pe24,build-gcc,24,blocked_ii_omp,2048,256,1,0.175593,97.839,nan,5.49,"OMP_SCHEDULE=dynamic",2
+4,383,pe24,build-gcc,24,openblas,4096,0,1,0.167809,819.018,nan,24.00,"GEMM_BLAS_PIN=1",0
+4,383,all32,build-gcc,32,micro_pack_omp,1024,256,11,0.00304492,705.268,nan,31.50,"OMP_SCHEDULE=dynamic",2
+4,383,pe24,build-gcc,24,openblas,2048,0,3,0.023938,717.683,nan,24.00,"GEMM_BLAS_PIN=1",3
+4,386,pe24,build-gcc,24,micro_pieces_omp,4096,256,1,0.118312,1161.670,nan,23.94,"OMP_WAIT_POLICY=active",0
+4,386,pe24,build-p6-static,24,micro_pieces_omp,1536,256,5,0.0107325,675.307,nan,19.20,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+4,389,p8,build-gcc,8,blocked_i_omp,2048,256,1,0.0707803,242.721,nan,7.75,"OMP_SCHEDULE=dynamic",2
+4,389,all32,build-gcc,32,ikj_omp,2048,0,1,0.0520078,330.333,nan,24.74,"OMP_SCHEDULE=static",5
+4,390,pe24,build-gcc,24,micro_jr_omp,4096,256,1,0.165639,829.748,nan,17.36,"OMP_SCHEDULE=dynamic",0
+4,390,all32,build-gcc,32,micro_pieces_omp,512,256,25,0.000570185,470.787,nan,31.42,"OMP_WAIT_POLICY=passive",4
+4,390,pe24,build-gcc,24,micro_pieces_omp,2048,256,3,0.0148096,1160.047,nan,23.13,"OMP_WAIT_POLICY=passive",3
+4,390,pe24,build-p6-static,24,micro_pieces_omp,256,256,45,0.000216732,154.820,nan,22.56,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",37
+4,390,p8,build-gcc,8,micro_pieces_omp,1536,256,5,0.00993197,729.740,nan,7.94,"OMP_WAIT_POLICY=passive",7
+4,391,all32,build-p6-static,32,micro_pieces_omp,4096,256,1,0.161383,851.630,nan,22.42,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+4,392,pe24,build-gcc,24,openblas,3000,0,1,0.0682245,791.504,nan,24.00,"-",0
+4,392,p8,build-p6-static,8,micro_pieces_omp,1536,256,5,0.00952937,760.570,nan,8.05,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",3
+4,392,p8,build-gcc,8,micro_jr_omp,512,256,37,0.000676681,396.694,nan,7.91,"OMP_SCHEDULE=dynamic",5
+4,392,p8,build-gcc,8,micro_pieces_omp,256,256,127,6.4681e-05,518.768,nan,7.52,"OMP_WAIT_POLICY=active",47
+4,392,all32,build-gcc,32,micro_jr_omp,1024,256,8,0.00530823,404.558,nan,31.66,"OMP_SCHEDULE=dynamic",10
+4,393,pe24,build-p6-static,24,micro_pieces_omp,3000,256,1,0.0694304,777.757,nan,23.86,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+4,393,pe24,build-gcc,24,openblas,3000,0,1,0.0680622,793.392,nan,24.00,"GEMM_BLAS_PIN=1",2
+4,393,all32,build-gcc,32,micro_pack_omp,1536,256,5,0.00741079,978.000,nan,24.64,"OMP_SCHEDULE=dynamic",1
+4,395,pe24,build-p6-static,24,micro_pieces_omp,2048,256,2,0.0249787,687.781,nan,16.77,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",3
+4,396,pe24,build-p6-static,24,micro_pieces_omp,4096,256,1,0.179197,766.972,nan,23.97,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+4,397,p8,build-gcc,8,micro_pack_omp,1536,256,5,0.0101596,713.388,nan,7.85,"OMP_SCHEDULE=dynamic",3
+4,397,p8,build-p6-static,8,micro_pieces_omp,2048,256,3,0.0225529,761.760,nan,7.89,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",7
+4,397,all32,build-gcc,32,micro_jr_omp,256,256,27,0.000288268,116.400,nan,31.65,"OMP_SCHEDULE=dynamic",32
+4,397,p8,build-gcc,8,openblas,1536,0,6,0.00871487,831.654,nan,8.00,"-",0
+4,398,pe24,build-p6-static,24,micro_pieces_omp,4096,256,1,0.202531,678.607,nan,16.99,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+4,398,p8,build-gcc,8,micro_jr_omp,256,256,89,0.000125972,266.364,nan,7.44,"OMP_SCHEDULE=dynamic",16
+4,399,p8,build-gcc,8,micro_jr_omp,3000,256,1,0.0917841,588.337,nan,6.77,"OMP_SCHEDULE=dynamic",1
+4,399,p8,build-gcc,8,blocked_i_omp,2048,256,1,0.0638561,269.040,nan,7.68,"OMP_SCHEDULE=static",1
+4,399,pe24,build-gcc,24,micro_pieces_omp,1024,256,17,0.00194386,1104.751,nan,23.97,"OMP_WAIT_POLICY=active",11
+4,399,all32,build-gcc,32,micro_jr_omp,3000,256,1,0.0620354,870.471,nan,22.14,"OMP_SCHEDULE=dynamic",3
+4,400,p8,build-gcc,8,openblas,4096,0,1,0.163269,841.793,nan,8.00,"-",1
+4,401,p8,build-gcc,8,micro_pieces_omp,1536,256,5,0.00976131,742.499,nan,8.03,"OMP_WAIT_POLICY=active",3
+4,401,pe24,build-gcc,24,micro_pieces_omp,1536,256,6,0.00724401,1000.517,nan,22.41,"OMP_WAIT_POLICY=passive",-1
+4,402,all32,build-gcc,32,micro_pieces_omp,4096,256,1,0.109333,1257.066,nan,31.90,"OMP_WAIT_POLICY=active",1
+4,402,pe24,build-gcc,24,micro_jr_omp,1024,256,9,0.00428517,501.143,nan,23.46,"OMP_SCHEDULE=dynamic",-5
+4,403,pe24,build-gcc,24,micro_pack_omp,4096,256,1,0.145423,945.101,nan,19.75,"OMP_SCHEDULE=dynamic",0
+4,403,all32,build-gcc,32,micro_pieces_omp,3000,256,2,0.0439424,1228.882,nan,30.49,"OMP_WAIT_POLICY=passive",0
+4,404,all32,build-gcc,32,openblas,3000,0,1,0.054126,997.672,nan,32.00,"-",0
+4,404,all32,build-gcc,32,micro_pack_omp,3000,256,1,0.04773,1131.364,nan,28.68,"OMP_SCHEDULE=dynamic",0
+4,404,pe24,build-gcc,24,openblas,512,0,41,0.000672756,399.008,nan,24.00,"GEMM_BLAS_PIN=1",-7
+4,404,all32,build-gcc,32,blocked_ii_omp,2048,256,1,0.120111,143.033,nan,7.61,"OMP_SCHEDULE=static",0
+4,405,pe24,build-gcc,24,micro_jr_omp,3000,256,1,0.0654915,824.534,nan,16.99,"OMP_SCHEDULE=dynamic",3
+4,405,all32,build-gcc,32,openblas,512,0,45,0.00026386,1017.341,nan,32.00,"GEMM_BLAS_PIN=1",8
+4,406,p8,build-p6-static,8,micro_pieces_omp,4096,256,1,0.180579,761.101,nan,8.02,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",1
+4,406,p8,build-gcc,8,micro_pieces_omp,256,256,104,8.84852e-05,379.210,nan,7.49,"OMP_WAIT_POLICY=passive",0
+4,406,pe24,build-gcc,24,blocked_ii_omp,2048,256,1,0.0715881,239.982,nan,7.67,"OMP_SCHEDULE=static",0
+4,407,all32,build-gcc,32,blocked_i_omp,2048,256,1,0.0489275,351.129,nan,26.31,"OMP_SCHEDULE=dynamic",-1
+4,407,all32,build-gcc,32,micro_pack_omp,256,256,29,0.000283715,118.268,nan,31.13,"OMP_SCHEDULE=dynamic",3
+4,407,p8,build-p6-static,8,micro_pieces_omp,1536,256,5,0.00997743,726.415,nan,7.72,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",6
+4,407,pe24,build-p6-static,24,micro_pieces_omp,256,256,56,6.01182e-05,558.141,nan,20.94,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",54
+4,408,all32,build-gcc,32,openblas,4096,0,1,0.119906,1146.222,nan,32.00,"GEMM_BLAS_PIN=1",1
+4,409,pe24,build-gcc,24,openblas,4096,0,1,0.167844,818.847,nan,24.00,"-",0
+4,411,all32,build-gcc,32,openblas,1024,0,21,0.00206526,1039.813,nan,32.00,"-",7
+4,411,p8,build-gcc,8,openblas,512,0,67,0.000356347,753.299,nan,8.00,"-",22
+4,411,pe24,build-gcc,24,ikj_omp,2048,0,1,0.0731858,234.743,nan,19.61,"OMP_SCHEDULE=static",4
+4,411,pe24,build-gcc,24,ikj_omp,2048,0,1,0.0646679,265.663,nan,23.73,"OMP_SCHEDULE=dynamic",3
+4,412,p8,build-gcc,8,ikj_omp,2048,0,1,0.0909753,188.841,nan,7.98,"OMP_SCHEDULE=dynamic",27
+4,412,pe24,build-gcc,24,openblas,256,0,55,0.000166294,201.778,nan,24.00,"GEMM_BLAS_PIN=1",143
+4,412,p8,build-gcc,8,openblas,1024,0,17,0.00268388,800.142,nan,8.00,"GEMM_BLAS_PIN=1",92
+4,412,p8,build-gcc,8,openblas,512,0,74,0.000358203,749.394,nan,8.00,"GEMM_BLAS_PIN=1",27
+4,413,all32,build-gcc,32,openblas,3000,0,1,0.053893,1001.986,nan,32.00,"GEMM_BLAS_PIN=1",2
+4,413,all32,build-p6-static,32,micro_pieces_omp,1024,256,14,0.00218148,984.418,nan,32.45,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",9
+4,413,pe24,build-gcc,24,openblas,1536,0,6,0.00835179,867.808,nan,24.00,"GEMM_BLAS_PIN=1",9
+4,415,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0231717,741.415,nan,7.94,"OMP_WAIT_POLICY=passive",2
+4,415,all32,build-gcc,32,micro_pieces_omp,1536,256,6,0.00646231,1121.544,nan,28.77,"OMP_WAIT_POLICY=passive",3
+4,415,all32,build-gcc,32,openblas,256,0,76,6.31196e-05,531.600,nan,32.01,"GEMM_BLAS_PIN=1",81
+4,416,p8,build-gcc,8,micro_pieces_omp,3000,256,1,0.0740524,729.213,nan,7.95,"OMP_WAIT_POLICY=passive",0
+4,416,p8,build-gcc,8,micro_jr_omp,1536,256,4,0.0124899,580.290,nan,6.87,"OMP_SCHEDULE=dynamic",3
+4,416,p8,build-gcc,8,micro_jr_omp,2048,256,2,0.0289493,593.447,nan,6.48,"OMP_SCHEDULE=dynamic",4
+4,416,pe24,build-gcc,24,openblas,256,0,32,0.000168125,199.580,nan,24.00,"-",-15
+4,416,p8,build-p6-static,8,micro_pieces_omp,256,256,120,6.28353e-05,534.006,nan,7.50,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-41
+4,416,pe24,build-gcc,24,openblas,1024,0,12,0.00331741,647.338,nan,24.00,"GEMM_BLAS_PIN=1",1
+4,416,pe24,build-gcc,24,openblas,512,0,48,0.000683687,392.629,nan,24.00,"-",11
+4,417,pe24,build-gcc,24,micro_pack_omp,3000,256,1,0.0487589,1107.489,nan,22.53,"OMP_SCHEDULE=dynamic",0
+4,417,all32,build-gcc,32,micro_pieces_omp,1024,256,12,0.00261115,822.429,nan,31.65,"OMP_WAIT_POLICY=passive",-4
+4,417,p8,build-gcc,8,openblas,256,0,172,5.13754e-05,653.123,nan,8.00,"GEMM_BLAS_PIN=1",0
+4,417,p8,build-gcc,8,micro_pieces_omp,1024,256,14,0.00306592,700.436,nan,7.97,"OMP_WAIT_POLICY=passive",8
+4,417,all32,build-gcc,32,micro_jr_omp,2048,256,3,0.0211347,812.874,nan,20.78,"OMP_SCHEDULE=dynamic",0
+4,418,all32,build-gcc,32,openblas,1024,0,20,0.00208678,1029.089,nan,32.00,"GEMM_BLAS_PIN=1",-2
+4,420,p8,build-gcc,8,micro_pack_omp,256,256,79,9.00169e-05,372.757,nan,7.77,"OMP_SCHEDULE=dynamic",-9
+4,420,all32,build-gcc,32,micro_pieces_omp,1536,256,7,0.00590473,1227.449,nan,31.75,"OMP_WAIT_POLICY=active",-4
+4,420,all32,build-gcc,32,micro_pieces_omp,2048,256,3,0.0140825,1219.945,nan,30.49,"OMP_WAIT_POLICY=passive",4
+4,420,pe24,build-p6-static,24,micro_pieces_omp,1024,256,11,0.0034641,619.926,nan,23.80,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+4,421,p8,build-gcc,8,openblas,3000,0,1,0.068348,790.074,nan,8.00,"GEMM_BLAS_PIN=1",0
+4,421,all32,build-gcc,32,micro_jr_omp,512,256,17,0.00117986,227.515,nan,31.22,"OMP_SCHEDULE=dynamic",15
+4,421,pe24,build-gcc,24,micro_pieces_omp,3000,256,2,0.0457525,1180.263,nan,23.87,"OMP_WAIT_POLICY=active",2
+4,421,pe24,build-gcc,24,micro_pack_omp,256,256,47,0.000222694,150.675,nan,23.26,"OMP_SCHEDULE=dynamic",26
+4,421,pe24,build-gcc,24,micro_pack_omp,1024,256,13,0.00281563,762.700,nan,23.51,"OMP_SCHEDULE=dynamic",4
+4,422,p8,build-p6-static,8,micro_pieces_omp,4096,256,1,0.181549,757.037,nan,7.88,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+4,422,all32,build-gcc,32,openblas,1536,0,8,0.0064719,1119.881,nan,31.99,"GEMM_BLAS_PIN=1",1
+4,424,p8,build-p6-static,8,micro_pieces_omp,512,256,41,0.000506353,530.135,nan,7.84,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-3
+4,425,p8,build-gcc,8,micro_pieces_omp,4096,256,1,0.186535,736.801,nan,7.95,"OMP_WAIT_POLICY=passive",1
+4,426,p8,build-p6-static,8,micro_pieces_omp,3000,256,1,0.0697177,774.552,nan,7.93,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",1
+4,426,all32,build-p6-static,32,micro_pieces_omp,512,256,31,0.000300853,892.248,nan,34.02,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",16
+4,427,pe24,build-gcc,24,micro_pieces_omp,4096,256,1,0.118238,1162.396,nan,23.22,"OMP_WAIT_POLICY=passive",1
+4,427,all32,build-p6-static,32,micro_pieces_omp,3000,256,1,0.0522561,1033.372,nan,31.85,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",1
+4,428,p8,build-gcc,8,micro_pack_omp,4096,256,1,0.197161,697.090,nan,7.63,"OMP_SCHEDULE=dynamic",1
+4,429,p8,build-gcc,8,blocked_ii_omp,2048,256,1,0.0685226,250.718,nan,7.77,"OMP_SCHEDULE=dynamic",5
+4,429,p8,build-gcc,8,openblas,1024,0,18,0.00265098,810.072,nan,8.00,"-",4
+4,429,all32,build-gcc,32,blocked_i_omp,2048,256,1,0.0555689,309.163,nan,22.68,"OMP_SCHEDULE=static",0
+4,431,p8,build-gcc,8,micro_pieces_omp,1024,256,14,0.00302138,710.763,nan,8.12,"OMP_WAIT_POLICY=active",-8
+4,432,all32,build-gcc,32,micro_pieces_omp,3000,256,2,0.0424132,1273.187,nan,32.06,"OMP_WAIT_POLICY=active",0
+4,432,pe24,build-p6-static,24,micro_pieces_omp,1536,256,5,0.00921634,786.403,nan,24.46,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",5
+4,432,pe24,build-p6-static,24,micro_pieces_omp,2048,256,3,0.0216318,794.195,nan,24.04,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",3
+4,432,all32,build-gcc,32,openblas,1536,0,8,0.00647209,1119.847,nan,32.00,"-",4
+4,433,p8,build-gcc,8,micro_jr_omp,4096,256,1,0.236541,581.036,nan,6.70,"OMP_SCHEDULE=dynamic",0
+4,434,all32,build-p6-static,32,micro_pieces_omp,4096,256,1,0.13741,1000.209,nan,32.13,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+4,434,p8,build-p6-static,8,micro_pieces_omp,1024,256,14,0.00299768,716.382,nan,7.96,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",9
+4,435,p8,build-gcc,8,micro_pieces_omp,3000,256,1,0.0731691,738.017,nan,7.98,"OMP_WAIT_POLICY=active",0
+4,435,all32,build-gcc,32,openblas,2048,0,4,0.0149226,1151.269,nan,32.00,"-",0
+4,435,pe24,build-gcc,24,micro_pack_omp,512,256,34,0.000543727,493.695,nan,23.55,"OMP_SCHEDULE=dynamic",-4
+4,436,pe24,build-p6-static,24,micro_pieces_omp,3000,256,1,0.0830921,649.882,nan,16.04,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",3
+4,436,p8,build-gcc,8,openblas,4096,0,1,0.163231,841.993,nan,8.00,"GEMM_BLAS_PIN=1",0
+4,437,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0171053,1004.359,nan,25.34,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",2
+4,437,all32,build-p6-static,32,micro_pieces_omp,512,256,23,0.000632008,424.734,nan,31.46,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",3
+4,437,p8,build-gcc,8,micro_pack_omp,3000,256,1,0.0792975,680.980,nan,7.77,"OMP_SCHEDULE=dynamic",1
+4,437,pe24,build-p6-static,24,micro_pieces_omp,512,256,31,0.000630793,425.553,nan,23.17,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",12
+4,437,all32,build-gcc,32,micro_pieces_omp,512,256,31,0.00027285,983.819,nan,30.32,"OMP_WAIT_POLICY=active",22
+4,438,p8,build-gcc,8,openblas,2048,0,3,0.0207274,828.850,nan,8.00,"GEMM_BLAS_PIN=1",0
+4,438,pe24,build-gcc,24,micro_pieces_omp,2048,256,4,0.0144138,1191.907,nan,23.74,"OMP_WAIT_POLICY=active",8
+4,438,pe24,build-gcc,24,openblas,1536,0,6,0.00838867,863.994,nan,24.00,"-",1
+4,440,pe24,build-gcc,24,blocked_i_omp,2048,256,2,0.0472918,363.274,nan,20.23,"OMP_SCHEDULE=dynamic",2
+4,441,all32,build-gcc,32,micro_pack_omp,4096,256,1,0.135815,1011.955,nan,25.52,"OMP_SCHEDULE=dynamic",0
+4,442,all32,build-gcc,32,micro_pack_omp,2048,256,3,0.0143397,1198.059,nan,29.77,"OMP_SCHEDULE=dynamic",2
+4,442,all32,build-gcc,32,micro_pieces_omp,2048,256,4,0.0138384,1241.468,nan,31.80,"OMP_WAIT_POLICY=active",-1
+4,442,pe24,build-gcc,24,micro_pack_omp,1536,256,6,0.00800214,905.728,nan,21.66,"OMP_SCHEDULE=dynamic",5
+4,444,pe24,build-p6-static,24,micro_pieces_omp,512,256,39,0.000378925,708.414,nan,24.34,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",29
+4,444,all32,build-p6-static,32,micro_pieces_omp,1024,256,11,0.00308878,695.254,nan,31.72,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",11
+4,444,pe24,build-gcc,24,micro_pieces_omp,512,256,41,0.000290326,924.601,nan,24.09,"OMP_WAIT_POLICY=active",27
+4,444,all32,build-gcc,32,micro_pieces_omp,256,256,30,0.000254151,132.026,nan,31.15,"OMP_WAIT_POLICY=passive",37
+4,444,pe24,build-gcc,24,micro_jr_omp,256,256,45,0.000202208,165.940,nan,23.24,"OMP_SCHEDULE=dynamic",46
+4,444,all32,build-p6-static,32,micro_pieces_omp,256,256,29,0.000260742,128.688,nan,31.13,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",17
+4,444,pe24,build-gcc,24,micro_pieces_omp,1024,256,15,0.0024886,862.929,nan,23.71,"OMP_WAIT_POLICY=passive",7
+4,444,p8,build-gcc,8,micro_jr_omp,1024,256,10,0.00408318,525.935,nan,7.58,"OMP_SCHEDULE=dynamic",4
+4,445,all32,build-gcc,32,openblas,2048,0,4,0.0149142,1151.912,nan,32.00,"GEMM_BLAS_PIN=1",0
+4,446,all32,build-gcc,32,micro_pieces_omp,4096,256,1,0.111208,1235.873,nan,30.68,"OMP_WAIT_POLICY=passive",2
+4,446,all32,build-p6-static,32,micro_pieces_omp,1536,256,6,0.00702383,1031.881,nan,32.63,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-1
+4,446,all32,build-gcc,32,openblas,256,0,103,6.5697e-05,510.745,nan,31.97,"-",14
+4,446,pe24,build-gcc,24,micro_jr_omp,1536,256,4,0.0109727,660.524,nan,18.64,"OMP_SCHEDULE=dynamic",10
+4,446,pe24,build-gcc,24,micro_jr_omp,512,256,26,0.00089621,299.523,nan,23.36,"OMP_SCHEDULE=dynamic",14
+4,446,pe24,build-gcc,24,micro_pieces_omp,256,256,51,0.000203786,164.655,nan,23.27,"OMP_WAIT_POLICY=passive",33
+4,446,p8,build-gcc,8,micro_pack_omp,2048,256,2,0.0242229,709.240,nan,7.86,"OMP_SCHEDULE=dynamic",5
+4,446,all32,build-gcc,32,micro_pieces_omp,256,256,37,6.22956e-05,538.632,nan,37.61,"OMP_WAIT_POLICY=active",89
+4,446,p8,build-gcc,8,micro_pieces_omp,512,256,54,0.00043471,617.505,nan,7.93,"OMP_WAIT_POLICY=passive",13
+5,447,pe24,build-p6-static,24,micro_pieces_omp,3000,256,1,0.0828682,651.637,nan,16.05,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+5,447,pe24,build-p6-static,24,micro_pieces_omp,1536,256,5,0.00919487,788.239,nan,24.01,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",7
+5,447,pe24,build-gcc,24,micro_pieces_omp,3000,256,1,0.0475132,1136.526,nan,23.03,"OMP_WAIT_POLICY=passive",2
+5,448,p8,build-gcc,8,micro_pack_omp,4096,256,1,0.202548,678.550,nan,7.59,"OMP_SCHEDULE=dynamic",1
+5,449,p8,build-gcc,8,micro_jr_omp,512,256,40,0.000674801,397.799,nan,7.91,"OMP_SCHEDULE=dynamic",0
+5,449,p8,build-gcc,8,micro_jr_omp,1536,256,4,0.0125411,577.923,nan,6.99,"OMP_SCHEDULE=dynamic",0
+5,450,all32,build-gcc,32,openblas,4096,0,1,0.119853,1146.726,nan,31.99,"-",1
+5,450,p8,build-gcc,8,openblas,512,0,68,0.000356938,752.051,nan,8.00,"-",32
+5,450,p8,build-gcc,8,openblas,256,0,195,5.05507e-05,663.778,nan,8.00,"GEMM_BLAS_PIN=1",32
+5,450,p8,build-p6-static,8,micro_pieces_omp,256,256,121,6.25027e-05,536.848,nan,7.82,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",36
+5,450,all32,build-gcc,32,micro_jr_omp,256,256,27,0.000285292,117.614,nan,31.13,"OMP_SCHEDULE=dynamic",-13
+5,450,p8,build-p6-static,8,micro_pieces_omp,1024,256,15,0.00288622,744.046,nan,7.95,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",2
+5,450,p8,build-gcc,8,micro_pack_omp,3000,256,1,0.0797797,676.864,nan,7.75,"OMP_SCHEDULE=dynamic",1
+5,450,p8,build-gcc,8,micro_pack_omp,256,256,85,8.67311e-05,386.879,nan,7.74,"OMP_SCHEDULE=dynamic",-5
+5,450,pe24,build-gcc,24,openblas,1024,0,13,0.00331828,647.168,nan,24.00,"GEMM_BLAS_PIN=1",-6
+5,451,all32,build-gcc,32,micro_jr_omp,2048,256,3,0.0210606,815.733,nan,20.86,"OMP_SCHEDULE=dynamic",2
+5,451,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0170742,1006.191,nan,25.33,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",3
+5,451,p8,build-gcc,8,openblas,2048,0,3,0.0207267,828.874,nan,8.00,"GEMM_BLAS_PIN=1",2
+5,452,pe24,build-gcc,24,openblas,4096,0,1,0.167856,818.792,nan,24.00,"-",1
+5,455,pe24,build-gcc,24,ikj_omp,2048,0,1,0.0815545,210.655,nan,19.79,"OMP_SCHEDULE=static",-2
+5,455,p8,build-gcc,8,blocked_i_omp,2048,256,1,0.0745766,230.366,nan,7.75,"OMP_SCHEDULE=dynamic",0
+5,455,pe24,build-gcc,24,micro_jr_omp,256,256,44,0.000207217,161.929,nan,22.72,"OMP_SCHEDULE=dynamic",7
+5,455,all32,build-gcc,32,micro_pieces_omp,3000,256,1,0.0438059,1232.710,nan,30.70,"OMP_WAIT_POLICY=passive",4
+5,456,p8,build-gcc,8,micro_pieces_omp,3000,256,1,0.0744052,725.755,nan,7.96,"OMP_WAIT_POLICY=passive",0
+5,456,all32,build-gcc,32,blocked_i_omp,2048,256,1,0.0556039,308.969,nan,22.87,"OMP_SCHEDULE=static",0
+5,459,p8,build-gcc,8,openblas,4096,0,1,0.162972,843.327,nan,8.00,"GEMM_BLAS_PIN=1",0
+5,460,pe24,build-p6-static,24,micro_pieces_omp,4096,256,1,0.178872,768.366,nan,24.02,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+5,461,p8,build-gcc,8,openblas,3000,0,1,0.068922,783.494,nan,8.00,"GEMM_BLAS_PIN=1",1
+5,462,p8,build-p6-static,8,micro_pieces_omp,4096,256,1,0.181754,756.183,nan,8.01,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",1
+5,462,all32,build-gcc,32,micro_pieces_omp,2048,256,3,0.0141194,1216.760,nan,30.46,"OMP_WAIT_POLICY=passive",0
+5,462,p8,build-gcc,8,micro_pieces_omp,256,256,110,9.35924e-05,358.517,nan,7.74,"OMP_WAIT_POLICY=passive",43
+5,462,pe24,build-p6-static,24,micro_pieces_omp,1024,256,14,0.00280443,765.747,nan,23.85,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",6
+5,462,p8,build-p6-static,8,micro_pieces_omp,2048,256,3,0.0225085,763.262,nan,7.95,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",1
+5,462,p8,build-p6-static,8,micro_pieces_omp,256,256,105,0.000100244,334.729,nan,7.76,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",10
+5,462,all32,build-gcc,32,micro_jr_omp,512,256,17,0.00117761,227.950,nan,31.22,"OMP_SCHEDULE=dynamic",3
+5,463,pe24,build-gcc,24,micro_jr_omp,4096,256,1,0.165602,829.937,nan,17.52,"OMP_SCHEDULE=dynamic",0
+5,463,pe24,build-gcc,24,micro_pack_omp,256,256,49,0.000226051,148.437,nan,23.26,"OMP_SCHEDULE=dynamic",14
+5,463,pe24,build-gcc,24,openblas,512,0,43,0.000673546,398.541,nan,24.00,"GEMM_BLAS_PIN=1",11
+5,463,pe24,build-gcc,24,openblas,256,0,115,0.000175296,191.415,nan,23.00,"-",18
+5,464,all32,build-p6-static,32,micro_pieces_omp,3000,256,1,0.0523271,1031.969,nan,31.80,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+5,464,all32,build-gcc,32,micro_pack_omp,2048,256,3,0.0143514,1197.085,nan,29.79,"OMP_SCHEDULE=dynamic",2
+5,465,p8,build-gcc,8,openblas,4096,0,1,0.163049,842.931,nan,8.00,"-",0
+5,465,all32,build-gcc,32,openblas,512,0,57,0.000262628,1022.113,nan,32.00,"GEMM_BLAS_PIN=1",20
+5,465,pe24,build-p6-static,24,micro_pieces_omp,256,256,58,5.9913e-05,560.053,nan,24.96,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-9
+5,465,pe24,build-gcc,24,micro_pieces_omp,512,256,42,0.000298798,898.383,nan,22.99,"OMP_WAIT_POLICY=active",25
+5,465,all32,build-gcc,32,blocked_i_omp,2048,256,1,0.0484838,354.342,nan,26.23,"OMP_SCHEDULE=dynamic",4
+5,466,all32,build-gcc,32,micro_jr_omp,1536,256,4,0.0105226,688.781,nan,17.92,"OMP_SCHEDULE=dynamic",0
+5,466,all32,build-gcc,32,micro_pieces_omp,1536,256,7,0.00595174,1217.755,nan,32.23,"OMP_WAIT_POLICY=active",1
+5,466,p8,build-gcc,8,micro_pieces_omp,1024,256,14,0.0030274,709.348,nan,7.95,"OMP_WAIT_POLICY=passive",13
+5,466,all32,build-gcc,32,micro_pack_omp,1024,256,11,0.00304433,705.405,nan,31.50,"OMP_SCHEDULE=dynamic",-7
+5,466,pe24,build-gcc,24,micro_pieces_omp,1536,256,6,0.00717067,1010.751,nan,22.50,"OMP_WAIT_POLICY=passive",-4
+5,466,pe24,build-gcc,24,micro_jr_omp,1536,256,4,0.011092,653.422,nan,18.47,"OMP_SCHEDULE=dynamic",7
+5,467,p8,build-gcc,8,ikj_omp,2048,0,1,0.0933886,183.961,nan,7.49,"OMP_SCHEDULE=static",4
+5,467,all32,build-gcc,32,micro_pieces_omp,512,256,29,0.000270538,992.230,nan,28.67,"OMP_WAIT_POLICY=active",2
+5,467,all32,build-gcc,32,ikj_omp,2048,0,1,0.0519423,330.749,nan,24.81,"OMP_SCHEDULE=static",3
+5,468,all32,build-gcc,32,openblas,4096,0,1,0.119969,1145.621,nan,32.00,"GEMM_BLAS_PIN=1",0
+5,468,pe24,build-gcc,24,openblas,3000,0,1,0.0682124,791.645,nan,24.00,"-",-1
+5,469,pe24,build-gcc,24,blocked_ii_omp,2048,256,1,0.17487,98.244,nan,6.85,"OMP_SCHEDULE=dynamic",1
+5,469,all32,build-gcc,32,micro_pieces_omp,256,256,30,0.000257747,130.184,nan,31.17,"OMP_WAIT_POLICY=passive",57
+5,470,pe24,build-gcc,24,openblas,4096,0,1,0.167788,819.125,nan,24.00,"GEMM_BLAS_PIN=1",0
+5,470,all32,build-gcc,32,micro_pieces_omp,1024,256,12,0.00260081,825.697,nan,31.66,"OMP_WAIT_POLICY=passive",0
+5,472,p8,build-p6-static,8,micro_pieces_omp,512,256,40,0.000503033,533.633,nan,7.90,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-16
+5,472,all32,build-gcc,32,micro_pieces_omp,1536,256,6,0.00640868,1130.929,nan,29.00,"OMP_WAIT_POLICY=passive",-4
+5,472,pe24,build-gcc,24,blocked_i_omp,2048,256,1,0.0692164,248.205,nan,16.96,"OMP_SCHEDULE=static",2
+5,475,p8,build-gcc,8,micro_jr_omp,2048,256,2,0.0289712,592.998,nan,6.49,"OMP_SCHEDULE=dynamic",1
+5,475,p8,build-gcc,8,micro_pack_omp,2048,256,2,0.0246898,695.829,nan,7.80,"OMP_SCHEDULE=dynamic",4
+5,475,pe24,build-gcc,24,openblas,256,0,68,0.000165499,202.747,nan,24.00,"GEMM_BLAS_PIN=1",33
+5,475,p8,build-gcc,8,micro_pieces_omp,3000,256,1,0.073815,731.558,nan,8.02,"OMP_WAIT_POLICY=active",1
+5,476,pe24,build-p6-static,24,micro_pieces_omp,512,256,40,0.000377216,711.623,nan,23.86,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-1
+5,476,pe24,build-gcc,24,micro_pieces_omp,2048,256,4,0.01444,1189.741,nan,24.10,"OMP_WAIT_POLICY=active",1
+5,476,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0232534,738.810,nan,7.93,"OMP_WAIT_POLICY=passive",1
+5,476,pe24,build-p6-static,24,micro_pieces_omp,1536,256,5,0.0107166,676.312,nan,19.29,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",1
+5,476,pe24,build-p6-static,24,micro_pieces_omp,1024,256,12,0.00344336,623.660,nan,23.55,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",12
+5,476,pe24,build-gcc,24,openblas,1536,0,6,0.00835052,867.941,nan,24.00,"GEMM_BLAS_PIN=1",6
+5,479,pe24,build-gcc,24,openblas,1024,0,13,0.00336551,638.086,nan,24.00,"-",8
+5,479,p8,build-p6-static,8,micro_pieces_omp,3000,256,1,0.070684,763.964,nan,7.86,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",3
+5,479,all32,build-gcc,32,openblas,2048,0,4,0.0148611,1156.031,nan,32.00,"GEMM_BLAS_PIN=1",2
+5,479,p8,build-gcc,8,micro_jr_omp,1024,256,10,0.00407896,526.479,nan,7.96,"OMP_SCHEDULE=dynamic",2
+5,480,all32,build-p6-static,32,micro_pieces_omp,3000,256,1,0.0647377,834.136,nan,21.65,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+5,480,p8,build-gcc,8,micro_pack_omp,1024,256,14,0.00305238,703.544,nan,7.97,"OMP_SCHEDULE=dynamic",6
+5,480,all32,build-gcc,32,openblas,1536,0,8,0.00648406,1117.780,nan,32.00,"-",2
+5,481,p8,build-p6-static,8,micro_pieces_omp,4096,256,1,0.181545,757.051,nan,7.89,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",2
+5,482,all32,build-gcc,32,micro_pieces_omp,4096,256,1,0.10936,1256.755,nan,32.18,"OMP_WAIT_POLICY=active",2
+5,482,all32,build-p6-static,32,micro_pieces_omp,1024,256,11,0.00304823,704.501,nan,31.46,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",14
+5,482,all32,build-p6-static,32,micro_pieces_omp,512,256,31,0.000300188,894.225,nan,30.98,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",-4
+5,482,p8,build-p6-static,8,micro_pieces_omp,1536,256,5,0.0100013,724.683,nan,7.63,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-4
+5,483,all32,build-gcc,32,micro_jr_omp,3000,256,1,0.0619882,871.134,nan,22.04,"OMP_SCHEDULE=dynamic",1
+5,483,all32,build-gcc,32,micro_pack_omp,256,256,29,0.00028344,118.383,nan,31.21,"OMP_SCHEDULE=dynamic",39
+5,483,pe24,build-gcc,24,micro_pack_omp,1024,256,14,0.00282966,758.920,nan,23.72,"OMP_SCHEDULE=dynamic",3
+5,483,all32,build-gcc,32,micro_pieces_omp,1024,256,15,0.00187259,1146.801,nan,31.90,"OMP_WAIT_POLICY=active",5
+5,483,p8,build-gcc,8,openblas,2048,0,3,0.0207306,828.719,nan,8.00,"-",0
+5,484,all32,build-gcc,32,micro_pack_omp,1536,256,5,0.00731508,990.797,nan,24.98,"OMP_SCHEDULE=dynamic",4
+5,484,pe24,build-gcc,24,micro_pieces_omp,4096,256,1,0.117132,1173.364,nan,23.97,"OMP_WAIT_POLICY=active",0
+5,485,all32,build-gcc,32,micro_pack_omp,3000,256,1,0.0475851,1134.810,nan,28.79,"OMP_SCHEDULE=dynamic",0
+5,485,all32,build-p6-static,32,micro_pieces_omp,1536,256,5,0.00777393,932.316,nan,23.85,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",6
+5,486,pe24,build-gcc,24,micro_pack_omp,4096,256,1,0.145202,946.539,nan,19.80,"OMP_SCHEDULE=dynamic",1
+5,486,all32,build-gcc,32,micro_pieces_omp,256,256,38,6.16173e-05,544.562,nan,36.33,"OMP_WAIT_POLICY=active",29
+5,486,pe24,build-gcc,24,micro_pack_omp,512,256,35,0.000544537,492.961,nan,23.54,"OMP_SCHEDULE=dynamic",0
+5,486,pe24,build-gcc,24,micro_pieces_omp,1024,256,14,0.00251583,853.589,nan,23.70,"OMP_WAIT_POLICY=passive",0
+5,486,p8,build-gcc,8,micro_pieces_omp,1024,256,15,0.00300693,714.177,nan,7.98,"OMP_WAIT_POLICY=active",1
+5,487,p8,build-gcc,8,micro_jr_omp,3000,256,1,0.0915751,589.680,nan,6.78,"OMP_SCHEDULE=dynamic",1
+5,487,p8,build-p6-static,8,micro_pieces_omp,512,256,60,0.000401059,669.317,nan,7.98,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+5,487,all32,build-gcc,32,micro_pack_omp,512,256,24,0.000647398,414.637,nan,31.48,"OMP_SCHEDULE=dynamic",0
+5,487,pe24,build-gcc,24,openblas,3000,0,1,0.068083,793.149,nan,24.00,"GEMM_BLAS_PIN=1",3
+5,487,p8,build-gcc,8,micro_pieces_omp,2048,256,3,0.0229412,748.866,nan,8.02,"OMP_WAIT_POLICY=active",0
+5,488,all32,build-gcc,32,openblas,2048,0,4,0.0149369,1150.167,nan,32.00,"-",3
+5,488,pe24,build-gcc,24,micro_jr_omp,512,256,25,0.000905791,296.355,nan,23.33,"OMP_SCHEDULE=dynamic",10
+5,488,p8,build-gcc,8,openblas,512,0,68,0.000367125,731.182,nan,8.00,"GEMM_BLAS_PIN=1",5
+5,488,pe24,build-gcc,24,blocked_ii_omp,2048,256,1,0.0576474,298.016,nan,7.97,"OMP_SCHEDULE=static",0
+5,489,p8,build-gcc,8,micro_jr_omp,4096,256,1,0.238952,575.173,nan,6.70,"OMP_SCHEDULE=dynamic",0
+5,489,all32,build-gcc,32,micro_pieces_omp,512,256,23,0.000579231,463.434,nan,31.42,"OMP_WAIT_POLICY=passive",22
+5,490,p8,build-gcc,8,blocked_ii_omp,2048,256,1,0.0708611,242.444,nan,7.68,"OMP_SCHEDULE=dynamic",0
+5,490,pe24,build-p6-static,24,micro_pieces_omp,256,256,47,0.000216906,154.696,nan,23.26,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+5,490,pe24,build-gcc,24,micro_jr_omp,3000,256,1,0.0663776,813.528,nan,16.73,"OMP_SCHEDULE=dynamic",0
+5,490,p8,build-gcc,8,micro_pieces_omp,512,256,60,0.00040064,670.016,nan,7.99,"OMP_WAIT_POLICY=active",-9
+5,490,p8,build-gcc,8,blocked_ii_omp,2048,256,1,0.0582668,294.849,nan,7.96,"OMP_SCHEDULE=static",-2
+5,490,all32,build-gcc,32,openblas,256,0,122,7.08607e-05,473.526,nan,30.99,"-",-9
+5,491,pe24,build-gcc,24,micro_pieces_omp,256,256,50,0.000209033,160.522,nan,23.28,"OMP_WAIT_POLICY=passive",5
+5,491,pe24,build-gcc,24,micro_pieces_omp,256,256,55,6.23717e-05,537.976,nan,21.03,"OMP_WAIT_POLICY=active",30
+5,491,p8,build-p6-static,8,micro_pieces_omp,3000,256,1,0.0702592,768.583,nan,8.07,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+5,491,pe24,build-gcc,24,micro_jr_omp,2048,256,2,0.0233762,734.931,nan,15.05,"OMP_SCHEDULE=dynamic",4
+5,492,pe24,build-gcc,24,openblas,2048,0,3,0.0242826,707.496,nan,24.00,"-",4
+5,492,all32,build-gcc,32,openblas,512,0,104,0.000326346,822.550,nan,31.00,"-",5
+5,492,p8,build-gcc,8,micro_pieces_omp,1536,256,5,0.0098014,739.461,nan,7.94,"OMP_WAIT_POLICY=passive",7
+5,492,pe24,build-gcc,24,micro_pieces_omp,512,256,35,0.000504735,531.835,nan,23.50,"OMP_WAIT_POLICY=passive",37
+5,492,all32,build-gcc,32,openblas,1024,0,19,0.00206318,1040.863,nan,32.00,"GEMM_BLAS_PIN=1",0
+5,494,pe24,build-gcc,24,ikj_omp,2048,0,1,0.054236,316.761,nan,23.72,"OMP_SCHEDULE=dynamic",3
+5,495,p8,build-gcc,8,ikj_omp,2048,0,1,0.0902439,190.372,nan,7.98,"OMP_SCHEDULE=dynamic",0
+5,496,all32,build-gcc,32,micro_jr_omp,4096,256,1,0.159133,863.676,nan,21.70,"OMP_SCHEDULE=dynamic",0
+5,496,p8,build-gcc,8,micro_pieces_omp,256,256,121,6.8782e-05,487.838,nan,7.99,"OMP_WAIT_POLICY=active",24
+5,496,p8,build-gcc,8,micro_pack_omp,1536,256,5,0.0101107,716.840,nan,7.92,"OMP_SCHEDULE=dynamic",8
+5,496,all32,build-gcc,32,openblas,3000,0,1,0.0540823,998.479,nan,32.00,"-",1
+5,496,pe24,build-p6-static,24,micro_pieces_omp,2048,256,2,0.0249107,689.659,nan,16.72,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+5,497,p8,build-gcc,8,openblas,1024,0,17,0.00263579,814.741,nan,8.00,"GEMM_BLAS_PIN=1",2
+5,497,p8,build-gcc,8,micro_jr_omp,256,256,92,0.000126015,266.274,nan,7.45,"OMP_SCHEDULE=dynamic",25
+5,497,all32,build-p6-static,32,micro_pieces_omp,256,256,37,6.01478e-05,557.867,nan,28.89,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",51
+5,498,all32,build-p6-static,32,micro_pieces_omp,4096,256,1,0.157928,870.265,nan,22.84,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+5,498,pe24,build-gcc,24,micro_pieces_omp,1536,256,7,0.00614836,1178.812,nan,23.98,"OMP_WAIT_POLICY=active",3
+5,498,p8,build-gcc,8,openblas,3000,0,1,0.0683438,790.123,nan,8.00,"-",1
+5,499,all32,build-gcc,32,openblas,3000,0,1,0.0538796,1002.234,nan,32.00,"GEMM_BLAS_PIN=1",2
+5,499,all32,build-gcc,32,blocked_ii_omp,2048,256,1,0.148344,115.811,nan,6.83,"OMP_SCHEDULE=dynamic",2
+5,499,pe24,build-gcc,24,micro_pieces_omp,2048,256,3,0.0148368,1157.925,nan,23.14,"OMP_WAIT_POLICY=passive",1
+5,500,all32,build-p6-static,32,micro_pieces_omp,1536,256,6,0.00708844,1022.475,nan,32.33,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",8
+5,502,all32,build-gcc,32,openblas,1536,0,8,0.0064732,1119.656,nan,32.00,"GEMM_BLAS_PIN=1",1
+5,502,all32,build-p6-static,32,micro_pieces_omp,256,256,29,0.000265797,126.241,nan,31.15,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",15
+5,502,all32,build-gcc,32,openblas,1024,0,21,0.00206746,1038.707,nan,32.00,"-",0
+5,502,p8,build-gcc,8,openblas,1024,0,9,0.00524578,409.374,nan,7.00,"-",6
+5,503,p8,build-gcc,8,micro_pieces_omp,4096,256,1,0.190198,722.610,nan,7.99,"OMP_WAIT_POLICY=active",1
+5,503,all32,build-gcc,32,blocked_ii_omp,2048,256,1,0.123018,139.653,nan,7.90,"OMP_SCHEDULE=static",0
+5,504,all32,build-p6-static,32,micro_pieces_omp,4096,256,1,0.137324,1000.840,nan,32.15,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+5,504,p8,build-p6-static,8,micro_pieces_omp,1024,256,14,0.00300487,714.669,nan,7.97,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",3
+5,505,all32,build-gcc,32,micro_pieces_omp,2048,256,4,0.0137705,1247.588,nan,31.95,"OMP_WAIT_POLICY=active",3
+5,505,all32,build-gcc,32,openblas,256,0,67,6.30169e-05,532.467,nan,32.01,"GEMM_BLAS_PIN=1",17
+5,505,pe24,build-gcc,24,micro_pack_omp,2048,256,3,0.0170074,1010.139,nan,20.39,"OMP_SCHEDULE=dynamic",-1
+5,505,all32,build-gcc,32,micro_jr_omp,1024,256,7,0.00524024,409.806,nan,31.60,"OMP_SCHEDULE=dynamic",-9
+5,506,p8,build-gcc,8,micro_pieces_omp,4096,256,1,0.186636,736.400,nan,7.95,"OMP_WAIT_POLICY=passive",1
+5,506,all32,build-gcc,32,ikj_omp,2048,0,1,0.0626453,274.240,nan,31.72,"OMP_SCHEDULE=dynamic",2
+5,507,all32,build-p6-static,32,micro_pieces_omp,1024,256,14,0.0021603,994.067,nan,31.75,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",0
+5,508,pe24,build-p6-static,24,micro_pieces_omp,4096,256,1,0.201648,681.578,nan,16.98,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+5,508,pe24,build-gcc,24,micro_pack_omp,1536,256,6,0.00795863,910.679,nan,21.61,"OMP_SCHEDULE=dynamic",1
+5,510,p8,build-gcc,8,micro_pieces_omp,512,256,45,0.000483346,555.369,nan,7.93,"OMP_WAIT_POLICY=passive",32
+5,510,p8,build-gcc,8,openblas,1536,0,6,0.00870239,832.847,nan,8.00,"-",0
+5,510,pe24,build-gcc,24,openblas,2048,0,3,0.0239424,717.549,nan,24.00,"GEMM_BLAS_PIN=1",3
+5,510,pe24,build-gcc,24,micro_pieces_omp,1024,256,17,0.00195271,1099.743,nan,24.55,"OMP_WAIT_POLICY=active",5
+5,511,pe24,build-gcc,24,blocked_i_omp,2048,256,1,0.0483487,355.333,nan,20.36,"OMP_SCHEDULE=dynamic",2
+5,513,all32,build-gcc,32,micro_pieces_omp,4096,256,1,0.111378,1233.987,nan,30.63,"OMP_WAIT_POLICY=passive",0
+5,513,all32,build-p6-static,32,micro_pieces_omp,512,256,24,0.000642115,418.049,nan,31.57,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",0
+5,514,pe24,build-gcc,24,micro_pack_omp,3000,256,1,0.0508982,1060.941,nan,21.69,"OMP_SCHEDULE=dynamic",0
+5,514,pe24,build-p6-static,24,micro_pieces_omp,2048,256,3,0.0216849,792.249,nan,23.98,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",1
+5,514,all32,build-p6-static,32,micro_pieces_omp,2048,256,3,0.0165721,1036.675,nan,32.18,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",5
+5,514,pe24,build-p6-static,24,micro_pieces_omp,512,256,32,0.000633658,423.629,nan,23.59,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",-11
+5,515,pe24,build-gcc,24,openblas,1536,0,6,0.00838531,864.339,nan,24.00,"-",6
+5,517,p8,build-p6-static,8,micro_pieces_omp,2048,256,3,0.0226714,757.777,nan,7.86,"OMP_SCHEDULE=static OMP_WAIT_POLICY=passive",3
+5,517,p8,build-gcc,8,blocked_i_omp,2048,256,1,0.0639319,268.721,nan,7.68,"OMP_SCHEDULE=static",4
+5,518,all32,build-gcc,32,micro_pieces_omp,3000,256,2,0.0424468,1272.182,nan,32.04,"OMP_WAIT_POLICY=active",1
+5,518,pe24,build-p6-static,24,micro_pieces_omp,3000,256,1,0.0691586,780.814,nan,24.28,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",1
+5,519,all32,build-gcc,32,micro_pack_omp,4096,256,1,0.132473,1037.487,nan,26.13,"OMP_SCHEDULE=dynamic",0
+5,519,pe24,build-gcc,24,micro_pieces_omp,3000,256,2,0.0457476,1180.391,nan,23.88,"OMP_WAIT_POLICY=active",0
+5,520,pe24,build-gcc,24,micro_pieces_omp,4096,256,1,0.118183,1162.931,nan,23.23,"OMP_WAIT_POLICY=passive",1
+5,520,p8,build-p6-static,8,micro_pieces_omp,1536,256,5,0.00946567,765.689,nan,7.95,"OMP_SCHEDULE=static OMP_WAIT_POLICY=active",4
+5,521,p8,build-gcc,8,micro_pieces_omp,1536,256,5,0.00983183,737.173,nan,7.98,"OMP_WAIT_POLICY=active",4
+5,521,pe24,build-gcc,24,openblas,512,0,56,0.000683396,392.796,nan,24.00,"-",10
+5,521,pe24,build-gcc,24,micro_jr_omp,1024,256,9,0.00433232,495.689,nan,22.92,"OMP_SCHEDULE=dynamic",3
+5,521,p8,build-gcc,8,openblas,1536,0,6,0.00867857,835.133,nan,8.00,"GEMM_BLAS_PIN=1",0
+5,521,p8,build-gcc,8,micro_pack_omp,512,256,52,0.000443422,605.373,nan,7.94,"OMP_SCHEDULE=dynamic",6
+5,521,p8,build-gcc,8,openblas,256,0,220,9.57823e-05,350.320,nan,7.00,"-",16

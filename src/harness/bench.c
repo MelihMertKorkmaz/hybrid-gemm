@@ -1,8 +1,9 @@
 /* Time one kernel at one size and print one CSV line:
  *     kernel,n,block,reps,seconds,gflops,error,cpus
  * usage: gemm <ijk|ikj|ikj_blocked|ikj_packed|micro|micro_avx2|openblas
- *              |ikj_omp|blocked_ii_omp|blocked_i_omp|micro_jr_omp|micro_pack_omp|micro_pieces_omp> <n> [block=256] [check=1]
- * One process = one trial; scripts/run/bench.sh repeats it. */
+ *              |ikj_omp|blocked_ii_omp|blocked_i_omp|micro_jr_omp|micro_pack_omp|micro_pieces_omp|micro_weighted_omp> <n> [block=256] [check=1]
+ * One process = one trial; scripts/run/bench.sh repeats it.
+ * GEMM_ENERGY=1: time at least 2 s and also print the CPU package's energy to stderr (energy.sh). */
 #include <float.h>
 #include <math.h>
 #include <stdio.h>
@@ -25,6 +26,19 @@ static double cpu_now(void)
     struct timespec t;
     clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &t);
     return t.tv_sec + t.tv_nsec * 1e-9;
+}
+
+/* Energy used so far by the whole CPU package, in joules (NAN if not readable) */
+static double joules(void)
+{
+    double uj = NAN;
+    FILE *f = fopen("/sys/class/powercap/intel-rapl:0/energy_uj", "r");
+    if (f) {
+        if (fscanf(f, "%lf", &uj) != 1)
+            uj = NAN;
+        fclose(f);
+    }
+    return uj * 1e-6;
 }
 
 static void run(const char *kernel, int n, int bs, const float *A, const float *B, float *C)
@@ -53,17 +67,21 @@ static void run(const char *kernel, int n, int bs, const float *A, const float *
         gemm_micro_pack_omp(n, bs, A, B, C);
     else if (strcmp(kernel, "micro_pieces_omp") == 0)
         gemm_micro_pieces_omp(n, bs, A, B, C);
+    else if (strcmp(kernel, "micro_weighted_omp") == 0)
+        gemm_micro_weighted_omp(n, bs, A, B, C);
     else
         gemm_openblas(n, A, B, C);
 }
 
 /* max |C - exact| / max |exact|, where "exact" is A*B computed in double,
- * one row at a time */
+ * one row at a time. Shared by the threads because it is slow; it only runs with check=1,
+ * and the scripts never use the times of those runs. */
 static double rel_error(int n, const float *A, const float *B, const float *C)
 {
-    double *row = malloc(n * sizeof(double));
     double err = 0, biggest = 0;
+#pragma omp parallel for schedule(dynamic) reduction(max : err, biggest)
     for (int i = 0; i < n; i++) {
+        double *row = malloc(n * sizeof(double));
         for (int j = 0; j < n; j++)
             row[j] = 0;
         for (int k = 0; k < n; k++)
@@ -73,8 +91,8 @@ static double rel_error(int n, const float *A, const float *B, const float *C)
             err = fmax(err, fabs(C[i * n + j] - row[j]));
             biggest = fmax(biggest, fabs(row[j]));
         }
+        free(row);
     }
-    free(row);
     return err / biggest;
 }
 
@@ -82,7 +100,7 @@ int main(int argc, char **argv)
 {
     if (argc < 3) {
         fprintf(stderr, "usage: %s <ijk|ikj|ikj_blocked|ikj_packed|micro|micro_avx2|openblas"
-                "|ikj_omp|blocked_ii_omp|blocked_i_omp|micro_jr_omp|micro_pack_omp|micro_pieces_omp> <n> [block=256] [check=1]\n",
+                "|ikj_omp|blocked_ii_omp|blocked_i_omp|micro_jr_omp|micro_pack_omp|micro_pieces_omp|micro_weighted_omp> <n> [block=256] [check=1]\n",
                 argv[0]);
         return 1;
     }
@@ -94,6 +112,7 @@ int main(int argc, char **argv)
                   || strcmp(kernel, "blocked_ii_omp") == 0 || strcmp(kernel, "blocked_i_omp") == 0
                   || strcmp(kernel, "micro") == 0 || strcmp(kernel, "micro_jr_omp") == 0
                   || strcmp(kernel, "micro_pack_omp") == 0 || strcmp(kernel, "micro_pieces_omp") == 0
+                  || strcmp(kernel, "micro_weighted_omp") == 0
                   || strcmp(kernel, "micro_avx2") == 0; /* block = KC for micro* */
     if (!blocked && strcmp(kernel, "ijk") != 0 && strcmp(kernel, "ikj") != 0
         && strcmp(kernel, "ikj_omp") != 0
@@ -124,14 +143,18 @@ int main(int argc, char **argv)
     double err = check ? rel_error(n, A, B, C) : NAN;
 
     /* Very short runs are repeated so the timed part lasts >= 50 ms */
-    int reps = t_warm < 0.05 ? (int)(0.05 / t_warm) + 1 : 1;
+    int energy = getenv("GEMM_ENERGY") != NULL;
+    double least = energy ? 2.0 : 0.05;
+    int reps = t_warm < least ? (int)(least / t_warm) + 1 : 1;
 
     memset(C, 0, bytes);
-    double c0 = cpu_now();
+    double c0 = cpu_now(), j0 = energy ? joules() : 0;
     t0 = now();
     for (int r = 0; r < reps; r++)
         run(kernel, n, bs, A, B, C);
     double t = (now() - t0) / reps;
+    if (energy)
+        fprintf(stderr, "%.3f\n", joules() - j0);
     /* CPUs busy on average during the timed part: ~1 serial, up to the thread count in
      * parallel. Threads that spin while waiting count as busy, sleeping ones don't. */
     double cpus = (cpu_now() - c0) / (t * reps);

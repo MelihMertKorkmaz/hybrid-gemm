@@ -107,6 +107,7 @@ add_executable(gemm
   src/kernels/p4_micro_jr_omp.c
   src/kernels/p5_micro_pack_omp.c
   src/kernels/p6_micro_pieces_omp.c
+  src/kernels/p7_micro_weighted_omp.c
   src/ref/openblas.c)
 gemm_configure(gemm)
 target_link_libraries(gemm PRIVATE PkgConfig::OPENBLAS)
@@ -125,8 +126,8 @@ if(GEMM_CONST_N)
   endforeach()
 else()
   foreach(k ijk ikj ikj_blocked ikj_packed micro micro_avx2 openblas
-          ikj_omp blocked_ii_omp blocked_i_omp micro_jr_omp micro_pack_omp micro_pieces_omp)
-    foreach(n 7 33 100)
+          ikj_omp blocked_ii_omp blocked_i_omp micro_jr_omp micro_pack_omp micro_pieces_omp micro_weighted_omp)
+    foreach(n 7 33 100 700) # 700: more than one row block (672)
       add_test(NAME check_${k}_${n} COMMAND gemm ${k} ${n} 16)
     endforeach()
   endforeach()
