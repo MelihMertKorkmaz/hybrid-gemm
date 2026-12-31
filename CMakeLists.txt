@@ -118,6 +118,11 @@ if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
   set_source_files_properties(src/harness/bench.c PROPERTIES COMPILE_OPTIONS -ftree-parallelize-loops=1)
 endif()
 
+# v6 uses AVX2 intrinsics, which -O0 without -march=native can't compile
+if(GEMM_VARIANT STREQUAL "O0")
+  set_source_files_properties(src/kernels/v6_micro_avx2.c PROPERTIES COMPILE_OPTIONS "-mavx2;-mfma")
+endif()
+
 # Correctness, including sizes where the last block is a partial tile
 if(GEMM_CONST_N)
   target_compile_definitions(gemm PRIVATE GEMM_CONST_N=${GEMM_CONST_N})

@@ -28,7 +28,7 @@ throttles() { cat /sys/devices/system/cpu/cpu*/thermal_throttle/core_throttle_co
 
 out=results/$(date +%Y%m%d_%H%M%S)_clocks
 mkdir -p "$out"
-powermode status > "$out/meta.txt"
+{ date; echo "kernel: $(uname -r)"; echo "commit: $(git rev-parse --short HEAD)"; powermode status; } > "$out/meta.txt"
 
 # One endless loop of short ikj runs per CPU (both SMT threads of every P-core, every E-core)
 trap 'kill $(jobs -p) 2>/dev/null' EXIT
