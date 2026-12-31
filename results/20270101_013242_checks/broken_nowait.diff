@@ -1,0 +1,4 @@
+91c91
+< #pragma omp for collapse(2) schedule(SCHED, PIECE)
+---
+> #pragma omp for collapse(2) schedule(SCHED, PIECE) nowait

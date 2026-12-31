@@ -1,0 +1,19 @@
+broken_edge      10 runs,    0 pass,   10 wrong,    0 timeout
+broken_nowait    10 runs,    0 pass,   10 wrong,    0 timeout
+broken_race      10 runs,    0 pass,   10 wrong,    0 timeout
+clang           208 runs,  208 pass,    0 wrong,    0 timeout
+gcc            1628 runs, 1628 pass,    0 wrong,    0 timeout
+memcheck        208 runs,  208 pass,    0 wrong,    0 timeout
+gcc: 100% tests passed, 0 tests failed out of 58
+O0: 100% tests passed, 0 tests failed out of 58
+O3_novec: 100% tests passed, 0 tests failed out of 58
+O3_autopar: 100% tests passed, 0 tests failed out of 58
+O3_polly: 100% tests passed, 0 tests failed out of 58
+pass: correct call (exit 0)
+pass: no arguments (exit 1)
+pass: unknown kernel (exit 1)
+pass: output line has 8 fields
+pass: bench.sh refuses to start when clocks are not locked (exit 1)
+pass: bench_mt.sh refuses to start when clocks are not locked (exit 1)
+pass: final.sh refuses to start when clocks are not locked (exit 1)
+pass: energy.sh refuses to start when clocks are not locked (exit 1)

@@ -1,0 +1,16 @@
+Fri Jan  1 01:41:12 AM +03 2027
+kernel: 7.0.0-44-generic
+commit: 903e881
+profile:           fixed
+ppd profile:       performance
+platform profile:  max-power
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 3400 MHz, E 2800 MHz
+uncore min/max:    3600 / 3600 MHz
+AC power:          yes
+P-core clock:      2353 MHz avg (CPUs 0-15)
+E-core clock:      1666 MHz avg (CPUs 16-31)
+package temp:      64 °C

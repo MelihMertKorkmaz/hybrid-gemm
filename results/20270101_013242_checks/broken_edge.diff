@@ -1,0 +1,4 @@
+96c96
+<                                     min(MR, mc - ir), min(NR, nc - jr));
+---
+>                                     min(MR, mc - ir), min(NR, nc - jr) - (nc - jr < NR));

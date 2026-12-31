@@ -1,0 +1,8 @@
+pass: correct call (exit 0)
+pass: no arguments (exit 1)
+pass: unknown kernel (exit 1)
+pass: output line has 8 fields
+pass: bench.sh refuses to start when clocks are not locked (exit 1)
+pass: bench_mt.sh refuses to start when clocks are not locked (exit 1)
+pass: final.sh refuses to start when clocks are not locked (exit 1)
+pass: energy.sh refuses to start when clocks are not locked (exit 1)

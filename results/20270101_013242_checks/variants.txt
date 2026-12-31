@@ -1,0 +1,5 @@
+gcc: 100% tests passed, 0 tests failed out of 58
+O0: 100% tests passed, 0 tests failed out of 58
+O3_novec: 100% tests passed, 0 tests failed out of 58
+O3_autopar: 100% tests passed, 0 tests failed out of 58
+O3_polly: 100% tests passed, 0 tests failed out of 58
