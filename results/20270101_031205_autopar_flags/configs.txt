@@ -1,0 +1,80 @@
+serial build-flags-base-1 1 ijk 1024 0
+serial build-flags-base-1 1 ikj 1024 0
+serial build-flags-base-1 1 ikj_blocked 1024 256
+serial build-flags-base-1 1 ikj_packed 1024 256
+serial build-flags-base-1 1 micro 1024 256
+all32 build-flags-dyn-32 32 ijk 1024 0 OMP_SCHEDULE=dynamic
+all32 build-flags-dyn-32 32 ikj 1024 0 OMP_SCHEDULE=dynamic
+all32 build-flags-dyn-32 32 ikj_blocked 1024 256 OMP_SCHEDULE=dynamic
+all32 build-flags-dyn-32 32 ikj_packed 1024 256 OMP_SCHEDULE=dynamic
+all32 build-flags-dyn-32 32 micro 1024 256 OMP_SCHEDULE=dynamic
+p8 build-flags-dyn-8 8 ijk 1024 0 OMP_SCHEDULE=dynamic
+p8 build-flags-dyn-8 8 ikj 1024 0 OMP_SCHEDULE=dynamic
+p8 build-flags-dyn-8 8 ikj_blocked 1024 256 OMP_SCHEDULE=dynamic
+p8 build-flags-dyn-8 8 ikj_packed 1024 256 OMP_SCHEDULE=dynamic
+p8 build-flags-dyn-8 8 micro 1024 256 OMP_SCHEDULE=dynamic
+serial build-flags-fastmath-1 1 ijk 1024 0
+serial build-flags-fastmath-1 1 ikj 1024 0
+serial build-flags-fastmath-1 1 ikj_blocked 1024 256
+serial build-flags-fastmath-1 1 ikj_packed 1024 256
+serial build-flags-fastmath-1 1 micro 1024 256
+all32 build-flags-fastmath-32 32 ijk 1024 0
+all32 build-flags-fastmath-32 32 ikj 1024 0
+all32 build-flags-fastmath-32 32 ikj_blocked 1024 256
+all32 build-flags-fastmath-32 32 ikj_packed 1024 256
+all32 build-flags-fastmath-32 32 micro 1024 256
+p8 build-flags-fastmath-8 8 ijk 1024 0
+p8 build-flags-fastmath-8 8 ikj 1024 0
+p8 build-flags-fastmath-8 8 ikj_blocked 1024 256
+p8 build-flags-fastmath-8 8 ikj_packed 1024 256
+p8 build-flags-fastmath-8 8 micro 1024 256
+serial build-flags-graphite-1 1 ijk 1024 0
+serial build-flags-graphite-1 1 ikj 1024 0
+serial build-flags-graphite-1 1 ikj_blocked 1024 256
+serial build-flags-graphite-1 1 ikj_packed 1024 256
+serial build-flags-graphite-1 1 micro 1024 256
+all32 build-flags-graphite-32 32 ijk 1024 0
+all32 build-flags-graphite-32 32 ikj 1024 0
+all32 build-flags-graphite-32 32 ikj_blocked 1024 256
+all32 build-flags-graphite-32 32 ikj_packed 1024 256
+all32 build-flags-graphite-32 32 micro 1024 256
+p8 build-flags-graphite-8 8 ijk 1024 0
+p8 build-flags-graphite-8 8 ikj 1024 0
+p8 build-flags-graphite-8 8 ikj_blocked 1024 256
+p8 build-flags-graphite-8 8 ikj_packed 1024 256
+p8 build-flags-graphite-8 8 micro 1024 256
+all32 build-flags-min2-32 32 ijk 1024 0
+all32 build-flags-min2-32 32 ikj 1024 0
+all32 build-flags-min2-32 32 ikj_blocked 1024 256
+all32 build-flags-min2-32 32 ikj_packed 1024 256
+all32 build-flags-min2-32 32 micro 1024 256
+p8 build-flags-min2-8 8 ijk 1024 0
+p8 build-flags-min2-8 8 ikj 1024 0
+p8 build-flags-min2-8 8 ikj_blocked 1024 256
+p8 build-flags-min2-8 8 ikj_packed 1024 256
+p8 build-flags-min2-8 8 micro 1024 256
+all32 build-flags-par-32 32 ijk 1024 0
+all32 build-flags-par-32 32 ikj 1024 0
+all32 build-flags-par-32 32 ikj_blocked 1024 256
+all32 build-flags-par-32 32 ikj_packed 1024 256
+all32 build-flags-par-32 32 micro 1024 256
+p8 build-flags-par-8 8 ijk 1024 0
+p8 build-flags-par-8 8 ikj 1024 0
+p8 build-flags-par-8 8 ikj_blocked 1024 256
+p8 build-flags-par-8 8 ikj_packed 1024 256
+p8 build-flags-par-8 8 micro 1024 256
+serial build-flags-pgo-1 1 ijk 1024 0
+serial build-flags-pgo-1 1 ikj 1024 0
+serial build-flags-pgo-1 1 ikj_blocked 1024 256
+serial build-flags-pgo-1 1 ikj_packed 1024 256
+serial build-flags-pgo-1 1 micro 1024 256
+all32 build-flags-pgo-32 32 ijk 1024 0
+all32 build-flags-pgo-32 32 ikj 1024 0
+all32 build-flags-pgo-32 32 ikj_blocked 1024 256
+all32 build-flags-pgo-32 32 ikj_packed 1024 256
+all32 build-flags-pgo-32 32 micro 1024 256
+p8 build-flags-pgo-8 8 ijk 1024 0
+p8 build-flags-pgo-8 8 ikj 1024 0
+p8 build-flags-pgo-8 8 ikj_blocked 1024 256
+p8 build-flags-pgo-8 8 ikj_packed 1024 256
+p8 build-flags-pgo-8 8 micro 1024 256

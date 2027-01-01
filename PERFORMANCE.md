@@ -3,18 +3,36 @@
 Why each kernel runs at the speed it does, explained with hardware counters and cache arithmetic.
 Every number here is measured; the raw data is in `results/`.
 
-**Contents:** single core: [results](#results), [v0](#v0-ijk-latency-then-set-conflicts-then-the-tlb),
+**Contents:** [final numbers](#final-numbers-of-semester-1). Single core: [results](#results), [v0](#v0-ijk-latency-then-set-conflicts-then-the-tlb),
 [v1](#v1-ikj-vectorized-then-bound-by-l3-bandwidth), [v2 and v3](#v2-blocked-and-v3-packed-fixing-reuse-then-the-tlb),
 [v5](#v5-micro-kernel-register-blocking). Multicore: [compiler flags](#what-compiler-flags-do-alone),
 [OpenMP](#openmp-pragmas), [against OpenBLAS](#against-openblas-by-size),
 [where the rest goes](#where-the-rest-goes-why-24-cores-dont-reach-1300).
 
-**Main results come from one final run** on 30 December 2026 (`scripts/run/final.sh`, clocks locked, screen off):
+## Final numbers of semester 1
+
+From the last runs on 1 January 2027: text console, screen off, clocks locked, 10 rounds, code committed before the run
+(`results/20270101_025614_final_1_serial`, `20270101_014459_final_3_omp`). N = 2048, median GFLOP/s, slowest and fastest trial in
+parentheses. OpenBLAS threads are pinned, p6's waiting threads stay awake.
+
+| | Ours | OpenBLAS | Ours / OpenBLAS |
+|---|---|---|---|
+| One P-core (v5) | 98.9 (98.2–100.2) | 105.7 (105.3–105.8) | 93.5 % |
+| 8 P-cores, equal split | 766 (764–771) | 829 (828–830) | 92.4 % |
+| 8 P-cores, p6 as it is (dynamic) | 743 (741–749) | 829 | 89.6 % |
+| 8 P + 16 E | 1188 (1186–1190) | 718 (717–719) | 165 % |
+| All 32 threads | 1246 (1158–1249) | 1156 (1153–1157) | 108 % |
+
+With each program at its best setup p6 leads by 8 % at N = 2048. OpenBLAS is faster up to N = 512, and on 8 P-cores at every size.
+Correctness: `20270101_013242_checks` (sizes, every thread count, Clang, memory errors, broken copies) and
+`20270101_021509_nonzero_c` (random starting C), no wrong result.
+
+**The detailed tables below come from an earlier full run** on 30 December 2026 (`scripts/run/final.sh`, clocks locked, screen off):
 `results/20261230_234724_final_1_serial`, `20261230_234724_final_2_autopar`, `20261230_232008_final_3_omp`. Tables that
 explore one setting (schedule, block size, piece size, flags) come from earlier sessions, named next to them.
 Compare those only within their own table. (`20261230_232008_final_1_serial` and `_2_autopar` are not used: the screen
-was on for part of them, see [method notes](#method-notes).) The whole run was repeated a day later, after a reboot:
-see [reproducibility](#reproducibility).
+was on for part of them, see [method notes](#method-notes).) The whole run was repeated a day later, after a reboot, and once
+more on 1 January: see [reproducibility](#reproducibility).
 
 ## Conditions (single core)
 
@@ -252,8 +270,27 @@ Data: `results/20261230_234724_final_2_autopar` for the first and last table; fo
 | `OMP_WAIT_POLICY=active` (cheaper forks) | ikj on 8 P 15.0 → 3.3 s, still 5.6× slower than serial |
 | `--param=parloops-schedule=runtime` + dynamic | ijk N = 1000 on 24 cores 0.081 → 0.049 s; 32 threads 0.046 s = **43.8 GFLOP/s, the best for unchanged code** |
 | Graphite (`-floop-parallelize-all`) | micro 2.4× *slower* (99 → 41 GFLOP/s), nothing runs in parallel |
-| `-ffast-math`, `-floop-nest-optimize`, PGO | no new useful parallel loop (compile reports only) |
+| `-ffast-math`, `-floop-nest-optimize`, PGO | no new useful parallel loop in the reports; timed in the next table |
 | Clang + Polly | parallelizes ijk only, best 21.4 GFLOP/s |
+
+**Every flag set on every kernel** (1 January, `results/20270101_031205_autopar_flags`, `scripts/run/autopar_flags.sh`). Speedup over one
+core with plain `-O3`, 8 P / 32 threads, N = 1024, medians of 5. Below 1 is slower; "stopped" = over 40 s:
+
+| Flag set | v0 ijk | v1 ikj | v2 blocked | v3 packed | v5 micro |
+|---|---|---|---|---|---|
+| auto-parallelization, default | 8.2 / 24.7 | 0.021 / 0.88 | 0.99 / 1.00 | 0.99 / 0.96 | 1.00 / 0.86 |
+| + lower threshold | 8.1 / 26.9 | 0.021 / 0.006 | 1.00 / 1.00 | 0.004 / stopped | stopped / 0.53 |
+| + dynamic schedule | 8.6 / **31.8** | stopped / 0.87 | 0.99 / 0.99 | 0.99 / 0.97 | 1.00 / 0.86 |
+| + Graphite, both flags | 8.1 / 27.6 | 0.021 / 0.87 | 1.00 / 1.00 | 0.97 / 0.96 | 0.43 / 0.43 |
+| + `-ffast-math` | 8.2 / 21.5 | 0.021 / 0.87 | 1.00 / 1.00 | 0.99 / 0.96 | 1.00 / 0.86 |
+| + profile-guided | 8.2 / 26.4 | 0.021 / 0.88 | 0.93 / 0.93 | 1.05 / 1.02 | 1.00 / 0.86 |
+| Graphite, one core | 1.01 | 1.00 | 1.00 | 0.98 | 0.43 |
+| `-ffast-math`, one core | 1.01 | 1.00 | 1.00 | 1.00 | 1.01 |
+| profile-guided, one core | 1.01 | 0.97 | 0.93 | 1.05 | 1.01 |
+
+- **Only v0 gains from threads.** 31.8× is 21.5 GFLOP/s here (43.8 at N = 1000, which has no set conflicts); v5 reaches 99 on one core.
+- Profile-guided optimization makes v3 5 % faster, but equally on one core: better serial code, not parallel work.
+- Not varied on every kernel: the chunk size (v0 only, `dynamic,8`) and thread binding.
 
 **With the source rewritten for one fixed size** (`src/const_n/`: N is a compile-time constant *and*
 arrays are `A[i][k]`; either change alone still gives only the inner loop):
@@ -670,6 +707,11 @@ p6's lead over OpenBLAS, each at its best thread count and setting:
 | First run | −17 % | −3 % | +10 % | +9 % | +8 % | +27 % | +10 % |
 | Second run | −17 % | −4 % | +20 % | +7 % | +3 % | +22 % | +4 % |
 | Quiet run (below) | −17 % | −3 % | +10 % | +10 % | +8 % | +27 % | +10 % |
+
+**1 January, last runs** (console, 10 rounds, `20270101_014459_final_3_omp`): p6 743 / 1188 / 1246 on 8 P, 24 cores and 32 threads. Lead
+of p6, best against best, by size: −18, −3, +10, +10, +8, +27, +10 %. One core: 98.7 and 98.9 in the two console runs
+(`20270101_003703_final_1_serial`, `20270101_025614_final_1_serial`). A run between them on the desktop, with the screen on for most of it,
+gave 96.5 (`20270101_023003_final_1_serial`).
 
 **Third, quiet run** of the multicore part, same evening, on a text console without a desktop
 (`results/20261231_235307_final_3_omp`). Other programs used a median of 1 % of a CPU. 62 configurations per column:

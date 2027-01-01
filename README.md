@@ -76,6 +76,7 @@ scripts/
                       omp_wait.sh, omp_wait_sizes.sh (sleeping against spinning threads),
                       final.sh (every kernel in one session: the results above),
                       check_all.sh (correctness: sizes, thread counts, Clang, memory errors, broken copies),
+                      check_nonzero_c.sh (random starting C), autopar_flags.sh (every flag set on every kernel),
                       energy.sh, memory.sh, load_test.sh (effect of background programs),
                       autopar_micro.sh, autopar_micro_time.sh (GCC and the micro-kernel, step by step),
                       openblas_tune.sh (OpenBLAS settings), quiet.sh (screen off; run without a desktop),
