@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/mman.h>
 #include <time.h>
 
 #include "../kernels/kernels.h"
@@ -96,6 +97,19 @@ static double rel_error(int n, const float *A, const float *B, const float *C)
     return err / biggest;
 }
 
+/* 64-byte aligned so rows start on a cache line (size must be a multiple of 64).
+ * With GEMM_BIG_PAGES set, each matrix starts on its own 2 MB page (scripts/run/pages.sh). */
+static float *matrix(size_t bytes)
+{
+    if (getenv("GEMM_BIG_PAGES") == NULL)
+        return aligned_alloc(64, bytes);
+    size_t big = 2 * 1024 * 1024;
+    bytes = (bytes + big - 1) / big * big;
+    float *p = aligned_alloc(big, bytes);
+    madvise(p, bytes, MADV_HUGEPAGE);
+    return p;
+}
+
 int main(int argc, char **argv)
 {
     if (argc < 3) {
@@ -121,11 +135,10 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    /* 64-byte aligned so rows start on a cache line (size must be a multiple of 64) */
     size_t bytes = ((size_t)n * n * sizeof(float) + 63) / 64 * 64;
-    float *A = aligned_alloc(64, bytes);
-    float *B = aligned_alloc(64, bytes);
-    float *C = aligned_alloc(64, bytes);
+    float *A = matrix(bytes);
+    float *B = matrix(bytes);
+    float *C = matrix(bytes);
 
     /* Fixed seed: identical inputs in every run. Writing every element also
      * makes the OS map all pages now, not during the timed run. */

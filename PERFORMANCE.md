@@ -23,6 +23,20 @@ parentheses. OpenBLAS threads are pinned, p6's waiting threads stay awake.
 | 8 P + 16 E | 1188 (1186–1190) | 718 (717–719) | 165 % |
 | All 32 threads | 1246 (1158–1249) | 1156 (1153–1157) | 108 % |
 
+Three separate runs on the console (two in the night to 1 January, the third in the evening after a restart,
+`20270101_190758_final_1_serial`, `_3_omp`), medians:
+
+| | Run 1 | Run 2 (above) | Run 3 | Largest difference |
+|---|---|---|---|---|
+| v5, one P-core | 98.7 | 98.9 | 96.8 | 2.1 % |
+| OpenBLAS, one P-core | 105.8 | 105.7 | 105.7 | 0.1 % |
+| p6 equal split, 8 P-cores | 766 | 766 | 766 | 0.1 % |
+| p6, 8 P + 16 E | 1188 | 1188 | 1187 | 0.1 % |
+| p6, 32 threads | 1245 | 1246 | 1247 | 0.2 % |
+| OpenBLAS, 8 P / 24 cores / 32 threads | 828 / 718 / 1156 | 829 / 718 / 1156 | 829 / 718 / 1156 | 0.1 % |
+
+The simple loops repeat worse: [below](#the-simple-loops-drop-in-single-trials).
+
 With each program at its best setup p6 leads by 8 % at N = 2048. OpenBLAS is faster up to N = 512, and on 8 P-cores at every size.
 Correctness: `20270101_013242_checks` (sizes, every thread count, Clang, memory errors, broken copies) and
 `20270101_021509_nonzero_c` (random starting C), no wrong result.
@@ -31,8 +45,8 @@ Correctness: `20270101_013242_checks` (sizes, every thread count, Clang, memory 
 `results/20261230_234724_final_1_serial`, `20261230_234724_final_2_autopar`, `20261230_232008_final_3_omp`. Tables that
 explore one setting (schedule, block size, piece size, flags) come from earlier sessions, named next to them.
 Compare those only within their own table. (`20261230_232008_final_1_serial` and `_2_autopar` are not used: the screen
-was on for part of them, see [method notes](#method-notes).) The whole run was repeated a day later, after a reboot, and once
-more on 1 January: see [reproducibility](#reproducibility).
+was on for part of them, see [method notes](#method-notes).) The whole run was repeated a day later, after a reboot, and
+twice more on 1 January: see [reproducibility](#reproducibility).
 
 ## Conditions (single core)
 
@@ -592,7 +606,8 @@ reaches 75 % of the 24 cores' theoretical peak of 1587 GFLOP/s, and 78 % with 32
 
 ### Speed by thread count
 
-`results/20270101_003703_final_4_scaling`, N = 2048, no desktop, medians of 5. Speedup is against the same program on one P-core.
+`results/20270101_003703_final_4_scaling`, N = 2048, no desktop, medians of 5. Repeated from
+committed code with 10 rounds (`20270101_190758_final_4_scaling`): every N = 2048 value within 0.3 %. Speedup is against the same program on one P-core.
 
 | Cores | p6 | Speedup | OpenBLAS (pinned) | Speedup |
 |---|---|---|---|---|
@@ -713,7 +728,28 @@ of p6, best against best, by size: −18, −3, +10, +10, +8, +27, +10 %. One co
 (`20270101_003703_final_1_serial`, `20270101_025614_final_1_serial`). A run between them on the desktop, with the screen on for most of it,
 gave 96.5 (`20270101_023003_final_1_serial`).
 
-**Third, quiet run** of the multicore part, same evening, on a text console without a desktop
+#### The simple loops drop in single trials
+
+N = 2048, GFLOP/s, median (slowest–fastest trial) in the three console runs. Runs 2 and 3 have 10 trials each:
+
+| Kernel | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| v1, one core | 28.7 (21–31) | 29.9 (27–31) | 28.5 (22–31) |
+| v2, one core | 38.0 (34–38) | 38.0 (33–38) | 34.0 (30–38) |
+| p1 static, 8 P | 182 (115–184) | 185 (109–185) | 183 (123–186) |
+| p2 static, 8 P | 295 (243–300) | 297 (246–301) | 259 (229–299) |
+| p3 static, 8 P | 269 (230–273) | 262 (235–279) | 251 (192–278) |
+| p2 dynamic, 24 cores | 98 (98–241) | 113 (98–299) | 183 (98–292) |
+| v3, one core (packed) | 43.6 (43–44) | 43.7 (43–44) | 43.7 (43–44) |
+
+Other programs used almost no CPU time in the slow trials. Likely for v2, p2 and p3: every process gets other 4 KB pages, and with unlucky
+ones too many lines of the B tile need the same L2 sets; packing spreads the tile over all sets. Likely for p2 on 24 cores: it has 8 pieces,
+and E-cores sometimes take some. p1 has no tiles, so its drops are unexplained.
+v0 drops at N = 512 in the same way (1.3 to 3.1 in the third run): one column of B has 8 lines per L2 set on average there. At N = 2048 it
+has 64, which never fits, and v0 is steadily slow. None of this is proven yet; `scripts/run/pages.sh` tests the
+page placement.
+
+**An earlier quiet run** of the multicore part, same evening, on a text console without a desktop
 (`results/20261231_235307_final_3_omp`). Other programs used a median of 1 % of a CPU. 62 configurations per column:
 
 | | 8 P | 24 cores | 32 threads |

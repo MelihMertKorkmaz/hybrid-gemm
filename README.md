@@ -81,6 +81,7 @@ scripts/
                       autopar_micro.sh, autopar_micro_time.sh (GCC and the micro-kernel, step by step),
                       openblas_tune.sh (OpenBLAS settings), quiet.sh (screen off; run without a desktop),
                       screen_test.sh (the laptop's screen slows the P-cores),
+                      pages.sh (4 KB against 2 MB pages: why single trials of the simple loops drop),
                       clock_test.sh (all-core clock stability)
   plot/plot.py        summary tables and plots for one results folder
 results/<date_time>/  raw data, one folder per run: times.csv + meta.txt (commit, flags, clocks)
