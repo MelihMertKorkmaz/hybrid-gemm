@@ -9,7 +9,7 @@ python3 - > "$out/memory.csv" <<'P'
 import os, subprocess
 print("kernel,n,threads,matrices_mib,peak_mib,extra_mib")
 runs = [(k, n, 1) for n in (1024, 2048) for k in "ikj ikj_blocked ikj_packed micro micro_avx2 openblas".split()]
-runs += [("ijk", 1024, 1)]
+runs += [("ijk", 1024, 1), ("ijk", 2048, 1)]
 runs += [(k, 2048, t) for t in (8, 24, 32) for k in "ikj_omp micro_jr_omp micro_pack_omp micro_pieces_omp micro_weighted_omp openblas".split()]
 runs += [(k, 4096, 24) for k in ("micro_pieces_omp", "openblas")]
 for k, n, t in runs:

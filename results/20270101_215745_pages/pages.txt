@@ -1,0 +1,8 @@
+4k runs, before, ijk 512: 0 MB on 2 MB pages
+2m runs, before, ijk 512: 6 MB on 2 MB pages
+4k runs, before, ikj_blocked 2048: 0 MB on 2 MB pages
+2m runs, before, ikj_blocked 2048: 48 MB on 2 MB pages
+4k runs, after, ijk 512: 0 MB on 2 MB pages
+2m runs, after, ijk 512: 6 MB on 2 MB pages
+4k runs, after, ikj_blocked 2048: 0 MB on 2 MB pages
+2m runs, after, ikj_blocked 2048: 48 MB on 2 MB pages

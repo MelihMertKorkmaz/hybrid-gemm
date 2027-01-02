@@ -1,0 +1,21 @@
+kernel            n     on      pages  median   min   max   CV %  drops
+blocked_i_omp     2048  p8      2m      286.1   284   287    0.3  0 of 30
+blocked_i_omp     2048  p8      4k      277.3   247   278    2.2  1 of 30
+blocked_ii_omp    2048  p8      2m      313.7   312   315    0.3  0 of 30
+blocked_ii_omp    2048  p8      4k      300.3   280   301    1.9  2 of 30
+blocked_ii_omp    2048  pe24    2m       97.5    97   314   59.7  21 of 30
+blocked_ii_omp    2048  pe24    4k      288.7    98   300   48.0  14 of 30
+ijk               512   serial  2m        3.2     3     3    3.5  0 of 30
+ijk               512   serial  4k        2.9     1     3   18.6  7 of 30
+ikj               2048  serial  2m       31.3    26    31    3.6  1 of 30
+ikj               2048  serial  4k       30.3    28    31    2.9  1 of 30
+ikj_blocked       1024  serial  2m       40.9    40    41    0.3  0 of 30
+ikj_blocked       1024  serial  4k       38.8    32    39    7.3  12 of 30
+ikj_blocked       2048  serial  2m       40.3    40    40    0.3  0 of 30
+ikj_blocked       2048  serial  4k       38.0    34    38    2.6  4 of 30
+ikj_omp           2048  p8      2m      187.5   187   188    0.1  0 of 30
+ikj_omp           2048  p8      4k      185.1   166   186    1.9  1 of 30
+ikj_packed        2048  serial  2m       43.6    43    44    0.3  0 of 30
+ikj_packed        2048  serial  4k       43.5    43    44    0.3  0 of 30
+micro_pieces_omp  2048  p8      2m      774.4   770   776    0.3  0 of 30
+micro_pieces_omp  2048  p8      4k      766.7   763   770    0.2  0 of 30

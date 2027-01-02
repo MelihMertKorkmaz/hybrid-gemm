@@ -1,0 +1,20 @@
+serial build-gcc 1 ijk 512 0
+serial build-gcc 1 ijk 512 0 GEMM_BIG_PAGES=1
+serial build-gcc 1 ikj 2048 0
+serial build-gcc 1 ikj 2048 0 GEMM_BIG_PAGES=1
+serial build-gcc 1 ikj_blocked 1024 256
+serial build-gcc 1 ikj_blocked 1024 256 GEMM_BIG_PAGES=1
+serial build-gcc 1 ikj_blocked 2048 256
+serial build-gcc 1 ikj_blocked 2048 256 GEMM_BIG_PAGES=1
+serial build-gcc 1 ikj_packed 2048 256
+serial build-gcc 1 ikj_packed 2048 256 GEMM_BIG_PAGES=1
+p8 build-gcc 8 ikj_omp 2048 0 OMP_SCHEDULE=static
+p8 build-gcc 8 ikj_omp 2048 0 OMP_SCHEDULE=static GEMM_BIG_PAGES=1
+p8 build-gcc 8 blocked_ii_omp 2048 256 OMP_SCHEDULE=static
+p8 build-gcc 8 blocked_ii_omp 2048 256 OMP_SCHEDULE=static GEMM_BIG_PAGES=1
+p8 build-gcc 8 blocked_i_omp 2048 256 OMP_SCHEDULE=static
+p8 build-gcc 8 blocked_i_omp 2048 256 OMP_SCHEDULE=static GEMM_BIG_PAGES=1
+pe24 build-gcc 24 blocked_ii_omp 2048 256 OMP_SCHEDULE=dynamic
+pe24 build-gcc 24 blocked_ii_omp 2048 256 OMP_SCHEDULE=dynamic GEMM_BIG_PAGES=1
+p8 build-p6-static 8 micro_pieces_omp 2048 256 OMP_SCHEDULE=static OMP_WAIT_POLICY=active
+p8 build-p6-static 8 micro_pieces_omp 2048 256 OMP_SCHEDULE=static OMP_WAIT_POLICY=active GEMM_BIG_PAGES=1

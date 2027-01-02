@@ -63,7 +63,7 @@ src/
   ref/openblas.c      OpenBLAS cblas_sgemm wrapper; GEMM_BLAS_PIN=1 pins its threads
 scripts/
   run/                benchmark sweeps: bench.sh (single core), bench_mt.sh (thread placements),
-                      perf.sh (counters), conflicts.sh (power-of-two sizes, page sizes),
+                      perf.sh (counters), one_core.sh (speed, energy, data moved), conflicts.sh (power-of-two sizes, page sizes),
                       autopar.sh (first auto-parallelization pass, GCC and Polly),
                       autopar_reports.sh (what GCC parallelizes under a given flag set),
                       autopar_screen.sh, autopar_study.sh, autopar_polly.sh (compiler flag

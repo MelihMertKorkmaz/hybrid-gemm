@@ -56,7 +56,7 @@ twice more on 1 January: see [reproducibility](#reproducibility).
 - Every kernel is checked against a double-precision reference (max relative error ≤ 2.0e-6).
 
 Main data: timing `results/20261230_234724_final_1_serial`;
-counters `results/20261026_225638_perf`, `20261103_234831_perf`;
+counters `results/20270102_172821_one_core` (FLOP/cycle and vector share: `20261026_225638_perf`, `20261103_234831_perf`);
 power-of-two and page-size experiment `results/20261026_225853_conflicts`;
 block-size sweep `results/20261026_222345`; memory bandwidth `results/20261026_230204_stream.txt`.
 
@@ -96,21 +96,23 @@ Median GFLOP/s, one P-core:
 - `restrict` is in v0, v1 and v3. In November v3 ran 40.9 without it and 43.6 with it at N = 2048: GCC can then
   unroll-and-jam the k loop by 2, which removes about 40 % of the instructions per FLOP but not the 2 bytes per FLOP
   from L2, so the gain is +6 %.
-- The counters below are from October and November. The v1 row was counted before `restrict` was added to it.
+- FLOP/cycle and the vector share below are from October and November (v1 before `restrict` was added to it). The data columns are
+  from 2 January (`scripts/run/one_core.sh`), from the same runs as the one-core energy.
 
 ## Counters (N = 2048 unless noted)
 
 | Kernel | FLOP/cycle | % vector FLOPs | L1 ← L2 B/FLOP | L2 ← L3 B/FLOP | DRAM B/FLOP | TLB walks / kFLOP |
 |---|---|---|---|---|---|---|
-| ijk | 0.17 | 50 | 32.2 | 44.8 | 0.509 | 111 |
-| ikj | 6.27 | 100 | 2.0 | 2.01 | 0.017 | 0.47 |
-| blocked | 9.76 | 100 | 2.0 | 0.055 | 0.008 | 0.00 |
-| packed | 10.37 | 100 | 2.0 | 0.045 | 0.008 | 0.00 |
-| micro (v5) | 20.4 | 100 | 0.150 | 0.027 | | |
-| OpenBLAS | 21.5 | 100 | 0.238 | 0.029 | | |
+| ijk | 0.17 | 50 | 32.2 | 57.8 | 0.153 | 121 |
+| ikj | 6.27 | 100 | 2.0 | 2.01 | 0.025 | 0.44 |
+| blocked | 9.76 | 100 | 2.0 | 0.171 (0.07 to 0.32) | 0.003 | 0.01 |
+| packed | 10.37 | 100 | 2.0 | 0.037 | 0.003 | 0.00 |
+| micro (v5) | 20.4 | 100 | 0.146 | 0.025 | 0.002 | 0.00 |
+| OpenBLAS | 21.5 | 100 | 0.232 | 0.026 | 0.003 | 0.01 |
 
 `perf` counts the whole process (initialization included), so counter FLOP/cycle is lower than the
-timed value; compare kernels with each other, and use the timing table for speed.
+timed value; compare kernels with each other, and use the timing table for speed. The data columns are medians of 5 runs (`ijk` 3) with at
+least 2 s of multiplies each, so filling the matrices hardly counts. `ijk`'s DRAM value ranged from 0.11 to 0.86 between its three runs.
 
 ## v0 `ijk`: latency, then set conflicts, then the TLB
 
@@ -135,7 +137,7 @@ for i: for j: sum = C[i][j]; for k: sum += A[i][k] * B[k][j]; C[i][j] = sum;
 
    A 2.4 % larger matrix runs 4.6× slower. (The same arithmetic in L1: bits 6–11 are fixed, so the
    whole column falls into a single L1 set of 12 lines.)
-4. **TLB.** At N = 2048 each k-step lands on a new 4 KB page: 111 page walks per 1000 FLOP.
+4. **TLB.** At N = 2048 each k-step lands on a new 4 KB page: about 120 page walks per 1000 FLOP.
 
 ## v1 `ikj`: vectorized, then bound by L3 bandwidth
 
@@ -661,11 +663,21 @@ clocks, medians of 5 runs of at least 2 s. Idle: 5.2 W.
 On 24 mixed cores p6 needs **39 % less energy** than OpenBLAS: about the same power for a shorter time. At these clocks the
 E-cores are not more efficient than the P-cores. Other clock speeds were not tested.
 
+One P-core (`scripts/run/one_core.sh`, `results/20270102_172821_one_core`, medians of 5 runs, `ijk` 3; idle 4.9 W):
+
+| | v0 | v1 | v2 | v3 | v5 | v6 | OpenBLAS |
+|---|---|---|---|---|---|---|---|
+| Watts | 18.9 | 21.5 | 22.4 | 21.5 | 20.1 | 20.2 | 21.1 |
+| Joules per multiply | 478 | 13.3 | 10.5 | 8.4 | 3.5 | 3.5 | **3.4** |
+
+Every kernel draws about 20 W, so on one core energy follows run time. Eight P-cores need half the energy of one (1.75 against 3.5 J):
+77 W instead of 20, but 7.5 times faster.
+
 ### Memory
 
-Peak memory of the whole process (`scripts/run/memory.sh`, `results/20270101_010120_memory`), N = 2048, where the three matrices take
-48 MB: `ikj` 51.7, v5 54.5, OpenBLAS 54.5 on one thread; p6 55.6 and OpenBLAS 54.3 on 24. The packing buffers cost v5 about 3 MB more than
-`ikj`, and they don't grow with N once N reaches 4080: p6 needs 8 MB beyond the matrices at N = 4096.
+Peak memory of the whole process (`scripts/run/memory.sh`, `results/20270102_172148_memory`), N = 2048, where the three matrices take
+48 MB: `ijk` 51.8, `ikj` 51.6, v5 54.2, OpenBLAS 54.8 on one thread; p6 55.3 and OpenBLAS 53.9 on 24. The packing buffers cost v5 about
+3 MB more than `ikj`, and they don't grow with N once N reaches 4080: p6 needs 9 MB beyond the matrices at N = 4096.
 
 ## Method notes
 
@@ -742,12 +754,36 @@ N = 2048, GFLOP/s, median (slowest–fastest trial) in the three console runs. R
 | p2 dynamic, 24 cores | 98 (98–241) | 113 (98–299) | 183 (98–292) |
 | v3, one core (packed) | 43.6 (43–44) | 43.7 (43–44) | 43.7 (43–44) |
 
-Other programs used almost no CPU time in the slow trials. Likely for v2, p2 and p3: every process gets other 4 KB pages, and with unlucky
-ones too many lines of the B tile need the same L2 sets; packing spreads the tile over all sets. Likely for p2 on 24 cores: it has 8 pieces,
-and E-cores sometimes take some. p1 has no tiles, so its drops are unexplained.
-v0 drops at N = 512 in the same way (1.3 to 3.1 in the third run): one column of B has 8 lines per L2 set on average there. At N = 2048 it
-has 64, which never fits, and v0 is steadily slow. None of this is proven yet; `scripts/run/pages.sh` tests the
-page placement.
+Other programs used almost no CPU time in the slow trials.
+
+**Cause for the loops over data with gaps: where Linux puts the 4 KB pages.** Five bits of a page's physical address take part in choosing
+the L2 set. With unlucky pages too many lines of B need the same sets, and every process gets other pages. Inside a 2 MB page these bits are
+fixed. `scripts/run/pages.sh` runs the same programs with both page sizes (`results/20270101_215745_pages`, 30 trials each, console, GFLOP/s;
+a drop is more than 10 % below the kernel's fastest trial):
+
+| Kernel | 4 KB pages: median (slowest) | Drops | 2 MB pages: median (slowest) | Drops |
+|---|---|---|---|---|
+| v0, N = 512 | 2.9 (1.3) | 7 | 3.2 (3.0) | **0** |
+| v2, N = 1024 | 38.8 (32) | 12 | 40.9 (40) | **0** |
+| v2, N = 2048 | 38.0 (34) | 4 | 40.3 (40) | **0** |
+| p2 static, 8 P | 300 (280) | 2 | 314 (312) | **0** |
+| p3 static, 8 P | 277 (247) | 1 | 286 (284) | **0** |
+| p2 dynamic, 24 cores | 289 (98) | 14 | 97 (97) | 21 |
+| v1, one core | 30.3 (28) | 1 | 31.3 (26) | 1 |
+| p1 static, 8 P | 185 (166) | 1 | 188 (187) | 0 |
+| v3, one core (packed) | 43.5 (43) | 0 | 43.6 (43) | 0 |
+| p6 equal split, 8 P (packed) | 767 (763) | 0 | 774 (770) | 0 |
+
+- v0, v2, p2 and p3 on 8 P: 26 drops in 150 trials with 4 KB pages, none in 150 with 2 MB pages. Cache misses were not counted in
+  these runs; the next point does that for v2. The higher medians are probably fewer TLB misses; those follow from the virtual addresses
+  and are the same in every process, so they don't explain the drops.
+- **Counted on 2 January** (`results/20270102_172821_one_core`, 4 KB pages, 5 trials): the more lines v2 had to fetch from L3, the slower it
+  was, in every trial: 0.07, 0.15, 0.17, 0.29 and 0.32 bytes per FLOP gave 37.6, 37.0, 36.8, 35.9 and 35.8 GFLOP/s. v3 stayed at 0.04.
+  v1 shows the same order one level further out: 0.009, 0.011, 0.025, 0.073 and 0.101 bytes per FLOP from DRAM gave 28.7, 28.6, 27.8,
+  25.9 and 25.0 GFLOP/s. So v1's slow trials miss more in L3; why they do is not known. Five trials each, none of them a large drop.
+- **Packing gives the same steadiness with normal pages**, because it spreads the tile over all L2 sets, and it is faster.
+- p2 on 24 cores jumps with both page sizes. Likely cause: it has 8 pieces, and some go to E-cores.
+- p1 dropped only once in 30 trials here (2 of 10 before), too rarely to say anything. v1 drops once with either page size. What starts them stays open.
 
 **An earlier quiet run** of the multicore part, same evening, on a text console without a desktop
 (`results/20261231_235307_final_3_omp`). Other programs used a median of 1 % of a CPU. 62 configurations per column:
